@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dass-Sätze (A2, Lektion 5)</title>
+<style>
+/* Designsprache „Treffpunkt“ (Cornelsen), wie in den Lektionsdateien – ohne abgerundete Ecken */
+:root{--g:#84c341;--gd:#5f9f26;--gs:#eef6e0;--navy:#2f3f98;--hand:#3a46a6;--cyan:#00a9e6;--orange:#f08a24;--coral:#ee5a3a;
+  --ink:#1d1d1b;--muted:#666;--line:#e2e2e2;--peach:#e3c4b4;
+  --ok:#15803d;--ok-soft:#dcfce7;--bad:#b91c1c;--bad-soft:#fee2e2;--warn:#b45309;--warn-soft:#fef3c7;--fokus:#e6f6fd;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05)}
+*{box-sizing:border-box;border-radius:0 !important}
+html,body{margin:0;padding:0}
+body{font:18px/1.5 "TPSans","Fira Sans","Source Sans 3","Segoe UI",Calibri,Carlito,system-ui,-apple-system,sans-serif;background:#fff;color:var(--ink);-webkit-text-size-adjust:100%}
+button,select,input{font-family:inherit;color:inherit}
+header.top{background:#fff}
+header.top .wrap{position:relative;max-width:1000px;margin:0 auto;padding:26px 20px 18px 150px;min-height:150px}
+header.top .chnum{position:absolute;left:0;top:0;bottom:0;width:118px;background:var(--g);color:#fff;font-size:3.4rem;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+header.top .kicker{color:var(--muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem}
+header.top h1{color:var(--gd);font-size:2.6rem;font-weight:700;margin:2px 0 8px;line-height:1.15}
+.progress{display:flex;align-items:center;font-size:.95rem;flex-wrap:wrap}
+.progress span{margin-right:12px;font-weight:600}
+.bar{flex:1;min-width:120px;max-width:340px;height:10px;background:#e4efd3;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+nav.jump{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:2px solid var(--g)}
+nav.jump .wrap{max-width:1000px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;flex-wrap:wrap}
+nav.jump .sp{flex:1}
+.navbtn{font-weight:700;font-size:1rem;padding:6px 16px;border:2px solid var(--g);background:#fff;cursor:pointer;margin-right:10px;min-height:42px}
+.navbtn[aria-expanded=true]{background:var(--g);color:#14290a}
+.navbtn .tr{color:inherit;opacity:.8}
+select{font-size:1rem;padding:7px 10px;border:2px solid var(--line);background:#fff;min-height:42px;margin-right:6px}
+.link{background:none;border:none;color:var(--navy);font-size:.95rem;cursor:pointer;padding:6px 8px;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+.navp{max-width:1000px;margin:0 auto;background:#fff;border:1px solid var(--line);border-top:5px solid var(--navy);box-shadow:var(--shadow);padding:10px 14px;margin-top:12px;margin-bottom:0}
+.navp .nrow{margin:6px 0;display:flex;align-items:center;flex-wrap:wrap}
+.nl{font-weight:700;font-size:.9rem;min-width:100px;color:var(--muted);margin-right:4px;text-transform:uppercase;letter-spacing:.05em}
+.nb{min-width:40px;min-height:40px;padding:4px 10px;border:2px solid var(--line);background:#fff;font-size:1rem;margin:2px 5px 2px 0;cursor:pointer;font-weight:600}
+.nb:hover{border-color:var(--gd)}
+.nb.ok{background:var(--ok-soft);border-color:var(--ok)}
+.nb.part{background:var(--warn-soft);border-color:var(--warn)}
+.nb.cur{outline:3px solid var(--gd);outline-offset:1px}
+.card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gd);box-shadow:var(--shadow);padding:16px 20px 14px;margin-bottom:18px}
+.card.disc{border:2px dashed var(--gd);background:linear-gradient(180deg,#fcfef8,#f4f9ea);box-shadow:none}
+.dtag{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--gd);margin-bottom:2px}
+h2{font-size:1.3rem;margin:0 0 6px;line-height:1.3}
+p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:.95rem}
+.x .de{display:block}
+.x .tr{display:block;font-size:.88em;font-weight:400;color:var(--hand);margin-top:2px}
+h2 .tr{font-size:.8em}
+.btn{display:inline-block;min-height:44px;padding:8px 20px;border:2px solid var(--gd);background:var(--gd);color:#fff;font-size:1rem;font-weight:700;cursor:pointer;margin:6px 8px 4px 0;text-align:center;vertical-align:top}
+.btn:hover{background:#74b232;border-color:#74b232}
+.btn .tr{font-size:.78rem;font-weight:400;color:#eaf5dc}
+.btn:disabled{opacity:.45;cursor:default;background:var(--gd);border-color:var(--gd)}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.sec:hover{border-color:#aaa;background:#faf9f6}
+.btn.sec .tr{color:var(--hand)}
+.ex{border-top:1px solid #f0efe9;padding:12px 0}
+.ex:first-of-type{border-top:none}
+.row{margin:4px 0;font-size:1.05rem}
+.tag{display:inline-block;min-width:118px;font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.w{display:inline-block;margin:3px 5px 3px 0;padding:5px 12px;border:1.5px solid var(--peach);background:#fff;font-size:1.05rem;color:inherit;cursor:pointer;min-height:40px;box-shadow:0 1px 2px rgba(0,0,0,.08);line-height:1.35}
+.w:hover{border-color:var(--gd)}
+.w.plain{border:none;background:none;padding:6px 2px;cursor:default;min-height:0;box-shadow:none;margin:2px 3px 2px 0}
+.w.plain:hover{border:none}
+.w.bad{border-color:var(--bad);background:var(--bad-soft);animation:sh .3s}
+.w.v,.v{background:#fde68a;border-color:#f59e0b;font-weight:700}
+.w.plain.v{border:none;padding:3px 7px}
+.k{font-weight:700;color:var(--navy)}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.msg{font-size:.96rem;margin:8px 0;padding:8px 12px}
+.msg.no{background:var(--bad-soft);color:#7f1d1d}
+.msg.no .tr{color:#7f1d1d;opacity:.85}
+.msg.ok{background:var(--ok-soft);color:#14532d}
+.msg.ok .tr{color:#14532d;opacity:.85}
+.msg.info{background:var(--warn-soft);color:#78350f}
+.msg.info .tr{color:#78350f;opacity:.85}
+.opt{display:block;width:100%;text-align:left;min-height:46px;padding:8px 14px;margin:6px 0;border:2px solid var(--line);background:#fff;font-size:1.02rem;cursor:pointer}
+.opt:hover{border-color:var(--gd)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft);color:#7f1d1d}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.rule{margin-top:14px;padding:12px 14px;background:var(--ok-soft);color:#14532d;border-left:5px solid var(--ok)}
+.rule b.h{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:#14532d;margin-bottom:6px}
+.rule b.h .tr{text-transform:none;letter-spacing:0;color:#14532d}
+.rule .tr{color:#14532d;opacity:.9}
+.formula{margin:10px 0;font-size:1.05rem}
+.formula span{display:inline-block;padding:5px 11px;margin:3px 5px 3px 0;background:#fff;border:1.5px solid var(--peach)}
+.formula span.k2{background:#e8ebfa;border-color:var(--navy);color:var(--navy);font-weight:700}
+.formula span.v2{background:#fde68a;border-color:#f59e0b;font-weight:700}
+.bubble{background:var(--fokus);border-left:5px solid var(--cyan);padding:9px 14px;font-size:1.1rem;margin-bottom:12px;display:inline-block;font-weight:600}
+.build{font-size:1.1rem;margin:6px 0 4px}
+.slot{display:block;min-height:56px;border:2px dashed #c9bfae;padding:6px;margin:6px 0 10px;background:#fcfaf6}
+.slot .w{background:var(--gs);border-color:var(--gd)}
+.pool{margin:6px 0 10px;padding:10px;background:#f4f0e9;min-height:52px}
+.score{font-size:2.2rem;font-weight:700;color:var(--gd)}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+td{padding:8px 4px;border-bottom:1px solid #f0efe9;font-size:1rem;vertical-align:top}
+td:last-child{text-align:right;font-weight:700}
+td .tr{font-weight:400;font-size:.8rem}
+ol.steps{padding-left:22px;margin:8px 0 14px}
+ol.steps li{margin:6px 0}
+@media (max-width:640px){
+  header.top .wrap{padding:20px 14px 14px 96px;min-height:120px}
+  header.top .chnum{width:76px;font-size:2.4rem}
+  header.top h1{font-size:1.9rem}
+  .card{padding:14px 12px 10px}
+  nav.jump .sp{display:none}
+  .tag{display:block;min-width:0}
+}
+/* neu: dass-Trainer */
+.card.rep{background:#eef1fb;border-top-color:var(--navy)}
+.card.rep.disc{border:2px dashed var(--navy);background:#eef1fb}
+.card.rep .dtag{color:var(--navy)}
+.card.rep .slot{background:#fff}
+.nrow.rep .nl{color:var(--navy)}
+.reptitle{margin:12px 0 2px;font-weight:700;color:var(--navy);border-top:2px solid var(--navy);padding-top:8px}
+ol.steps li.rep{color:var(--navy)}
+.sent{font-size:1.15rem;line-height:2.1;margin:8px 0 12px}
+.sent .w{margin:0}
+.gap{display:inline-block;width:20px;min-height:42px;margin:0 1px;padding:0;border:1.5px dashed #b9ae9c;background:#fcfaf6;cursor:pointer;vertical-align:middle;font-weight:700;font-size:1.3rem}
+.gap:hover{border-color:var(--gd)}
+.gap.on{background:#fde68a;border:2px solid #f59e0b}
+.gap:disabled{cursor:default}
+.hole{display:inline-block;min-width:76px;border-bottom:3px solid var(--navy);text-align:center;font-weight:700;color:var(--navy);margin:0 4px}
+.choice{min-width:110px;font-size:1.15rem;font-weight:700}
+.btn.choice.bad{border-color:var(--bad);background:var(--bad-soft)}
+.tag{min-width:132px}
+.navp .nrow{border-top:1px solid #ececec;padding-top:8px}
+.pdesc{display:block;width:100%;text-align:left;background:none;border:0;border-left:5px solid var(--g);padding:3px 10px 5px;margin:0 0 4px;cursor:pointer;font-size:1rem}
+.pdesc:hover{background:var(--gs)}
+.pdesc .nl{display:block;min-width:0}
+.pdesc .de{font-weight:600}
+.pdesc .exm{display:block;font-size:.9rem;color:var(--muted);margin-top:3px}
+.nrow.rep .pdesc{border-left-color:var(--navy)}
+.nrow.rep .pdesc:hover{background:#eef1fb}
+.navp>p{margin:4px 0 6px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="app"></div></div>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Sprachen ---------- */
+  var LANGS = ["de", "en", "fa", "ar", "ru", "uk", "tr", "ro"];
+  var LNAMES = { de: "Deutsch (ohne Übersetzung)", en: "English", fa: "فارسی", ar: "العربية", ru: "Русский", uk: "Українська", tr: "Türkçe", ro: "Română" };
+  var LI = {}; (function () { for (var i = 0; i < LANGS.length; i++) { LI[LANGS[i]] = i; } })();
+
+  /* Reihenfolge: de, en, fa, ar, ru, uk, tr, ro */
+  var I = {
+    start: ["Los geht’s", "Let’s go", "شروع کنیم", "هيا نبدأ", "Поехали", "Починаймо", "Başlayalım", "Să începem"],
+    restart: ["Neu starten", "Restart", "شروع دوباره", "البدء من جديد", "Начать заново", "Почати заново", "Yeniden başla", "Începe din nou"],
+    nav: ["Aufgaben", "Tasks", "تمرین‌ها", "المهام", "Задания", "Завдання", "Görevler", "Exerciții"],
+    check: ["Prüfen", "Check", "بررسی", "تحقق", "Проверить", "Перевірити", "Kontrol et", "Verifică"],
+    reset: ["Zurücksetzen", "Reset", "پاک کردن", "إعادة الضبط", "Сбросить", "Скинути", "Sıfırla", "Resetează"],
+    next: ["Nächste Aufgabe", "Next task", "تمرین بعدی", "المهمة التالية", "Следующее задание", "Наступне завдання", "Sonraki görev", "Exercițiul următor"],
+    cont: ["Weiter", "Continue", "ادامه", "متابعة", "Дальше", "Далі", "Devam", "Mai departe"],
+    practise: ["Jetzt üben", "Practise now", "حالا تمرین کنیم", "تدرّب الآن", "Теперь тренируемся", "Тепер тренуємося", "Şimdi alıştırma yap", "Acum exersăm"],
+    sol: ["Lösung zeigen", "Show solution", "نمایش پاسخ", "إظهار الحل", "Показать решение", "Показати розв’язок", "Çözümü göster", "Arată soluția"],
+    again: ["Noch einmal", "Once more", "یک بار دیگر", "مرة أخرى", "Ещё раз", "Ще раз", "Bir kez daha", "Încă o dată"],
+    ok1: ["Richtig!", "Correct!", "درست!", "صحيح!", "Правильно!", "Правильно!", "Doğru!", "Corect!"],
+    ok2: ["Richtig – jetzt stimmt es.", "Correct – now it works.", "درست – حالا درست شد.", "صحيح – الآن أصبحت الجملة صحيحة.", "Правильно – теперь верно.", "Правильно – тепер усе вірно.", "Doğru – şimdi oldu.", "Corect – acum este bine."],
+    slot: ["Tippe unten auf die Wörter …", "Tap the words below …", "روی کلمه‌های زیر بزنید …", "اضغط على الكلمات في الأسفل …", "Нажимайте на слова внизу …", "Натискайте на слова внизу …", "Aşağıdaki kelimelere dokunun …", "Atinge cuvintele de mai jos …"],
+    merke: ["Merke", "Remember", "به خاطر بسپارید", "تذكّر", "Запомните", "Запам’ятайте", "Unutmayın", "Reține"],
+    wrongtap: ["Das ist nicht das gesuchte Verb. Such das Wort, das sich mit der Person ändert.", "That is not the verb we are looking for. Find the word that changes with the person.", "این فعل مورد نظر نیست. کلمه‌ای را پیدا کنید که با شخص تغییر می‌کند.", "هذا ليس الفعل المطلوب. ابحث عن الكلمة التي تتغيّر حسب الشخص.", "Это не тот глагол. Найдите слово, которое меняется по лицам.", "Це не те дієслово. Знайдіть слово, яке змінюється за особами.", "Aranan fiil bu değil. Kişiye göre değişen kelimeyi bulun.", "Acesta nu este verbul căutat. Caută cuvântul care se schimbă în funcție de persoană."],
+    look: ["Gut! Schau jetzt auf die markierten Verben: Wo stehen sie?", "Good! Now look at the highlighted verbs: Where are they?", "آفرین! حالا به فعل‌های مشخص‌شده نگاه کنید: کجا قرار دارند؟", "جيد! انظر الآن إلى الأفعال الملوّنة: أين تقع؟", "Хорошо! Теперь посмотрите на выделенные глаголы: где они стоят?", "Добре! Тепер подивіться на виділені дієслова: де вони стоять?", "Güzel! Şimdi renkli fiillere bakın: Nerede duruyorlar?", "Bine! Acum uită-te la verbele marcate: unde se află?"],
+    qwrong: ["Noch nicht ganz. Schau noch einmal auf die Beispiele oben.", "Not quite yet. Look at the examples above again.", "هنوز کاملاً درست نیست. دوباره به مثال‌های بالا نگاه کنید.", "ليس تمامًا بعد. انظر إلى الأمثلة في الأعلى مرة أخرى.", "Пока не совсем. Посмотрите ещё раз на примеры выше.", "Ще не зовсім. Подивіться ще раз на приклади вище.", "Henüz tam değil. Yukarıdaki örneklere bir daha bakın.", "Încă nu e corect. Mai uită-te o dată la exemplele de mai sus."],
+    pos2: ["An Position 2 – wie im normalen Satz", "In position 2 – like in a normal sentence", "در جایگاه ۲ – مثل جمله‌ی عادی", "في الموضع الثاني – كما في الجملة العادية", "На 2-м месте – как в обычном предложении", "На 2-му місці – як у звичайному реченні", "2. sırada – normal cümledeki gibi", "Pe poziția 2 – ca într-o propoziție obișnuită"],
+    atend: ["Ganz am Ende des Satzes", "At the very end of the sentence", "درست در آخر جمله", "في نهاية الجملة تمامًا", "В самом конце предложения", "Наприкінці речення", "Cümlenin en sonunda", "Chiar la sfârșitul propoziției"],
+    e_task: ["Tippe die Wörter in der richtigen Reihenfolge an.", "Tap the words in the correct order.", "کلمه‌ها را به ترتیب درست لمس کنید.", "اضغط على الكلمات بالترتيب الصحيح.", "Нажимайте на слова в правильном порядке.", "Натискайте на слова в правильному порядку.", "Kelimelere doğru sırayla dokunun.", "Atinge cuvintele în ordinea corectă."],
+    solmsg: ["Das ist die richtige Lösung. Versuche es bei der nächsten Aufgabe noch einmal.", "This is the correct solution. Try again with the next task.", "این پاسخ درست است. در تمرین بعدی دوباره تلاش کنید.", "هذا هو الحل الصحيح. حاول مرة أخرى في المهمة التالية.", "Это правильное решение. Попробуйте ещё раз в следующем задании.", "Це правильний розв’язок. Спробуйте ще раз у наступному завданні.", "Doğru çözüm bu. Bir sonraki görevde tekrar deneyin.", "Aceasta este soluția corectă. Încearcă din nou la exercițiul următor."],
+    endtitle: ["Geschafft!", "Done!", "تمام شد!", "انتهينا!", "Готово!", "Готово!", "Tamam!", "Gata!"],
+    firsttry: ["beim 1. Versuch richtig", "correct on the first try", "در تلاش اول درست", "صحيح من المحاولة الأولى", "верно с первой попытки", "правильно з першої спроби", "ilk denemede doğru", "corect din prima încercare"],
+    intro_title: ["Sätze mit „dass“", "Sentences with “dass”", "جمله‌های با «dass»", "الجمل مع «dass»", "Предложения с «dass»", "Речення з «dass»", "„dass“ ile cümleler", "Propoziții cu „dass”"],
+    intro_text: ["Du schaust zuerst Beispiele an und entdeckst die Regel selbst. Danach übst du sie. Am Ende wiederholst du „weil“ zusammen mit „dass“.", "First you look at examples and discover the rule yourself. Then you practise it. At the end you revise “weil” together with “dass”.", "اول مثال‌ها را نگاه می‌کنید و قاعده را خودتان کشف می‌کنید. بعد آن را تمرین می‌کنید. در پایان «weil» را همراه با «dass» مرور می‌کنید.", "تنظر أولًا إلى الأمثلة وتكتشف القاعدة بنفسك، ثم تتدرّب عليها. وفي النهاية تراجع «weil» مع «dass».", "Сначала вы смотрите примеры и сами открываете правило. Затем тренируетесь. В конце вы повторяете «weil» вместе с «dass».", "Спочатку ви дивитеся приклади й самі відкриваєте правило. Потім тренуєтеся. Наприкінці повторюєте «weil» разом із «dass».", "Önce örneklere bakar ve kuralı kendiniz keşfedersiniz. Sonra alıştırma yaparsınız. En sonda „weil“ ve „dass“ konularını birlikte tekrar edersiniz.", "Mai întâi te uiți la exemple și descoperi singur regula. Apoi o exersezi. La final recapitulezi „weil” împreună cu „dass”."],
+    wrong_verb: ["Das ist nicht das gesuchte Verb. Such das Verb im Satz.", "That is not the verb we are looking for. Find the verb in the sentence.", "این فعل مورد نظر نیست. فعل جمله را پیدا کنید.", "هذا ليس الفعل المطلوب. ابحث عن الفعل في الجملة.", "Это не тот глагол. Найдите глагол в предложении.", "Це не те дієслово. Знайдіть дієслово в реченні.", "Aranan fiil bu değil. Cümledeki fiili bulun.", "Acesta nu este verbul căutat. Caută verbul din propoziție."],
+
+    d1_title: ["Wo steht das Verb nach „dass“?", "Where is the verb after “dass”?", "فعل بعد از «dass» کجا قرار دارد؟", "أين يقع الفعل بعد «dass»؟", "Где стоит глагол после «dass»?", "Де стоїть дієслово після «dass»?", "„dass“tan sonra fiil nerede durur?", "Unde stă verbul după „dass”?"],
+    d1_task: ["Vergleiche. Tippe im Satz mit „dass“ auf das Verb.", "Compare. Tap the verb in the sentence with “dass”.", "مقایسه کنید. در جمله‌ی دارای «dass» روی فعل بزنید.", "قارن. اضغط على الفعل في الجملة التي فيها «dass».", "Сравните. Нажмите на глагол в предложении с «dass».", "Порівняйте. Натисніть на дієслово в реченні з «dass».", "Karşılaştırın. „dass“lı cümledeki fiile dokunun.", "Compară. Atinge verbul din propoziția cu „dass”."],
+    d1_q: ["Wo steht das Verb im „dass“-Satz?", "Where is the verb in the “dass” clause?", "فعل در جمله‌ی «dass» کجاست؟", "أين يقع الفعل في جملة «dass»؟", "Где стоит глагол в предложении с «dass»?", "Де стоїть дієслово в реченні з «dass»?", "„dass“ cümlesinde fiil nerede duruyor?", "Unde stă verbul în propoziția cu „dass”?"],
+    aftdass: ["Direkt nach „dass“", "Directly after “dass”", "بلافاصله بعد از «dass»", "مباشرةً بعد «dass»", "Сразу после «dass»", "Одразу після «dass»", "„dass“tan hemen sonra", "Imediat după „dass”"],
+    d1_rule: ["Vor „dass“ steht ein Komma. Nach „dass“ kommt zuerst das Subjekt, das Verb steht ganz am Ende. Der Satz vor „dass“ bleibt normal.", "There is a comma before “dass”. After “dass” the subject comes first and the verb is at the very end. The sentence before “dass” stays normal.", "قبل از «dass» ویرگول می‌آید. بعد از «dass» اول فاعل می‌آید و فعل درست در آخر جمله است. جمله‌ی قبل از «dass» عادی می‌ماند.", "قبل «dass» تأتي فاصلة. بعد «dass» يأتي الفاعل أولًا ويكون الفعل في نهاية الجملة. أما الجملة قبل «dass» فتبقى عادية.", "Перед «dass» ставится запятая. После «dass» сначала идёт подлежащее, а глагол стоит в самом конце. Предложение перед «dass» не меняется.", "Перед «dass» ставиться кома. Після «dass» спочатку йде підмет, а дієслово стоїть наприкінці. Речення перед «dass» не змінюється.", "„dass“tan önce virgül konur. „dass“tan sonra önce özne gelir, fiil en sonda durur. „dass“tan önceki cümle normal kalır.", "Înainte de „dass” se pune virgulă. După „dass” vine mai întâi subiectul, iar verbul stă la sfârșit. Propoziția dinaintea lui „dass” rămâne normală."],
+    e1_title: ["Baue den „dass“-Satz", "Build the “dass” clause", "جمله‌ی «dass» را بسازید", "ابنِ جملة «dass»", "Постройте предложение с «dass»", "Побудуйте речення з «dass»", "„dass“ cümlesini kurun", "Construiește propoziția cu „dass”"],
+
+    ek_title: ["Wo kommt das Komma hin?", "Where does the comma go?", "ویرگول کجا می‌آید؟", "أين توضع الفاصلة؟", "Где нужна запятая?", "Де потрібна кома?", "Virgül nereye konur?", "Unde se pune virgula?"],
+    ek_task: ["Tippe auf die Stelle für das Komma. Achtung: Manche Sätze brauchen kein Komma. Dann tippe nur auf „Prüfen“.", "Tap the place for the comma. Careful: some sentences need no comma. Then just tap “Prüfen” (check).", "جای ویرگول را لمس کنید. دقت کنید: بعضی جمله‌ها ویرگول لازم ندارند. در آن صورت فقط «Prüfen» را بزنید.", "اضغط على مكان الفاصلة. انتبه: بعض الجمل لا تحتاج إلى فاصلة، وعندها اضغط فقط على «Prüfen».", "Нажмите на место для запятой. Внимание: в некоторых предложениях запятая не нужна. Тогда просто нажмите «Prüfen».", "Натисніть на місце для коми. Увага: у деяких реченнях кома не потрібна. Тоді просто натисніть «Prüfen».", "Virgülün yerine dokunun. Dikkat: Bazı cümlelerde virgül gerekmez. O zaman yalnızca „Prüfen“e dokunun.", "Atinge locul virgulei. Atenție: unele propoziții nu au nevoie de virgulă. Atunci atinge doar „Prüfen”."],
+    h_k_none: ["Hier gibt es kein „dass“. Der Satz braucht kein Komma.", "There is no “dass” here. The sentence needs no comma.", "اینجا «dass» وجود ندارد. جمله ویرگول لازم ندارد.", "لا توجد «dass» هنا. الجملة لا تحتاج إلى فاصلة.", "Здесь нет «dass». Запятая не нужна.", "Тут немає «dass». Кома не потрібна.", "Burada „dass“ yok. Cümlede virgül gerekmez.", "Aici nu există „dass”. Propoziția nu are nevoie de virgulă."],
+    h_k_pos: ["Noch nicht richtig. Such das Wort „dass“: Wo muss das Komma stehen? Dieser Satz braucht genau ein Komma.", "Not right yet. Find the word “dass”: where must the comma be? This sentence needs exactly one comma.", "هنوز درست نیست. کلمه‌ی «dass» را پیدا کنید: ویرگول کجا باید باشد؟ این جمله دقیقاً یک ویرگول لازم دارد.", "ليس صحيحًا بعد. ابحث عن كلمة «dass»: أين يجب أن تكون الفاصلة؟ تحتاج هذه الجملة إلى فاصلة واحدة بالضبط.", "Пока неверно. Найдите слово «dass»: где должна стоять запятая? В этом предложении нужна ровно одна запятая.", "Поки неправильно. Знайдіть слово «dass»: де має бути кома? У цьому реченні потрібна рівно одна кома.", "Henüz doğru değil. „dass“ kelimesini bulun: Virgül nerede olmalı? Bu cümlede tam olarak bir virgül gerekir.", "Încă nu e corect. Caută cuvântul „dass”: unde trebuie să fie virgula? Propoziția are nevoie de exact o virgulă."],
+
+    d2_title: ["Und mit zwei Verben?", "And with two verbs?", "و وقتی دو فعل داریم؟", "وماذا لو كان هناك فعلان؟", "А если два глагола?", "А якщо два дієслова?", "Peki iki fiil varsa?", "Și cu două verbe?"],
+    d2_task: ["Vergleiche wieder. Tippe im „dass“-Satz auf das konjugierte Verb – das Verb, das sich mit der Person ändert (ich muss, er hat, sie steht …).", "Compare again. Tap the conjugated verb in the “dass” clause – the verb that changes with the person (ich muss, er hat, sie steht …).", "دوباره مقایسه کنید. در جمله‌ی «dass» روی فعل صرف‌شده بزنید – فعلی که با شخص تغییر می‌کند (ich muss, er hat, sie steht …).", "قارن مرة أخرى. اضغط في جملة «dass» على الفعل المصرَّف – الفعل الذي يتغيّر حسب الشخص (ich muss, er hat, sie steht …).", "Снова сравните. Нажмите в предложении с «dass» на спрягаемый глагол – тот, что меняется по лицам (ich muss, er hat, sie steht …).", "Знову порівняйте. Натисніть у реченні з «dass» на відмінюване дієслово – те, що змінюється за особами (ich muss, er hat, sie steht …).", "Yine karşılaştırın. „dass“ cümlesinde çekimli fiile dokunun – kişiye göre değişen fiil (ich muss, er hat, sie steht …).", "Compară din nou. Atinge în propoziția cu „dass” verbul conjugat – cel care se schimbă în funcție de persoană (ich muss, er hat, sie steht …)."],
+    d2_q: ["Welches Verb steht im „dass“-Satz ganz am Ende?", "Which verb is at the very end of the “dass” clause?", "کدام فعل در جمله‌ی «dass» در آخر می‌آید؟", "أيّ فعل يقع في نهاية جملة «dass»؟", "Какой глагол стоит в самом конце предложения с «dass»?", "Яке дієслово стоїть наприкінці речення з «dass»?", "„dass“ cümlesinde en sonda hangi fiil durur?", "Care verb stă la sfârșitul propoziției cu „dass”?"],
+    d2_o0: ["Das Verb im Infinitiv oder Partizip (arbeiten, gefunden)", "The verb in the infinitive or participle (arbeiten, gefunden)", "فعل مصدر یا اسم مفعول (arbeiten, gefunden)", "الفعل في صيغة المصدر أو اسم المفعول (arbeiten, gefunden)", "Глагол в инфинитиве или причастии (arbeiten, gefunden)", "Дієслово в інфінітиві або дієприкметник (arbeiten, gefunden)", "Mastar veya Partizip biçimindeki fiil (arbeiten, gefunden)", "Verbul la infinitiv sau participiu (arbeiten, gefunden)"],
+    d2_o1: ["Das konjugierte Verb (muss, hat, aufsteht)", "The conjugated verb (muss, hat, aufsteht)", "فعل صرف‌شده (muss, hat, aufsteht)", "الفعل المصرَّف (muss, hat, aufsteht)", "Спрягаемый глагол (muss, hat, aufsteht)", "Відмінюване дієслово (muss, hat, aufsteht)", "Çekimli fiil (muss, hat, aufsteht)", "Verbul conjugat (muss, hat, aufsteht)"],
+    d2_o2: ["Mal so, mal so", "Sometimes one, sometimes the other", "گاهی این، گاهی آن", "مرة هكذا ومرة هكذا", "По-разному", "По-різному", "Bazen biri, bazen öbürü", "Când unul, când celălalt"],
+    d2_rule: ["Bei zwei Verben steht das konjugierte Verb ganz am Ende – nach dem Infinitiv oder Partizip. Trennbare Verben sind im „dass“-Satz wieder zusammen: dass sie aufsteht (nicht: dass sie steht … auf).", "With two verbs, the conjugated verb is at the very end – after the infinitive or participle. Separable verbs are joined again in the “dass” clause: dass sie aufsteht (not: dass sie steht … auf).", "وقتی دو فعل داریم، فعل صرف‌شده درست در آخر می‌آید – بعد از مصدر یا اسم مفعول. فعل‌های جداشدنی در جمله‌ی «dass» دوباره به هم می‌چسبند: dass sie aufsteht (نه: dass sie steht … auf).", "عند وجود فعلين يأتي الفعل المصرَّف في النهاية تمامًا – بعد المصدر أو اسم المفعول. والأفعال المنفصلة تعود متصلة في جملة «dass»: dass sie aufsteht (وليس: dass sie steht … auf).", "Если глаголов два, спрягаемый стоит в самом конце – после инфинитива или причастия. Отделяемые глаголы в предложении с «dass» пишутся слитно: dass sie aufsteht (не: dass sie steht … auf).", "Якщо дієслів два, відмінюване стоїть наприкінці – після інфінітива або дієприкметника. Відокремлювані дієслова в реченні з «dass» пишуться разом: dass sie aufsteht (не: dass sie steht … auf).", "İki fiil varsa çekimli fiil en sonda durur – mastardan veya Partizip'ten sonra. Ayrılabilen fiiller „dass“ cümlesinde yeniden birleşir: dass sie aufsteht (yanlış: dass sie steht … auf).", "Când sunt două verbe, verbul conjugat stă la sfârșit – după infinitiv sau participiu. Verbele separabile se scriu din nou împreună în propoziția cu „dass”: dass sie aufsteht (nu: dass sie steht … auf)."],
+    e2_title: ["Zwei Verben, trennbare Verben", "Two verbs and separable verbs", "دو فعل و فعل‌های جداشدنی", "فعلان وأفعال منفصلة", "Два глагола и отделяемые глаголы", "Два дієслова та відокремлювані дієслова", "İki fiil ve ayrılabilen fiiller", "Două verbe și verbe separabile"],
+
+    d3_title: ["Was sagt die Person?", "What does the person say?", "آن شخص چه می‌گوید؟", "ماذا يقول الشخص؟", "Что говорит этот человек?", "Що каже ця людина?", "Kişi ne diyor?", "Ce spune persoana?"],
+    d3_task: ["Eine Person spricht. Eine andere Person erzählt es weiter. Tippe unten alle Wörter an, die anders sind als oben.", "One person speaks. Another person passes it on. Below, tap all the words that are different from above.", "یک نفر صحبت می‌کند و شخص دیگری آن را بازگو می‌کند. در جمله‌ی پایین همه‌ی کلمه‌هایی را که با بالا فرق دارند لمس کنید.", "شخص يتكلم وشخص آخر ينقل كلامه. اضغط في الأسفل على كل الكلمات التي تختلف عن الأعلى.", "Один человек говорит, другой передаёт его слова. Нажмите внизу на все слова, которые отличаются от верхних.", "Одна людина говорить, інша передає її слова. Натисніть унизу на всі слова, які відрізняються від верхніх.", "Bir kişi konuşuyor, başka biri bunu aktarıyor. Aşağıda yukarıdakinden farklı olan bütün kelimelere dokunun.", "O persoană vorbește, alta povestește mai departe. Atinge jos toate cuvintele care sunt diferite de cele de sus."],
+    wrong_same: ["Dieses Wort steht auch oben genauso. Such ein Wort, das neu ist.", "This word is exactly the same above. Find a word that is new.", "این کلمه در بالا هم دقیقاً همین است. کلمه‌ای را پیدا کنید که جدید است.", "هذه الكلمة موجودة كما هي في الأعلى. ابحث عن كلمة جديدة.", "Это слово есть и вверху в том же виде. Найдите новое слово.", "Це слово є й угорі в такому самому вигляді. Знайдіть нове слово.", "Bu kelime yukarıda da aynen var. Yeni olan bir kelime bulun.", "Acest cuvânt apare la fel și sus. Caută un cuvânt nou."],
+    d3_look: ["Gut! Schau jetzt auf die markierten Wörter: Was ist passiert?", "Good! Now look at the highlighted words: What happened?", "آفرین! حالا به کلمه‌های مشخص‌شده نگاه کنید: چه اتفاقی افتاده است؟", "جيد! انظر الآن إلى الكلمات الملوّنة: ماذا حدث؟", "Хорошо! Посмотрите на выделенные слова: что произошло?", "Добре! Подивіться на виділені слова: що сталося?", "Güzel! Şimdi renkli kelimelere bakın: Ne oldu?", "Bine! Acum uită-te la cuvintele marcate: ce s-a întâmplat?"],
+    d3_q: ["Was ändert sich, wenn du weitererzählst, was jemand sagt?", "What changes when you pass on what someone says?", "وقتی حرف کسی را بازگو می‌کنید، چه چیزی تغییر می‌کند؟", "ما الذي يتغيّر عندما تنقل كلام شخص آخر؟", "Что меняется, когда вы передаёте чужие слова?", "Що змінюється, коли ви передаєте чужі слова?", "Birinin söylediğini aktarırken ne değişir?", "Ce se schimbă când povestești mai departe ce spune cineva?"],
+    d3_o0: ["Nur die Position vom Verb", "Only the position of the verb", "فقط جای فعل", "موضع الفعل فقط", "Только место глагола", "Лише місце дієслова", "Yalnızca fiilin yeri", "Doar poziția verbului"],
+    d3_o1: ["Auch die Person (ich → er/sie) – und dazu passt das Verb", "The person too (ich → er/sie) – and the verb matches it", "شخص هم تغییر می‌کند (ich ← er/sie) – و فعل با آن هماهنگ می‌شود", "يتغيّر الشخص أيضًا (ich ← er/sie) – والفعل يتطابق معه", "Меняется и лицо (ich → er/sie) – и глагол согласуется с ним", "Змінюється й особа (ich → er/sie) – і дієслово узгоджується з нею", "Kişi de değişir (ich → er/sie) – fiil de ona uyar", "Și persoana (ich → er/sie) – iar verbul se acordă cu ea"],
+    d3_o2: ["Nichts, man schreibt alles gleich", "Nothing, everything is written the same", "هیچ چیز، همه‌چیز یکسان نوشته می‌شود", "لا شيء، يُكتب كل شيء كما هو", "Ничего, всё пишется так же", "Нічого, все пишеться так само", "Hiçbir şey, her şey aynı yazılır", "Nimic, totul se scrie la fel"],
+    d3_rule: ["Die Person ändert sich: ich → er / sie, wir → sie. Auch „mein“ und „unser“ ändern sich: mein → sein / ihr, unser → ihr. Das Verb passt zur neuen Person und steht am Ende.", "The person changes: ich → er / sie, wir → sie. “mein” and “unser” change too: mein → sein / ihr, unser → ihr. The verb matches the new person and goes to the end.", "شخص تغییر می‌کند: ich ← er / sie و wir ← sie. «mein» و «unser» هم تغییر می‌کنند: mein ← sein / ihr و unser ← ihr. فعل با شخص جدید هماهنگ می‌شود و در آخر می‌آید.", "يتغيّر الشخص: ich ← er / sie و wir ← sie. وتتغيّر «mein» و«unser» أيضًا: mein ← sein / ihr و unser ← ihr. يتطابق الفعل مع الشخص الجديد ويأتي في النهاية.", "Лицо меняется: ich → er / sie, wir → sie. Меняются и «mein», «unser»: mein → sein / ihr, unser → ihr. Глагол согласуется с новым лицом и стоит в конце.", "Особа змінюється: ich → er / sie, wir → sie. Змінюються й «mein», «unser»: mein → sein / ihr, unser → ihr. Дієслово узгоджується з новою особою та стоїть у кінці.", "Kişi değişir: ich → er / sie, wir → sie. „mein“ ve „unser“ de değişir: mein → sein / ihr, unser → ihr. Fiil yeni kişiye uyar ve sona gider.", "Persoana se schimbă: ich → er / sie, wir → sie. Se schimbă și „mein” și „unser”: mein → sein / ihr, unser → ihr. Verbul se acordă cu noua persoană și stă la sfârșit."],
+    e3_title: ["Erzähle weiter", "Pass it on", "بازگو کنید", "انقل الكلام", "Передайте слова", "Передайте слова", "Aktarın", "Povestește mai departe"],
+    e3_task: ["Baue den „dass“-Satz. Achtung: Nicht alle Wörter passen! Einige bleiben übrig.", "Build the “dass” clause. Careful: not all words fit! Some are left over.", "جمله‌ی «dass» را بسازید. دقت کنید: همه‌ی کلمه‌ها مناسب نیستند! چند کلمه اضافه می‌ماند.", "ابنِ جملة «dass». انتبه: ليست كل الكلمات مناسبة! سيبقى بعضها.", "Постройте предложение с «dass». Внимание: подходят не все слова! Некоторые останутся лишними.", "Побудуйте речення з «dass». Увага: підходять не всі слова! Деякі залишаться зайвими.", "„dass“ cümlesini kurun. Dikkat: Bütün kelimeler uymuyor! Bazıları artacak.", "Construiește propoziția cu „dass”. Atenție: nu toate cuvintele se potrivesc! Unele rămân."],
+    h_person: ["Prüfe die Person: Jetzt erzählt jemand anderes. Welche Wörter passen nicht mehr?", "Check the person: now someone else is telling it. Which words no longer fit?", "شخص را بررسی کنید: حالا شخص دیگری تعریف می‌کند. کدام کلمه‌ها دیگر مناسب نیستند؟", "تحقّق من الشخص: الآن يتكلم شخص آخر. أيّ الكلمات لم تعد مناسبة؟", "Проверьте лицо: теперь рассказывает другой человек. Какие слова больше не подходят?", "Перевірте особу: тепер розповідає інша людина. Які слова вже не підходять?", "Kişiyi kontrol edin: Artık başkası anlatıyor. Hangi kelimeler artık uymuyor?", "Verifică persoana: acum povestește altcineva. Ce cuvinte nu se mai potrivesc?"],
+
+    d4_title: ["„das“ oder „dass“?", "“das” or “dass”?", "«das» یا «dass»؟", "«das» أم «dass»؟", "«das» или «dass»?", "«das» чи «dass»?", "„das“ mı „dass“ mı?", "„das” sau „dass”?"],
+    d4_task: ["„das“ und „dass“ klingen gleich. Vergleiche und tippe im Satz mit „dass“ auf das Verb.", "“das” and “dass” sound the same. Compare and tap the verb in the sentence with “dass”.", "«das» و «dass» یک‌جور تلفظ می‌شوند. مقایسه کنید و در جمله‌ی دارای «dass» روی فعل بزنید.", "تُنطق «das» و«dass» بالطريقة نفسها. قارن واضغط على الفعل في الجملة التي فيها «dass».", "«das» и «dass» звучат одинаково. Сравните и нажмите на глагол в предложении с «dass».", "«das» і «dass» звучать однаково. Порівняйте й натисніть на дієслово в реченні з «dass».", "„das“ ve „dass“ aynı okunur. Karşılaştırın ve „dass“lı cümledeki fiile dokunun.", "„das” și „dass” se pronunță la fel. Compară și atinge verbul din propoziția cu „dass”."],
+    d4_q: ["Wann schreibt man „dass“ mit ss?", "When do you write “dass” with ss?", "چه وقت «dass» را با ss می‌نویسیم؟", "متى نكتب «dass» بحرفي ss؟", "Когда пишется «dass» с двумя s?", "Коли пишеться «dass» із двома s?", "„dass“ ne zaman çift s ile yazılır?", "Când se scrie „dass” cu ss?"],
+    d4_o0: ["Immer nach einem Komma", "Always after a comma", "همیشه بعد از ویرگول", "دائمًا بعد الفاصلة", "Всегда после запятой", "Завжди після коми", "Her zaman virgülden sonra", "Întotdeauna după virgulă"],
+    d4_o1: ["Wenn es zwei Satzteile verbindet und das Verb ans Ende geht", "When it connects two clauses and the verb goes to the end", "وقتی دو بخش جمله را وصل می‌کند و فعل به آخر می‌رود", "عندما تربط بين جزأين من الجملة ويذهب الفعل إلى النهاية", "Когда оно соединяет две части предложения и глагол уходит в конец", "Коли воно з’єднує дві частини речення й дієслово йде в кінець", "İki cümle bölümünü bağladığında ve fiil sona gittiğinde", "Când leagă două propoziții și verbul merge la sfârșit"],
+    d4_o2: ["Wenn danach ein Nomen kommt", "When a noun follows", "وقتی بعد از آن اسم می‌آید", "عندما يأتي بعدها اسم", "Когда после него идёт существительное", "Коли після нього йде іменник", "Ardından bir isim geldiğinde", "Când urmează un substantiv"],
+    d4_rule: ["„das“ ist ein Artikel (das Büro) oder ein Pronomen (Das ist gut.). Probe: Kannst du „dieses“ oder „dies“ sagen? Dann schreibst du „das“. „dass“ verbindet zwei Satzteile: Komma davor, Verb am Ende. Ein Komma allein ist kein Beweis!", "“das” is an article (das Büro) or a pronoun (Das ist gut.). Test: can you say “dieses” or “dies” instead? Then write “das”. “dass” connects two clauses: comma before it, verb at the end. A comma alone proves nothing!", "«das» حرف تعریف است (das Büro) یا ضمیر (Das ist gut.). آزمایش: می‌توانید «dieses» یا «dies» بگویید؟ پس «das» بنویسید. «dass» دو بخش جمله را وصل می‌کند: ویرگول قبل از آن و فعل در آخر. ویرگول به‌تنهایی دلیل نیست!", "«das» أداة تعريف (das Büro) أو ضمير (Das ist gut.). اختبار: هل يمكنك أن تقول «dieses» أو «dies»؟ إذن اكتب «das». أما «dass» فتربط بين جزأين: فاصلة قبلها والفعل في النهاية. الفاصلة وحدها ليست دليلًا!", "«das» – это артикль (das Büro) или местоимение (Das ist gut.). Проверка: можно сказать «dieses» или «dies»? Тогда пишите «das». «dass» соединяет две части предложения: запятая перед ним, глагол в конце. Одна запятая ещё ничего не доказывает!", "«das» – це артикль (das Büro) або займенник (Das ist gut.). Перевірка: можна сказати «dieses» або «dies»? Тоді пишіть «das». «dass» з’єднує дві частини речення: кома перед ним, дієслово в кінці. Сама лише кома ще нічого не доводить!", "„das“ bir artikeldir (das Büro) ya da zamirdir (Das ist gut.). Test: Yerine „dieses“ veya „dies“ diyebiliyor musunuz? O zaman „das“ yazın. „dass“ iki cümle bölümünü bağlar: önünde virgül, fiil sonda. Tek başına virgül kanıt değildir!", "„das” este articol (das Büro) sau pronume (Das ist gut.). Test: poți spune „dieses” sau „dies”? Atunci scrii „das”. „dass” leagă două propoziții: virgulă înainte, verbul la sfârșit. Virgula singură nu este o dovadă!"],
+    e4_title: ["„das“ oder „dass“?", "“das” or “dass”?", "«das» یا «dass»؟", "«das» أم «dass»؟", "«das» или «dass»?", "«das» чи «dass»?", "„das“ mı „dass“ mı?", "„das” sau „dass”?"],
+    pick_task: ["Was passt in die Lücke? Tippe das richtige Wort an.", "What fits in the gap? Tap the correct word.", "کدام کلمه در جای خالی مناسب است؟ کلمه‌ی درست را لمس کنید.", "ما الذي يناسب الفراغ؟ اضغط على الكلمة الصحيحة.", "Что подходит в пропуск? Нажмите на правильное слово.", "Що підходить у пропуск? Натисніть на правильне слово.", "Boşluğa ne uyar? Doğru kelimeye dokunun.", "Ce se potrivește în spațiul liber? Atinge cuvântul corect."],
+    w_art: ["Hier gehört das Wort zum Nomen: Es ist ein Artikel. Probe: „dieses“ passt.", "Here the word belongs to the noun: it is an article. Test: “dieses” fits.", "اینجا این کلمه به اسم تعلق دارد: حرف تعریف است. آزمایش: «dieses» مناسب است.", "الكلمة هنا تابعة للاسم: إنها أداة تعريف. الاختبار: «dieses» مناسبة.", "Здесь слово относится к существительному: это артикль. Проверка: «dieses» подходит.", "Тут слово стосується іменника: це артикль. Перевірка: «dieses» підходить.", "Burada kelime isme aittir: artikeldir. Test: „dieses“ uyuyor.", "Aici cuvântul ține de substantiv: este articol. Test: „dieses” se potrivește."],
+    w_pron: ["Hier ist das Wort ein Pronomen. Probe: „dies“ passt. Das Komma allein macht noch kein „dass“.", "Here the word is a pronoun. Test: “dies” fits. A comma alone does not make it “dass”.", "اینجا این کلمه ضمیر است. آزمایش: «dies» مناسب است. ویرگول به‌تنهایی آن را «dass» نمی‌کند.", "الكلمة هنا ضمير. الاختبار: «dies» مناسبة. الفاصلة وحدها لا تجعلها «dass».", "Здесь это местоимение. Проверка: «dies» подходит. Одна запятая ещё не делает его «dass».", "Тут це займенник. Перевірка: «dies» підходить. Сама лише кома ще не робить його «dass».", "Burada kelime zamirdir. Test: „dies“ uyuyor. Tek başına virgül onu „dass“ yapmaz.", "Aici cuvântul este pronume. Test: „dies” se potrivește. Virgula singură nu îl face „dass”."],
+    w_dass: ["Hier verbindet das Wort zwei Satzteile, und das Verb steht am Ende. „dieses“ passt nicht.", "Here the word connects two clauses and the verb is at the end. “dieses” does not fit.", "اینجا این کلمه دو بخش جمله را وصل می‌کند و فعل در آخر است. «dieses» مناسب نیست.", "الكلمة هنا تربط بين جزأين والفعل في النهاية. «dieses» لا تناسب.", "Здесь слово соединяет две части, а глагол стоит в конце. «dieses» не подходит.", "Тут слово з’єднує дві частини, а дієслово стоїть у кінці. «dieses» не підходить.", "Burada kelime iki bölümü bağlıyor ve fiil sonda. „dieses“ uymuyor.", "Aici cuvântul leagă două propoziții, iar verbul stă la sfârșit. „dieses” nu se potrivește."],
+
+    rep_head: ["Wiederholung: „weil“ und „dass“", "Revision: “weil” and “dass”", "مرور: «weil» و «dass»", "مراجعة: «weil» و«dass»", "Повторение: «weil» и «dass»", "Повторення: «weil» і «dass»", "Tekrar: „weil“ ve „dass“", "Recapitulare: „weil” și „dass”"],
+    d5_title: ["„weil“ und „dass“: gleich und verschieden", "“weil” and “dass”: same and different", "«weil» و «dass»: شباهت و تفاوت", "«weil» و«dass»: التشابه والاختلاف", "«weil» и «dass»: общее и разное", "«weil» і «dass»: спільне й відмінне", "„weil“ ve „dass“: ortak ve farklı yönler", "„weil” și „dass”: asemănări și deosebiri"],
+    d5_task: ["Lies Frage und Antwort. Tippe in jeder Antwort auf das Verb am Satzteil mit „weil“ oder „dass“.", "Read the question and answer. In each answer, tap the verb of the clause with “weil” or “dass”.", "پرسش و پاسخ را بخوانید. در هر پاسخ روی فعلِ بخشی که «weil» یا «dass» دارد بزنید.", "اقرأ السؤال والجواب. اضغط في كل جواب على فعل الجزء الذي فيه «weil» أو «dass».", "Прочитайте вопрос и ответ. В каждом ответе нажмите на глагол части с «weil» или «dass».", "Прочитайте запитання й відповідь. У кожній відповіді натисніть на дієслово частини з «weil» або «dass».", "Soruyu ve cevabı okuyun. Her cevapta „weil“ veya „dass“ bulunan bölümün fiiline dokunun.", "Citește întrebarea și răspunsul. În fiecare răspuns, atinge verbul din partea cu „weil” sau „dass”."],
+    d5_q: ["Was ist bei „weil“ und „dass“ gleich?", "What is the same with “weil” and “dass”?", "چه چیزی در «weil» و «dass» یکسان است؟", "ما المشترك بين «weil» و«dass»؟", "Что общего у «weil» и «dass»?", "Що спільного в «weil» і «dass»?", "„weil“ ve „dass“ta ortak olan nedir?", "Ce au în comun „weil” și „dass”?"],
+    d5_o0: ["Komma davor und Verb am Ende", "Comma before it and verb at the end", "ویرگول قبل از آن و فعل در آخر", "فاصلة قبلها والفعل في النهاية", "Запятая перед ним и глагол в конце", "Кома перед ним і дієслово в кінці", "Önünde virgül ve fiil sonda", "Virgulă înainte și verbul la sfârșit"],
+    d5_o1: ["Komma davor und Verb auf Position 2", "Comma before it and verb in position 2", "ویرگول قبل از آن و فعل در جایگاه ۲", "فاصلة قبلها والفعل في الموضع الثاني", "Запятая перед ним и глагол на 2-м месте", "Кома перед ним і дієслово на 2-му місці", "Önünde virgül ve fiil 2. sırada", "Virgulă înainte și verbul pe poziția 2"],
+    d5_o2: ["Beide nennen einen Grund", "Both give a reason", "هر دو دلیل بیان می‌کنند", "كلتاهما تذكر السبب", "Оба называют причину", "Обидва називають причину", "İkisi de neden bildirir", "Amândouă indică un motiv"],
+    d5_q2: ["Welches Wort antwortet auf die Frage „Warum?“", "Which word answers the question “Why?”", "کدام کلمه به پرسش «چرا؟» پاسخ می‌دهد؟", "أيّ كلمة تجيب عن سؤال «لماذا؟»", "Какое слово отвечает на вопрос «Почему?»", "Яке слово відповідає на запитання «Чому?»", "Hangi kelime „Neden?“ sorusuna cevap verir?", "Care cuvânt răspunde la întrebarea „De ce?”"],
+    d5_p0: ["weil", "weil", "weil", "weil", "weil", "weil", "weil", "weil"],
+    d5_p1: ["dass", "dass", "dass", "dass", "dass", "dass", "dass", "dass"],
+    d5_rule: ["Gleich: Komma davor, Verb am Ende. Verschieden: „weil“ nennt einen Grund (Warum?). „dass“ sagt, was jemand sagt, denkt, findet, hofft oder weiß (Was?).", "Same: comma before it, verb at the end. Different: “weil” gives a reason (Why?). “dass” tells what someone says, thinks, finds, hopes or knows (What?).", "یکسان: ویرگول قبل از آن و فعل در آخر. متفاوت: «weil» دلیل را می‌گوید (چرا؟). «dass» می‌گوید کسی چه می‌گوید، فکر می‌کند، نظرش چیست، امیدوار است یا می‌داند (چه؟).", "المشترك: فاصلة قبلها والفعل في النهاية. المختلف: «weil» تذكر السبب (لماذا؟)، و«dass» تبيّن ما يقوله شخص أو يفكر فيه أو يراه أو يأمله أو يعرفه (ماذا؟).", "Общее: запятая перед ним, глагол в конце. Разное: «weil» называет причину (почему?). «dass» говорит, что кто-то говорит, думает, считает, на что надеется или что знает (что?).", "Спільне: кома перед ним, дієслово в кінці. Відмінне: «weil» називає причину (чому?). «dass» говорить, що хтось каже, думає, вважає, на що сподівається чи що знає (що?).", "Ortak: önünde virgül, fiil sonda. Farklı: „weil“ neden bildirir (Neden?). „dass“ birinin ne söylediğini, düşündüğünü, nasıl bulduğunu, ne umduğunu veya bildiğini anlatır (Ne?).", "Comun: virgulă înainte, verbul la sfârșit. Diferit: „weil” indică un motiv (De ce?). „dass” arată ce spune, crede, consideră, speră sau știe cineva (Ce?)."],
+    r1_title: ["„weil“ oder „dass“?", "“weil” or “dass”?", "«weil» یا «dass»؟", "«weil» أم «dass»؟", "«weil» или «dass»?", "«weil» чи «dass»?", "„weil“ mi „dass“ mı?", "„weil” sau „dass”?"],
+    w_weil: ["Hier steht ein Grund. Du kannst fragen: „Warum?“", "This is a reason. You can ask: “Warum?” (Why?)", "اینجا دلیل آمده است. می‌توانید بپرسید: «Warum?» (چرا؟)", "هنا يُذكر سبب. يمكنك أن تسأل: «Warum?» (لماذا؟)", "Здесь называется причина. Можно спросить: «Warum?» (Почему?)", "Тут названо причину. Можна запитати: «Warum?» (Чому?)", "Burada bir neden var. „Warum?“ (Neden?) diye sorabilirsiniz.", "Aici este un motiv. Poți întreba: „Warum?” (De ce?)"],
+    w_dass2: ["Hier ist kein Grund. Hier steht, was jemand sagt, denkt, hofft, weiß oder wichtig findet.", "This is not a reason. It tells what someone says, thinks, hopes, knows or finds important.", "اینجا دلیلی نیست. اینجا گفته می‌شود کسی چه می‌گوید، فکر می‌کند، امیدوار است، می‌داند یا مهم می‌داند.", "لا يوجد سبب هنا، بل ما يقوله شخص أو يفكر فيه أو يأمله أو يعرفه أو يراه مهمًا.", "Это не причина. Здесь то, что кто-то говорит, думает, надеется, знает или считает важным.", "Це не причина. Тут те, що хтось каже, думає, на що сподівається, що знає чи вважає важливим.", "Burada neden yok. Birinin ne söylediği, düşündüğü, umduğu, bildiği veya önemli bulduğu anlatılıyor.", "Aici nu este un motiv. Se spune ce zice, crede, speră, știe sau consideră important cineva."],
+    r2_title: ["Alles zusammen: baue ganze Sätze", "All together: build whole sentences", "همه با هم: جمله‌های کامل بسازید", "الكل معًا: ابنِ جملًا كاملة", "Всё вместе: стройте целые предложения", "Усе разом: будуйте цілі речення", "Hepsi birlikte: tam cümleler kurun", "Totul împreună: construiește propoziții întregi"],
+    r2_task: ["Lies die Frage und baue die ganze Antwort. In manchen Antworten gibt es „dass“ und „weil“. Die Kommas kommen automatisch.", "Read the question and build the whole answer. Some answers contain both “dass” and “weil”. The commas are added automatically.", "پرسش را بخوانید و پاسخ کامل بسازید. بعضی پاسخ‌ها هم «dass» دارند و هم «weil». ویرگول‌ها خودکار اضافه می‌شوند.", "اقرأ السؤال وابنِ الجواب كاملًا. بعض الأجوبة فيها «dass» و«weil» معًا. تُضاف الفواصل تلقائيًا.", "Прочитайте вопрос и постройте весь ответ. В некоторых ответах есть и «dass», и «weil». Запятые ставятся автоматически.", "Прочитайте запитання й побудуйте всю відповідь. У деяких відповідях є і «dass», і «weil». Коми ставляться автоматично.", "Soruyu okuyun ve cevabın tamamını kurun. Bazı cevaplarda hem „dass“ hem „weil“ var. Virgüller otomatik eklenir.", "Citește întrebarea și construiește răspunsul întreg. Unele răspunsuri conțin și „dass”, și „weil”. Virgulele apar automat."],
+
+    h_end: ["Denk an die Regel: Nach „dass“ und „weil“ steht das konjugierte Verb ganz am Ende dieses Satzteils.", "Remember the rule: after “dass” and “weil” the conjugated verb is at the very end of that clause.", "قاعده را به یاد بیاورید: بعد از «dass» و «weil» فعل صرف‌شده در آخر همان بخش جمله می‌آید.", "تذكّر القاعدة: بعد «dass» و«weil» يأتي الفعل المصرَّف في نهاية ذلك الجزء من الجملة.", "Вспомните правило: после «dass» и «weil» спрягаемый глагол стоит в самом конце этой части.", "Згадайте правило: після «dass» і «weil» відмінюване дієслово стоїть наприкінці цієї частини.", "Kuralı hatırlayın: „dass“ ve „weil“dan sonra çekimli fiil o bölümün en sonunda durur.", "Amintește-ți regula: după „dass” și „weil” verbul conjugat stă la sfârșitul acelei părți."],
+    h_subj: ["Das Verb steht richtig am Ende. Prüfe die anderen Wörter: Zuerst kommt das Subjekt.", "The verb is correctly at the end. Check the other words: the subject comes first.", "فعل به‌درستی در آخر است. بقیه‌ی کلمه‌ها را بررسی کنید: اول فاعل می‌آید.", "الفعل في مكانه الصحيح في النهاية. تحقّق من بقية الكلمات: الفاعل يأتي أولًا.", "Глагол правильно стоит в конце. Проверьте остальные слова: сначала идёт подлежащее.", "Дієслово правильно стоїть у кінці. Перевірте інші слова: спочатку йде підмет.", "Fiil doğru yerde, sonda. Diğer kelimeleri kontrol edin: önce özne gelir.", "Verbul este corect la sfârșit. Verifică restul cuvintelor: mai întâi vine subiectul."],
+    h_main: ["Prüfe den ersten Satzteil: Er ist ein normaler Satz mit dem Verb auf Position 2. Erst danach kommt „dass“ oder „weil“.", "Check the first part: it is a normal sentence with the verb in position 2. “dass” or “weil” comes after it.", "بخش اول را بررسی کنید: یک جمله‌ی عادی است و فعل در جایگاه ۲ است. «dass» یا «weil» بعد از آن می‌آید.", "تحقّق من الجزء الأول: إنه جملة عادية والفعل في الموضع الثاني. وبعده تأتي «dass» أو «weil».", "Проверьте первую часть: это обычное предложение с глаголом на 2-м месте. «dass» или «weil» идёт после неё.", "Перевірте першу частину: це звичайне речення з дієсловом на 2-му місці. «dass» або «weil» йде після неї.", "İlk bölümü kontrol edin: Fiili 2. sırada olan normal bir cümledir. „dass“ veya „weil“ ondan sonra gelir.", "Verifică prima parte: este o propoziție normală cu verbul pe poziția 2. „dass” sau „weil” vine după ea."],
+    h_logic: ["Die Wortstellung stimmt, aber der Sinn passt nicht. Was ist der Grund? Der Grund steht nach „weil“.", "The word order is right, but the meaning does not fit. What is the reason? The reason comes after “weil”.", "ترتیب کلمات درست است، اما معنی مناسب نیست. دلیل چیست؟ دلیل بعد از «weil» می‌آید.", "ترتيب الكلمات صحيح لكن المعنى لا يناسب. ما السبب؟ السبب يأتي بعد «weil».", "Порядок слов верный, но смысл не подходит. Что является причиной? Причина стоит после «weil».", "Порядок слів правильний, але зміст не підходить. Що є причиною? Причина стоїть після «weil».", "Kelime sırası doğru ama anlam uymuyor. Neden hangisi? Neden „weil“dan sonra gelir.", "Ordinea cuvintelor e corectă, dar sensul nu se potrivește. Care este motivul? Motivul vine după „weil”."],
+
+    ds_e1: ["Beispiele ansehen: Wo steht das Verb nach „dass“?", "Look at examples: where is the verb after “dass”?", "دیدن مثال‌ها: فعل بعد از «dass» کجا قرار دارد؟", "مشاهدة الأمثلة: أين يقع الفعل بعد «dass»؟", "Посмотреть примеры: где стоит глагол после «dass»?", "Переглянути приклади: де стоїть дієслово після «dass»?", "Örneklere bakmak: „dass“tan sonra fiil nerede durur?", "Văd exemple: unde stă verbul după „dass”?"],
+    ds_u1: ["Ich kann einfache „dass“-Sätze mit einem Verb bauen.", "I can build simple “dass” clauses with one verb.", "می‌توانم جمله‌های ساده‌ی «dass» با یک فعل بسازم.", "أستطيع بناء جمل «dass» بسيطة بفعل واحد.", "Я умею строить простые предложения с «dass» с одним глаголом.", "Я вмію будувати прості речення з «dass» з одним дієсловом.", "Tek fiilli basit „dass“ cümleleri kurabilirim.", "Pot construi propoziții simple cu „dass” cu un singur verb."],
+    ds_u2: ["Ich kann das Komma vor „dass“ richtig setzen.", "I can put the comma before “dass” correctly.", "می‌توانم ویرگول قبل از «dass» را درست بگذارم.", "أستطيع وضع الفاصلة قبل «dass» بشكل صحيح.", "Я умею правильно ставить запятую перед «dass».", "Я вмію правильно ставити кому перед «dass».", "„dass“tan önceki virgülü doğru koyabilirim.", "Pot pune corect virgula înainte de „dass”."],
+    ds_e2: ["Beispiele ansehen: Zwei Verben und trennbare Verben im „dass“-Satz", "Look at examples: two verbs and separable verbs in the “dass” clause", "دیدن مثال‌ها: دو فعل و فعل‌های جداشدنی در جمله‌ی «dass»", "مشاهدة الأمثلة: فعلان وأفعال منفصلة في جملة «dass»", "Посмотреть примеры: два глагола и отделяемые глаголы в предложении с «dass»", "Переглянути приклади: два дієслова та відокремлювані дієслова в реченні з «dass»", "Örneklere bakmak: „dass“ cümlesinde iki fiil ve ayrılabilen fiiller", "Văd exemple: două verbe și verbe separabile în propoziția cu „dass”"],
+    ds_u3: ["Ich kann „dass“-Sätze mit Modalverb, Perfekt und trennbaren Verben bauen.", "I can build “dass” clauses with modal verbs, the perfect tense and separable verbs.", "می‌توانم جمله‌های «dass» با فعل وجهی، زمان Perfekt و فعل‌های جداشدنی بسازم.", "أستطيع بناء جمل «dass» فيها فعل ناقص (Modalverb) وزمن Perfekt وأفعال منفصلة.", "Я умею строить предложения с «dass» с модальным глаголом, Perfekt и отделяемыми глаголами.", "Я вмію будувати речення з «dass» з модальним дієсловом, Perfekt і відокремлюваними дієсловами.", "Modal fiilli, Perfekt’li ve ayrılabilen fiilli „dass“ cümleleri kurabilirim.", "Pot construi propoziții cu „dass” cu verb modal, perfect și verbe separabile."],
+    ds_e3: ["Beispiele ansehen: Was ändert sich beim Weitererzählen?", "Look at examples: what changes when you pass on what someone says?", "دیدن مثال‌ها: هنگام بازگو کردن حرف دیگران چه چیزی تغییر می‌کند؟", "مشاهدة الأمثلة: ما الذي يتغيّر عند نقل الكلام؟", "Посмотреть примеры: что меняется при передаче чужих слов?", "Переглянути приклади: що змінюється, коли передаєш чужі слова?", "Örneklere bakmak: Birinin sözünü aktarırken ne değişir?", "Văd exemple: ce se schimbă când povestesc mai departe?"],
+    ds_u4: ["Ich kann weitererzählen, was eine andere Person sagt (ich → er/sie).", "I can pass on what another person says (ich → er/sie).", "می‌توانم حرف شخص دیگری را بازگو کنم (ich ← er/sie).", "أستطيع نقل ما يقوله شخص آخر (ich ← er/sie).", "Я умею передавать слова другого человека (ich → er/sie).", "Я вмію передавати слова іншої людини (ich → er/sie).", "Başka birinin söylediğini aktarabilirim (ich → er/sie).", "Pot povesti mai departe ce spune altă persoană (ich → er/sie)."],
+    ds_e4: ["Beispiele ansehen: Was ist der Unterschied zwischen „das“ und „dass“?", "Look at examples: what is the difference between “das” and “dass”?", "دیدن مثال‌ها: تفاوت «das» و «dass» چیست؟", "مشاهدة الأمثلة: ما الفرق بين «das» و«dass»؟", "Посмотреть примеры: в чём разница между «das» и «dass»?", "Переглянути приклади: яка різниця між «das» і «dass»?", "Örneklere bakmak: „das“ ile „dass“ arasındaki fark nedir?", "Văd exemple: care e diferența dintre „das” și „dass”?"],
+    ds_u5: ["Ich kann „das“ und „dass“ beim Schreiben unterscheiden.", "I can tell “das” and “dass” apart in writing.", "می‌توانم «das» و «dass» را در نوشتن از هم تشخیص دهم.", "أستطيع التمييز بين «das» و«dass» في الكتابة.", "Я умею различать «das» и «dass» на письме.", "Я вмію розрізняти «das» і «dass» на письмі.", "Yazarken „das“ ile „dass“ı ayırt edebilirim.", "Pot deosebi în scris „das” de „dass”."],
+    ds_we: ["Beispiele ansehen: „weil“ und „dass“ vergleichen", "Look at examples: compare “weil” and “dass”", "دیدن مثال‌ها: مقایسه‌ی «weil» و «dass»", "مشاهدة الأمثلة: المقارنة بين «weil» و«dass»", "Посмотреть примеры: сравнить «weil» и «dass»", "Переглянути приклади: порівняти «weil» і «dass»", "Örneklere bakmak: „weil“ ile „dass“ı karşılaştırmak", "Văd exemple: compar „weil” și „dass”"],
+    ds_w1: ["Ich kann entscheiden: „weil“ oder „dass“?", "I can decide: “weil” or “dass”?", "می‌توانم تصمیم بگیرم: «weil» یا «dass»؟", "أستطيع أن أقرر: «weil» أم «dass»؟", "Я умею выбирать: «weil» или «dass»?", "Я вмію вибирати: «weil» чи «dass»?", "Karar verebilirim: „weil“ mi „dass“ mı?", "Pot decide: „weil” sau „dass”?"],
+    ds_w2: ["Ich kann lange Antworten mit „weil“ und „dass“ bauen, auch mit beiden in einem Satz.", "I can build long answers with “weil” and “dass”, even with both in one sentence.", "می‌توانم پاسخ‌های بلند با «weil» و «dass» بسازم، حتی با هر دو در یک جمله.", "أستطيع بناء أجوبة طويلة مع «weil» و«dass»، حتى بكلتيهما في جملة واحدة.", "Я умею строить длинные ответы с «weil» и «dass», даже с обоими в одном предложении.", "Я вмію будувати довгі відповіді з «weil» і «dass», навіть з обома в одному реченні.", "„weil“ ve „dass“ ile uzun cevaplar kurabilirim, ikisi aynı cümlede olsa da.", "Pot construi răspunsuri lungi cu „weil” și „dass”, chiar cu amândouă în aceeași propoziție."],
+    nav_hint: ["Wo möchtest du anfangen? Lies die Beschreibungen. Tippe auf den Teil, der zu dir passt.", "Where would you like to start? Read the descriptions. Tap the part that suits you.", "از کجا می‌خواهید شروع کنید؟ توضیح‌ها را بخوانید. روی بخشی که برایتان مناسب است بزنید.", "من أين تريد أن تبدأ؟ اقرأ الأوصاف واضغط على الجزء الذي يناسبك.", "С чего хотите начать? Прочитайте описания. Нажмите на часть, которая вам подходит.", "З чого хочете почати? Прочитайте описи. Натисніть на частину, яка вам підходить.", "Nereden başlamak istersiniz? Açıklamaları okuyun. Size uyan bölüme dokunun.", "De unde vrei să începi? Citește descrierile. Atinge partea care ți se potrivește."],
+
+  };
+
+  var STEPS = [
+    { kind: "intro" },
+
+    { kind: "discover", label: "Entdecken 1", desc: "ds_e1", sample: "Ich finde, dass der Chef nett ist.", title: "d1_title", task: "d1_task", tags: ["Normaler Satz", "Mit dass"], wrongKey: "wrong_verb",
+      examples: [
+        { simple: ["Der", "Chef", "ist", "nett."], sv: 2, pre: "Ich finde,", conn: "dass", words: ["der", "Chef", "nett", "ist."], v: [3] },
+        { simple: ["Das", "Gehalt", "kommt", "am Monatsende."], sv: 2, pre: "Ich weiß,", conn: "dass", words: ["das", "Gehalt", "am Monatsende", "kommt."], v: [3] },
+        { simple: ["Du", "findest", "bald", "eine", "Stelle."], sv: 1, pre: "Ich hoffe,", conn: "dass", words: ["du", "bald", "eine", "Stelle", "findest."], v: [4] }
+      ],
+      qs: [ { text: "d1_q", options: ["pos2", "atend", "aftdass"], correct: 1 } ],
+      rule: { text: "d1_rule", formula: [["Ich finde ,", ""], ["dass", "k2"], ["Subjekt", ""], ["…", ""], ["Verb", "v2"]] } },
+
+    { kind: "ex", type: "build", label: "Übung 1", desc: "ds_u1", sample: "Ich glaube, dass der Kurs gut ist.", title: "e1_title", task: "e_task", fixed: "dass",
+      items: [
+        { pre: "Ich finde,", clause: ["der Chef", "nett", "ist"], verb: "ist" },
+        { pre: "Ich glaube,", clause: ["die Arbeit", "interessant", "ist"], verb: "ist" },
+        { pre: "Ich hoffe,", clause: ["du", "bald", "eine Stelle", "findest"], verb: "findest" },
+        { pre: "Ich weiß,", clause: ["das Gehalt", "gut", "ist"], verb: "ist" },
+        { pre: "Meine Chefin sagt,", clause: ["ich", "sehr gut", "arbeite"], verb: "arbeite" },
+        { pre: "Es ist schön,", clause: ["die Kollegen", "so freundlich", "sind"], verb: "sind" },
+        { pre: "Ich denke,", clause: ["er", "in Vollzeit", "arbeitet"], verb: "arbeitet" },
+        { pre: "Ich bin froh,", clause: ["ich", "jetzt", "eine Arbeit", "habe"], verb: "habe" },
+        { pre: "Es ist wichtig,", clause: ["man", "pünktlich", "ist"], verb: "ist" },
+        { pre: "Ich finde es gut,", clause: ["das Essen in der Kantine", "billig", "ist"], verb: "ist" }
+      ] },
+
+    { kind: "ex", type: "comma", label: "Übung 2", desc: "ds_u2", sample: "Ich hoffe, dass du heute Zeit hast.", title: "ek_title", task: "ek_task",
+      items: [
+        { s: "Ich glaube dass er heute arbeitet.", c: [1] },
+        { s: "Frau Franke sagt dass das Gehalt gut ist.", c: [2] },
+        { s: "Das ist mein neuer Arbeitsplatz im Büro.", c: [] },
+        { s: "Ich finde es toll dass wir eine Kantine haben.", c: [3] },
+        { s: "Es ist wichtig dass man pünktlich zur Arbeit kommt.", c: [2] },
+        { s: "Ich finde das Büro im ersten Stock sehr schön.", c: [] },
+        { s: "Meine neuen Kollegen finden dass der Chef sehr nett ist.", c: [3] },
+        { s: "Um 12 Uhr mache ich mit meinen Kollegen eine Pause.", c: [] },
+        { s: "Weißt du dass Maria einen neuen Job hat?", c: [1] },
+        { s: "Der Mann am Empfang sagt dass die Chefin heute nicht da ist.", c: [4] }
+      ] },
+
+    { kind: "discover", label: "Entdecken 2", desc: "ds_e2", sample: "Ich glaube, dass ich lange arbeiten muss.", title: "d2_title", task: "d2_task", tags: ["Normaler Satz", "Mit dass"], wrongKey: "wrongtap",
+      examples: [
+        { simple: ["Ich", "muss", "lange", "arbeiten."], sv: 1, pre: "Ich glaube,", conn: "dass", words: ["ich", "lange", "arbeiten", "muss."], v: [3] },
+        { simple: ["Er", "hat", "eine", "Stelle", "gefunden."], sv: 1, pre: "Ich weiß,", conn: "dass", words: ["er", "eine", "Stelle", "gefunden", "hat."], v: [4] },
+        { simple: ["Sie", "steht", "früh", "auf."], sv: 1, pre: "Er sagt,", conn: "dass", words: ["sie", "früh", "aufsteht."], v: [2] }
+      ],
+      qs: [ { text: "d2_q", options: ["d2_o0", "d2_o1", "d2_o2"], correct: 1 } ],
+      rule: { text: "d2_rule", formula: [["dass", "k2"], ["Subjekt", ""], ["…", ""], ["Infinitiv / Partizip", ""], ["konjugiertes Verb", "v2"]] } },
+
+    { kind: "ex", type: "build", label: "Übung 3", desc: "ds_u3", sample: "Ich glaube, dass er morgen kommen kann.", title: "e2_title", task: "e_task", fixed: "dass",
+      items: [
+        { pre: "Ich glaube,", clause: ["ich", "heute", "länger", "arbeiten", "muss"], verb: "muss" },
+        { pre: "Der Chef sagt,", clause: ["wir", "um 12 Uhr", "Pause", "machen", "können"], verb: "können" },
+        { pre: "Ich finde es gut,", clause: ["man", "hier", "Deutsch", "sprechen", "kann"], verb: "kann" },
+        { pre: "Ich hoffe,", clause: ["du", "gut", "geschlafen", "hast"], verb: "hast" },
+        { pre: "Weißt du,", clause: ["Ali", "eine Stelle", "gefunden", "hat"], verb: "hat", end: "?" },
+        { pre: "Ich denke,", clause: ["Frau Franke", "schon", "nach Hause", "gegangen", "ist"], verb: "ist" },
+        { pre: "Meine Kollegin sagt,", clause: ["ich", "den Vertrag", "genau", "lesen", "soll"], verb: "soll" },
+        { pre: "Ich weiß,", clause: ["der Kurs", "um 8 Uhr", "anfängt"], verb: "anfängt" },
+        { pre: "Es ist toll,", clause: ["du", "heute", "mitkommst"], verb: "mitkommst" },
+        { pre: "Ich glaube,", clause: ["der Chef", "gerade", "einen Kunden", "anruft"], verb: "anruft" }
+      ] },
+
+    { kind: "discover", label: "Entdecken 3", desc: "ds_e3", sample: "„Ich verdiene gut.“ → …", title: "d3_title", task: "d3_task", tags: ["Die Person sagt", "Weitererzählt"], wrongKey: "wrong_same", lookKey: "d3_look", quote: true,
+      examples: [
+        { who: "Frau Franke", simple: ["Ich", "verdiene", "gut."], sv: -1, pre: "Frau Franke sagt,", conn: "dass", words: ["sie", "gut", "verdient."], v: [0, 2] },
+        { who: "Ali", simple: ["Ich", "habe", "eine", "Frage."], sv: -1, pre: "Ali sagt,", conn: "dass", words: ["er", "eine", "Frage", "hat."], v: [0, 3] },
+        { who: "Die Kollegen", simple: ["Wir", "mögen", "unsere", "Arbeit."], sv: -1, pre: "Die Kollegen sagen,", conn: "dass", words: ["sie", "ihre", "Arbeit", "mögen."], v: [0, 1] }
+      ],
+      qs: [ { text: "d3_q", options: ["d3_o0", "d3_o1", "d3_o2"], correct: 1 } ],
+      rule: { text: "d3_rule", formula: [["ich → er / sie", "k2"], ["wir → sie", "k2"], ["mein → sein / ihr", ""], ["unser → ihr", ""]] } },
+
+    { kind: "ex", type: "build", label: "Übung 4", desc: "ds_u4", sample: "„Ich habe Zeit.“ → Er sagt, dass er Zeit hat.", title: "e3_title", task: "e3_task", fixed: "dass",
+      items: [
+        { q: "Frau Franke: „Ich verdiene gut.“", pre: "Frau Franke sagt,", clause: ["sie", "gut", "verdient"], extra: ["ich", "verdiene"], verb: "verdient" },
+        { q: "Herr Kemal: „Ich habe eine Frage.“", pre: "Herr Kemal sagt,", clause: ["er", "eine Frage", "hat"], extra: ["ich", "habe"], verb: "hat" },
+        { q: "Ali: „Ich arbeite in Vollzeit.“", pre: "Ali sagt,", clause: ["er", "in Vollzeit", "arbeitet"], extra: ["ich", "arbeite"], verb: "arbeitet" },
+        { q: "Maria: „Ich bin noch in der Probezeit.“", pre: "Maria sagt,", clause: ["sie", "noch", "in der Probezeit", "ist"], extra: ["ich", "bin"], verb: "ist" },
+        { q: "Der Chef: „Ich komme um 10 Uhr.“", pre: "Der Chef sagt,", clause: ["er", "um 10 Uhr", "kommt"], extra: ["ich", "komme"], verb: "kommt" },
+        { q: "Die Kollegen: „Wir machen jetzt Pause.“", pre: "Die Kollegen sagen,", clause: ["sie", "jetzt", "Pause", "machen"], extra: ["wir", "macht"], verb: "machen" },
+        { q: "Tom: „Ich muss am Samstag arbeiten.“", pre: "Tom sagt,", clause: ["er", "am Samstag", "arbeiten", "muss"], extra: ["ich", "musst"], verb: "muss" },
+        { q: "Lena: „Mein Büro ist sehr klein.“", pre: "Lena sagt,", clause: ["ihr Büro", "sehr klein", "ist"], extra: ["mein Büro", "bin"], verb: "ist" },
+        { q: "Herr Schulz: „Ich habe meinen Vertrag unterschrieben.“", pre: "Herr Schulz sagt,", clause: ["er", "seinen Vertrag", "unterschrieben", "hat"], extra: ["ich", "meinen Vertrag"], verb: "hat" },
+        { q: "Frau Yilmaz: „Ich stehe um 6 Uhr auf.“", pre: "Frau Yilmaz sagt,", clause: ["sie", "um 6 Uhr", "aufsteht"], extra: ["ich", "stehe"], verb: "aufsteht" }
+      ] },
+
+    { kind: "discover", label: "Entdecken 4", desc: "ds_e4", sample: "das Büro / …, dass …", title: "d4_title", task: "d4_task", tags: ["Mit das", "Mit dass"], wrongKey: "wrong_verb",
+      examples: [
+        { simple: ["Das", "Büro", "ist", "neu."], sv: 2, pre: "Ich finde,", conn: "dass", words: ["das", "Büro", "neu", "ist."], v: [3] },
+        { simple: ["Ich", "glaube,", "das", "ist", "richtig."], sv: 3, pre: "Ich glaube,", conn: "dass", words: ["das", "richtig", "ist."], v: [2] },
+        { simple: ["Das", "Gehalt", "ist", "gut."], sv: 2, pre: "Er sagt,", conn: "dass", words: ["das", "Gehalt", "gut", "ist."], v: [3] }
+      ],
+      qs: [ { text: "d4_q", options: ["d4_o0", "d4_o1", "d4_o2"], correct: 1 } ],
+      rule: { text: "d4_rule", formula: [["das Büro", ""], ["Das ist gut.", ""], ["… , dass … Verb", "v2"]] } },
+
+    { kind: "ex", type: "pick", label: "Übung 5", desc: "ds_u5", sample: "Das ist toll. / Ich hoffe, dass …", title: "e4_title", task: "pick_task", options: ["das", "dass"],
+      items: [
+        { a: "Ich hoffe,", b: "du morgen kommst.", c: "dass", why: "w_dass" },
+        { a: "", b: "Büro ist im zweiten Stock.", c: "das", why: "w_art" },
+        { a: "", b: "ist meine neue Kollegin.", c: "das", why: "w_pron" },
+        { a: "Er sagt,", b: "er heute frei hat.", c: "dass", why: "w_dass" },
+        { a: "Ich finde,", b: "ist eine gute Idee.", c: "das", why: "w_pron" },
+        { a: "Es ist schön,", b: "du hier bist.", c: "dass", why: "w_dass" },
+        { a: "Wo ist", b: "Formular?", c: "das", why: "w_art" },
+        { a: "Ich weiß,", b: "das Gehalt gut ist.", c: "dass", why: "w_dass" },
+        { a: "Er sagt, dass", b: "Essen in der Kantine gut ist.", c: "das", why: "w_art" },
+        { a: "Meine Chefin glaubt,", b: "ich das schaffe.", c: "dass", why: "w_dass" }
+      ] },
+
+    { kind: "discover", rep: true, label: "Wh. Entdecken", desc: "ds_we", sample: "… , weil er krank ist. / … , dass er krank ist.", title: "d5_title", task: "d5_task", tags: ["", "Antwort"], wrongKey: "wrong_verb",
+      examples: [
+        { ask: "Warum kommt Tom nicht?", pre: "Er kommt nicht,", conn: "weil", words: ["er", "krank", "ist."], v: [2] },
+        { ask: "Was sagt Tom?", pre: "Tom sagt,", conn: "dass", words: ["er", "krank", "ist."], v: [2] },
+        { ask: "Warum magst du deinen Job?", pre: "Ich mag meinen Job,", conn: "weil", words: ["die", "Kollegen", "nett", "sind."], v: [3] },
+        { ask: "Was findest du gut?", pre: "Ich finde es gut,", conn: "dass", words: ["die", "Kollegen", "nett", "sind."], v: [3] }
+      ],
+      qs: [ { text: "d5_q", options: ["d5_o0", "d5_o1", "d5_o2"], correct: 0 }, { text: "d5_q2", options: ["d5_p0", "d5_p1"], correct: 0 } ],
+      rule: { text: "d5_rule", formula: [["weil → Warum?", "k2"], ["dass → Was?", "k2"], ["…", ""], ["Verb", "v2"]] } },
+
+    { kind: "ex", rep: true, type: "pick", label: "Wh. 1", desc: "ds_w1", sample: "Ich denke, … das richtig ist.", title: "r1_title", task: "pick_task", options: ["weil", "dass"],
+      items: [
+        { a: "Anna lernt viel,", b: "sie die Prüfung bestehen will.", c: "weil", why: "w_weil" },
+        { a: "Ich hoffe,", b: "du die Prüfung bestehst.", c: "dass", why: "w_dass2" },
+        { a: "Ich bin heute müde,", b: "ich schlecht geschlafen habe.", c: "weil", why: "w_weil" },
+        { a: "Mein Chef sagt,", b: "ich gut arbeite.", c: "dass", why: "w_dass2" },
+        { a: "Er nimmt den Bus,", b: "sein Auto kaputt ist.", c: "weil", why: "w_weil" },
+        { a: "Weißt du,", b: "die Kantine heute geschlossen ist?", c: "dass", why: "w_dass2" },
+        { a: "Ich esse in der Kantine,", b: "das Essen dort billig ist.", c: "weil", why: "w_weil" },
+        { a: "Es ist wichtig,", b: "man pünktlich ist.", c: "dass", why: "w_dass2" },
+        { a: "Ich ziehe eine Jacke an,", b: "es heute kalt ist.", c: "weil", why: "w_weil" },
+        { a: "Ich glaube,", b: "der Job gut zu mir passt.", c: "dass", why: "w_dass2" }
+      ] },
+
+    { kind: "ex", rep: true, type: "build", label: "Wh. 2", desc: "ds_w2", sample: "Ich glaube, dass sie zu Hause bleibt, weil sie Fieber hat.", title: "r2_title", task: "r2_task",
+      items: [
+        { q: "Warum magst du deinen Job?", chips: ["ich", "mag", "meinen Job", "weil", "er", "interessant", "ist"], verbs: ["ist"] },
+        { q: "Was sagt deine Chefin?", chips: ["meine Chefin", "sagt", "dass", "ich", "gut", "arbeite"], verbs: ["arbeite"] },
+        { q: "Warum ist Ali froh?", chips: ["Ali", "ist", "froh", "weil", "er", "eine Stelle", "gefunden", "hat"], verbs: ["hat"] },
+        { q: "Was findest du wichtig?", chips: ["ich", "finde", "es wichtig", "dass", "die Kollegen", "nett", "sind"], verbs: ["sind"] },
+        { q: "Tom ist krank. Warum kommt er wohl nicht? Was glaubst du?", chips: ["ich", "glaube", "dass", "Tom", "nicht", "kommt", "weil", "er", "krank", "ist"], verbs: ["kommt", "ist"],
+          alts: [["ich", "glaube", "dass", "er", "nicht", "kommt", "weil", "Tom", "krank", "ist"]],
+          logic: [["ich", "glaube", "dass", "er", "krank", "ist", "weil", "Tom", "nicht", "kommt"], ["ich", "glaube", "dass", "Tom", "krank", "ist", "weil", "er", "nicht", "kommt"]] },
+        { q: "Paul hat einen Termin. Er geht früh. Was sagt er?", chips: ["er", "sagt", "dass", "er", "früh", "gehen", "muss", "weil", "er", "einen Termin", "hat"], verbs: ["muss", "hat"],
+          logic: [["er", "sagt", "dass", "er", "einen Termin", "hat", "weil", "er", "früh", "gehen", "muss"]] },
+        { q: "Die Kollegen sind nett. Wie findest du den Job? Warum?", chips: ["ich", "finde", "dass", "der Job", "gut", "ist", "weil", "die Kollegen", "nett", "sind"], verbs: ["ist", "sind"],
+          logic: [["ich", "finde", "dass", "die Kollegen", "nett", "sind", "weil", "der Job", "gut", "ist"]] },
+        { q: "Maria gefällt die Arbeit. Was hofft sie? Warum?", chips: ["Maria", "hofft", "dass", "sie", "bleiben", "kann", "weil", "ihr", "die Arbeit", "gefällt"], verbs: ["kann", "gefällt"],
+          alts: [["Maria", "hofft", "dass", "sie", "bleiben", "kann", "weil", "die Arbeit", "ihr", "gefällt"]],
+          logic: [["Maria", "hofft", "dass", "ihr", "die Arbeit", "gefällt", "weil", "sie", "bleiben", "kann"]] },
+        { q: "Warum kommst du zu spät?", chips: ["ich", "komme", "zu spät", "weil", "ich", "den Bus", "verpasst", "habe"], verbs: ["habe"] },
+        { q: "Ich habe lange gearbeitet. Was weißt du jetzt über mich? Warum bin ich müde?", chips: ["ich", "weiß", "dass", "du", "müde", "bist", "weil", "du", "lange", "gearbeitet", "hast"], verbs: ["bist", "hast"],
+          logic: [["ich", "weiß", "dass", "du", "lange", "gearbeitet", "hast", "weil", "du", "müde", "bist"]] }
+      ] },
+
+    { kind: "end" }
+  ];
+
+  /* ---------- Zustand ---------- */
+  var S = { step: 0, item: 0, d: null, st: null, ds: {}, states: {}, navOpen: false, lang: "de" };
+  try { var saved = window.localStorage.getItem("dassTrainerLang"); if (saved && LI[saved] !== undefined) { S.lang = saved; } } catch (e) { /* ignorieren */ }
+  var root = document.getElementById("app");
+  var app = root;
+
+  /* ---------- Helfer ---------- */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text !== undefined) { e.textContent = text; }
+    return e;
+  }
+  function X(key, wrapCls) {
+    var box = el("span", "x" + (wrapCls ? " " + wrapCls : ""));
+    var entry = I[key];
+    if (!entry) { box.appendChild(el("span", "de", key)); return box; }
+    box.appendChild(el("span", "de", entry[0]));
+    if (S.lang !== "de") {
+      var t = entry[LI[S.lang]];
+      if (t) {
+        var s = el("span", "tr", t);
+        s.setAttribute("dir", (S.lang === "fa" || S.lang === "ar") ? "rtl" : "ltr");
+        s.setAttribute("lang", S.lang);
+        box.appendChild(s);
+      }
+    }
+    return box;
+  }
+  function btn(text, cls, fn) {
+    var b = el("button", cls, text);
+    b.type = "button";
+    if (fn) { b.addEventListener("click", fn); }
+    return b;
+  }
+  function btnX(key, cls, fn) {
+    var b = el("button", cls);
+    b.type = "button";
+    b.appendChild(X(key));
+    if (fn) { b.addEventListener("click", fn); }
+    return b;
+  }
+  function shuffle(a) {
+    var r = a.slice(), i, j, t;
+    for (i = r.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      t = r[i]; r[i] = r[j]; r[j] = t;
+    }
+    return r;
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function de(key) { return I[key][0]; }
+
+  function langSelect() {
+    var sel = el("select");
+    sel.setAttribute("aria-label", "Erklärsprache / Language");
+    LANGS.forEach(function (l) {
+      var o = el("option", null, LNAMES[l]);
+      o.value = l;
+      if (l === S.lang) { o.selected = true; }
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", function () {
+      S.lang = sel.value;
+      try { window.localStorage.setItem("dassTrainerLang", S.lang); } catch (e) { /* ignorieren */ }
+      render();
+    });
+    return sel;
+  }
+
+  function newItemState(step, item) {
+    var base = { attempts: 0, done: false, msgKey: "", msgType: "", offerSolution: false, sel: {}, wrongPick: {} };
+    if (step.type !== "build") { return base; }
+    var chips = step.fixed ? item.clause.concat(item.extra || []) : item.chips.slice();
+    var need = step.fixed ? item.clause.length : item.chips.length;
+    var idx = [], i, order, tries = 0, same;
+    for (i = 0; i < chips.length; i++) { idx.push(i); }
+    do {
+      order = shuffle(idx);
+      same = true;
+      for (i = 0; i < order.length; i++) { if (order[i] !== i) { same = false; } }
+      tries++;
+    } while (same && tries < 30);
+    base.chips = chips; base.need = need; base.order = order; base.placed = [];
+    return base;
+  }
+
+  function resetAll() { S.ds = {}; S.states = {}; S.navOpen = false; enterStep(0); }
+
+  function enterStep(i, itemIdx) {
+    var step = STEPS[i], n;
+    S.step = i; S.item = itemIdx || 0; S.d = null; S.st = null; S.navOpen = false;
+    if (step.kind === "discover") {
+      if (!S.ds[i]) {
+        S.ds[i] = { found: [], solved: [], wrong: {}, msgs: {}, qWrong: [], qSolved: [], qDone: false };
+        for (n = 0; n < step.examples.length; n++) { S.ds[i].solved.push(false); S.ds[i].found.push({}); }
+        for (n = 0; n < step.qs.length; n++) { S.ds[i].qWrong.push({}); S.ds[i].qSolved.push(false); }
+      }
+      S.d = S.ds[i];
+    }
+    if (step.kind === "ex") {
+      var key = i + "-" + S.item;
+      if (!S.states[key]) { S.states[key] = newItemState(step, step.items[S.item]); }
+      S.st = S.states[key];
+    }
+    render();
+    try { window.scrollTo(0, 0); } catch (e) { /* ignorieren */ }
+  }
+
+  function navPanel() {
+    var panel = el("div", "navp");
+    var hint = el("p"); hint.appendChild(X("nav_hint")); panel.appendChild(hint);
+    STEPS.forEach(function (s, si) {
+      if (s.kind === "intro") { return; }
+      if (s.rep && !STEPS[si - 1].rep) { var rt = el("div", "reptitle"); rt.appendChild(X("rep_head")); panel.appendChild(rt); }
+      var row = el("div", "nrow" + (s.rep ? " rep" : ""));
+      if (s.kind === "end") {
+        row.appendChild(btn("Ergebnis", "nb" + (S.step === si ? " cur" : ""), function () { enterStep(si); }));
+        panel.appendChild(row);
+        return;
+      }
+      var pd = el("button", "pdesc");
+      pd.type = "button";
+      pd.appendChild(el("span", "nl", s.label));
+      pd.appendChild(X(s.desc));
+      pd.appendChild(el("span", "exm", "Beispiel: " + s.sample));
+      pd.addEventListener("click", function () { enterStep(si); });
+      row.appendChild(pd);
+      if (s.kind === "discover") {
+        var cls = "nb" + (S.ds[si] && S.ds[si].qDone ? " ok" : "") + (S.step === si ? " cur" : "");
+        row.appendChild(btn("Beispiele", cls, function () { enterStep(si); }));
+      } else {
+        s.items.forEach(function (it, k) {
+          var st = S.states[si + "-" + k];
+          var c = "nb";
+          if (st && st.done) { c += st.attempts === 0 ? " ok" : " part"; }
+          if (S.step === si && S.item === k) { c += " cur"; }
+          row.appendChild(btn(String(k + 1), c, function () { enterStep(si, k); }));
+        });
+      }
+      panel.appendChild(row);
+    });
+    return panel;
+  }
+
+  function header(step) {
+    var label = step.label || "Einführung";
+    if (step.kind === "ex") { label += " · Aufgabe " + (S.item + 1) + " von " + step.items.length; }
+    var hd = el("header", "top");
+    var wrap = el("div", "wrap");
+    wrap.appendChild(el("div", "chnum", "5"));
+    wrap.appendChild(el("div", "kicker", "Treffpunkt A2 · Mein neuer Job · Grammatik"));
+    wrap.appendChild(el("h1", null, step.rep ? "Wiederholung: weil + dass" : "dass-Sätze"));
+    var pr = el("div", "progress");
+    pr.appendChild(el("span", null, label));
+    var bar = el("div", "bar");
+    var fill = el("i");
+    fill.style.width = Math.round((S.step / (STEPS.length - 1)) * 100) + "%";
+    bar.appendChild(fill);
+    pr.appendChild(bar);
+    wrap.appendChild(pr);
+    hd.appendChild(wrap);
+    root.appendChild(hd);
+
+    var nav = el("nav", "jump");
+    nav.setAttribute("aria-label", "Aufgaben");
+    var nw = el("div", "wrap");
+    var nb = el("button", "navbtn");
+    nb.type = "button";
+    nb.setAttribute("aria-expanded", S.navOpen ? "true" : "false");
+    nb.appendChild(X("nav"));
+    nb.addEventListener("click", function () {
+      S.navOpen = !S.navOpen; render();
+      if (S.navOpen) { try { window.scrollTo(0, 0); } catch (e) { /* ignorieren */ } }
+    });
+    nw.appendChild(nb);
+    nw.appendChild(langSelect());
+    nw.appendChild(el("span", "sp"));
+    nw.appendChild(btnX("restart", "link", function () { resetAll(); }));
+    nav.appendChild(nw);
+    root.appendChild(nav);
+    if (S.navOpen) { root.appendChild(navPanel()); }
+  }
+
+  /* ---------- Rendern ---------- */
+  function render() {
+    var step = STEPS[S.step];
+    root.innerHTML = "";
+    app = root;
+    header(step);
+    app = el("main");
+    root.appendChild(app);
+    if (step.kind === "intro") { renderIntro(); }
+    else if (step.kind === "discover") { renderDiscover(step); }
+    else if (step.kind === "ex") {
+      if (step.type === "build") { renderExercise(step); }
+      else if (step.type === "comma") { renderComma(step); }
+      else { renderPick(step); }
+    }
+    else if (step.kind === "end") { renderEnd(); }
+  }
+
+  function renderIntro() {
+    var c = el("div", "card");
+    var h = el("h2"); h.appendChild(X("intro_title")); c.appendChild(h);
+    c.appendChild(el("p", "muted", "Deutsch A2 · passend zu Treffpunkt A2, Lektion 5"));
+    var p = el("p"); p.appendChild(X("intro_text")); c.appendChild(p);
+    var ol = el("ol", "steps");
+    STEPS.forEach(function (s) {
+      if (s.kind === "intro" || s.kind === "end") { return; }
+      var li = el("li", s.rep ? "rep" : null);
+      li.appendChild(el("b", null, s.label + ": "));
+      li.appendChild(X(s.title));
+      ol.appendChild(li);
+    });
+    c.appendChild(ol);
+    c.appendChild(btnX("start", "btn", function () { enterStep(1); }));
+    app.appendChild(c);
+  }
+
+  function wordsLine(words, hl, showV, markDas) {
+    var frag = document.createDocumentFragment();
+    words.forEach(function (w, i) {
+      var isC = markDas && /^das$/i.test(w);
+      frag.appendChild(el("span", "w plain" + (showV && hl.indexOf(i) !== -1 ? " v" : "") + (isC ? " k" : ""), w));
+    });
+    return frag;
+  }
+
+  function renderDiscover(step) {
+    var d = S.d;
+    var card = el("div", "card disc" + (step.rep ? " rep" : ""));
+    card.appendChild(el("div", "dtag", step.rep ? "Wiederholung · Zum Entdecken" : "Zum Entdecken"));
+    var h = el("h2"); h.appendChild(X(step.title)); card.appendChild(h);
+    var t = el("p", "muted"); t.appendChild(X(step.task)); card.appendChild(t);
+
+    step.examples.forEach(function (ex, i) {
+      var box = el("div", "ex");
+      if (ex.ask) { box.appendChild(el("div", "bubble", ex.ask)); }
+      if (ex.simple) {
+        var r1 = el("div", "row");
+        r1.appendChild(el("span", "tag", ex.who ? ex.who + " sagt:" : step.tags[0]));
+        var simple = ex.simple.slice();
+        if (step.quote) { simple[0] = "„" + simple[0]; simple[simple.length - 1] += "“"; }
+        r1.appendChild(wordsLine(simple, [ex.sv], d.solved[i], step.title === "d4_title"));
+        box.appendChild(r1);
+      }
+      var r2 = el("div", "row");
+      r2.appendChild(el("span", "tag", step.tags[1]));
+      r2.appendChild(el("span", "w plain", ex.pre));
+      r2.appendChild(el("span", "w plain k", ex.conn));
+      ex.words.forEach(function (w, wi) {
+        if (d.solved[i] || d.found[i][wi]) {
+          r2.appendChild(el("span", "w plain" + (ex.v.indexOf(wi) !== -1 ? " v" : ""), w));
+          return;
+        }
+        r2.appendChild(btn(w, "w" + (d.wrong[i + "-" + wi] ? " bad" : ""), function () {
+          if (ex.v.indexOf(wi) !== -1) {
+            d.found[i][wi] = true; d.msgs[i] = false;
+            if (ex.v.every(function (k) { return d.found[i][k]; })) { d.solved[i] = true; }
+          } else {
+            d.wrong[i + "-" + wi] = true; d.msgs[i] = true;
+          }
+          render();
+        }));
+      });
+      box.appendChild(r2);
+      if (d.msgs[i] && !d.solved[i]) {
+        var m = el("div", "msg no"); m.appendChild(X(step.wrongKey)); box.appendChild(m);
+      }
+      card.appendChild(box);
+    });
+
+    if (d.solved.every(function (x) { return x; })) {
+      var look = el("div", "msg ok"); look.appendChild(X(step.lookKey || "look")); card.appendChild(look);
+      step.qs.forEach(function (q, qi) {
+        if (qi > 0 && !d.qSolved[qi - 1]) { return; }
+        var qh = el("h2"); qh.appendChild(X(q.text)); card.appendChild(qh);
+        q.options.forEach(function (ok, oi) {
+          var cls = "opt";
+          if (d.qSolved[qi] && oi === q.correct) { cls += " good"; }
+          else if (d.qWrong[qi][oi]) { cls += " bad"; }
+          var b = el("button", cls);
+          b.type = "button";
+          if (I[ok][0] === I[ok][1]) { b.textContent = I[ok][0]; } else { b.appendChild(X(ok)); }
+          b.addEventListener("click", function () {
+            if (d.qSolved[qi]) { return; }
+            if (oi === q.correct) {
+              d.qSolved[qi] = true;
+              d.qDone = d.qSolved.every(function (x) { return x; });
+            } else { d.qWrong[qi][oi] = true; }
+            render();
+          });
+          card.appendChild(b);
+        });
+        if (!d.qSolved[qi] && Object.keys(d.qWrong[qi]).length) {
+          var qw = el("div", "msg no"); qw.appendChild(X("qwrong")); card.appendChild(qw);
+        }
+      });
+    }
+
+    if (d.qDone) {
+      var rule = el("div", "rule");
+      var rh = el("b", "h"); rh.appendChild(X("merke")); rule.appendChild(rh);
+      var rp = el("p"); rp.appendChild(X(step.rule.text)); rule.appendChild(rp);
+      var f = el("div", "formula");
+      step.rule.formula.forEach(function (p) { f.appendChild(el("span", p[1], p[0])); });
+      rule.appendChild(f);
+      card.appendChild(rule);
+      card.appendChild(btnX("practise", "btn", function () { enterStep(S.step + 1); }));
+    }
+    app.appendChild(card);
+  }
+
+  function exCard(step) {
+    var card = el("div", "card" + (step.rep ? " rep" : ""));
+    if (step.rep) { card.appendChild(el("div", "dtag", "Wiederholung")); }
+    var h = el("h2"); h.appendChild(X(step.title)); card.appendChild(h);
+    var t = el("p", "muted"); t.appendChild(X(step.task)); card.appendChild(t);
+    return card;
+  }
+  function msgBox(card, st) {
+    if (st.msgKey) { var m = el("div", "msg " + st.msgType); m.appendChild(X(st.msgKey)); card.appendChild(m); }
+  }
+  function nextBtn(card, step) {
+    var last = S.item === step.items.length - 1;
+    card.appendChild(btnX(last ? "cont" : "next", "btn", function () {
+      if (last) { enterStep(S.step + 1); } else { enterStep(S.step, S.item + 1); }
+    }));
+  }
+
+  /* ---------- Komma setzen ---------- */
+  function renderComma(step) {
+    var item = step.items[S.item], st = S.st;
+    var words = item.s.split(" ");
+    var card = exCard(step);
+    var line = el("div", "sent");
+    words.forEach(function (w, i) {
+      var shown = w;
+      line.appendChild(el("span", "w plain" + (st.done && w === "dass" ? " k" : ""), shown));
+      if (i === words.length - 1) { return; }
+      var g = btn(st.sel[i] ? "," : "", "gap" + (st.sel[i] ? " on" : ""), function () {
+        if (st.sel[i]) { delete st.sel[i]; } else { st.sel[i] = true; }
+        st.msgKey = ""; st.msgType = "";
+        render();
+      });
+      g.setAttribute("aria-label", "Komma nach „" + w + "“");
+      g.setAttribute("aria-pressed", st.sel[i] ? "true" : "false");
+      g.setAttribute("data-gap", i);
+      g.disabled = st.done;
+      line.appendChild(g);
+    });
+    card.appendChild(line);
+    msgBox(card, st);
+    if (st.done) { nextBtn(card, step); }
+    else {
+      card.appendChild(btnX("check", "btn", function () {
+        var chosen = Object.keys(st.sel).map(Number).sort(function (a, b) { return a - b; });
+        if (sameSeq(chosen, item.c)) {
+          st.done = true; st.msgKey = st.attempts === 0 ? "ok1" : "ok2"; st.msgType = "ok";
+        } else {
+          st.attempts++;
+          st.msgKey = item.c.length ? "h_k_pos" : "h_k_none"; st.msgType = "no";
+          if (st.attempts >= 2) { st.offerSolution = true; }
+        }
+        render();
+      }));
+      card.appendChild(btnX("reset", "btn sec", function () { st.sel = {}; st.msgKey = ""; st.msgType = ""; render(); }));
+      if (st.offerSolution) {
+        card.appendChild(btnX("sol", "btn sec", function () {
+          st.sel = {}; item.c.forEach(function (k) { st.sel[k] = true; });
+          st.done = true; st.msgKey = "solmsg"; st.msgType = "info"; render();
+        }));
+      }
+    }
+    app.appendChild(card);
+  }
+
+  /* ---------- Auswahl ---------- */
+  function renderPick(step) {
+    var item = step.items[S.item], st = S.st;
+    var card = exCard(step);
+    var line = el("div", "sent");
+    if (item.a) { line.appendChild(el("span", null, item.a + " ")); }
+    var word = st.done ? (item.a ? item.c : cap(item.c)) : " ";
+    line.appendChild(el("span", "hole", word));
+    line.appendChild(el("span", null, " " + item.b));
+    card.appendChild(line);
+    if (!st.done) {
+      step.options.forEach(function (o) {
+        var b = btn(item.a ? o : cap(o), "btn sec choice" + (st.wrongPick[o] ? " bad" : ""), function () {
+          if (o === item.c) { st.done = true; st.msgKey = st.attempts === 0 ? "ok1" : "ok2"; st.msgType = "ok"; }
+          else if (!st.wrongPick[o]) { st.wrongPick[o] = true; st.attempts++; st.msgKey = item.why; st.msgType = "no"; }
+          render();
+        });
+        card.appendChild(b);
+      });
+    }
+    msgBox(card, st);
+    if (st.done) {
+      var why = el("div", "msg info"); why.appendChild(X(item.why));
+      card.appendChild(why);
+      nextBtn(card, step);
+    }
+    app.appendChild(card);
+  }
+
+  function renderExercise(step) {
+    var item = step.items[S.item];
+    var st = S.st;
+    var card = exCard(step);
+
+    if (item.q) { card.appendChild(el("div", "bubble", item.q)); }
+
+    if (step.fixed) {
+      var line = el("div", "build");
+      line.appendChild(el("span", null, item.pre + " "));
+      line.appendChild(el("span", "k", step.fixed + " …"));
+      card.appendChild(line);
+    }
+
+    var slot = el("div", "slot");
+    st.placed.forEach(function (ci, pos) {
+      var txt = st.chips[ci];
+      if (!step.fixed && pos === 0) { txt = cap(txt); }
+      slot.appendChild(btn(txt, "w", function () {
+        if (st.done) { return; }
+        st.placed.splice(pos, 1);
+        st.msgKey = ""; st.msgType = "";
+        render();
+      }));
+    });
+    if (!st.placed.length) {
+      var ph = el("span", "muted"); ph.appendChild(X("slot")); slot.appendChild(ph);
+    }
+    card.appendChild(slot);
+
+    if (!st.done) {
+      var pool = el("div", "pool");
+      st.order.forEach(function (ci) {
+        if (st.placed.indexOf(ci) !== -1) { return; }
+        pool.appendChild(btn(st.chips[ci], "w", function () {
+          if (st.placed.length >= st.need) { return; }
+          st.placed.push(ci);
+          st.msgKey = ""; st.msgType = "";
+          render();
+        }));
+      });
+      card.appendChild(pool);
+    }
+
+    if (st.msgKey) {
+      var m = el("div", "msg " + st.msgType); m.appendChild(X(st.msgKey)); card.appendChild(m);
+    }
+
+    if (st.done) {
+      card.appendChild(solutionLine(step, item, st));
+      var last = S.item === step.items.length - 1;
+      card.appendChild(btnX(last ? "cont" : "next", "btn", function () {
+        if (last) { enterStep(S.step + 1); }
+        else { enterStep(S.step, S.item + 1); }
+      }));
+    } else {
+      var check = btnX("check", "btn", function () { checkAnswer(step, item); });
+      check.disabled = st.placed.length !== st.need;
+      card.appendChild(check);
+      card.appendChild(btnX("reset", "btn sec", function () { st.placed = []; st.msgKey = ""; st.msgType = ""; render(); }));
+      if (st.offerSolution) {
+        card.appendChild(btnX("sol", "btn sec", function () {
+          st.done = true; st.msgKey = "solmsg"; st.msgType = "info";
+          st.placed = [];
+          for (var i = 0; i < st.need; i++) { st.placed.push(i); }
+          render();
+        }));
+      }
+    }
+    app.appendChild(card);
+  }
+
+  function solutionLine(step, item, st) {
+    var wrap = el("div", "row");
+    var toks = st.placed.map(function (ci) { return st.chips[ci]; });
+    var verbs = item.verbs || [item.verb];
+    var conns = ["weil", "dass"];
+    if (step.fixed) {
+      wrap.appendChild(el("span", "w plain", item.pre));
+      wrap.appendChild(el("span", "w plain k", step.fixed));
+    }
+    toks.forEach(function (tk, i) {
+      var txt = tk;
+      if (!step.fixed && i === 0) { txt = cap(txt); }
+      var atEnd = i === toks.length - 1;
+      var beforeConn = !atEnd && conns.indexOf(toks[i + 1]) !== -1;
+      var isV = (atEnd || beforeConn) && verbs.indexOf(tk) !== -1;
+      if (atEnd) { txt += (item.end || "."); }
+      else if (!step.fixed && beforeConn) { txt += ","; }
+      var isConn = conns.indexOf(tk) !== -1;
+      wrap.appendChild(el("span", "w plain" + (isV ? " v" : "") + (isConn ? " k" : ""), txt));
+    });
+    return wrap;
+  }
+
+  function sameSeq(a, b) {
+    var i;
+    if (a.length !== b.length) { return false; }
+    for (i = 0; i < a.length; i++) { if (a[i] !== b[i]) { return false; } }
+    return true;
+  }
+
+  function anySeq(list, toks) { return list.some(function (s) { return sameSeq(toks, s); }); }
+
+  function hintFor(step, item, st, toks) {
+    if (step.fixed) {
+      if (st.placed.some(function (ci) { return ci >= st.need; })) { return "h_person"; }
+      return toks[toks.length - 1] !== item.verb ? "h_end" : "h_subj";
+    }
+    if (anySeq(item.logic || [], toks)) { return "h_logic"; }
+    function parts(a) {
+      var out = [[]];
+      a.forEach(function (t) { if (t === "weil" || t === "dass") { out.push([]); } else { out[out.length - 1].push(t); } });
+      return out;
+    }
+    var mine = parts(toks), good = parts(st.chips);
+    if (!sameSeq(mine[0], good[0])) { return "h_main"; }
+    for (var k = 1; k < mine.length; k++) {
+      if (item.verbs.indexOf(mine[k][mine[k].length - 1]) === -1) { return "h_end"; }
+    }
+    return "h_subj";
+  }
+
+  function checkAnswer(step, item) {
+    var st = S.st;
+    var toks = st.placed.map(function (ci) { return st.chips[ci]; });
+    var sols = [st.chips.slice(0, st.need)].concat(item.alts || []);
+
+    if (anySeq(sols, toks)) {
+      st.done = true;
+      st.msgKey = st.attempts === 0 ? "ok1" : "ok2";
+      st.msgType = "ok";
+    } else {
+      st.attempts++;
+      st.msgKey = hintFor(step, item, st, toks);
+      st.msgType = "no";
+      if (st.attempts >= 2) { st.offerSolution = true; }
+    }
+    render();
+  }
+
+  function renderEnd() {
+    var card = el("div", "card");
+    var h = el("h2"); h.appendChild(X("endtitle")); card.appendChild(h);
+    var right = 0, total = 0;
+    var table = el("table");
+    STEPS.forEach(function (s, si) {
+      if (s.kind !== "ex") { return; }
+      var r = { right: 0, total: s.items.length }, k, stt;
+      for (k = 0; k < s.items.length; k++) {
+        stt = S.states[si + "-" + k];
+        if (stt && stt.done && stt.attempts === 0) { r.right++; }
+      }
+      right += r.right; total += r.total;
+      if (s.rep && !STEPS[si - 2].rep) {
+        var sep = el("tr"), sc = el("td"); sc.colSpan = 2; sc.style.textAlign = "left"; sc.appendChild(X("rep_head")); sep.appendChild(sc); table.appendChild(sep);
+      }
+      var tr = el("tr");
+      tr.appendChild(el("td", null, s.label));
+      var td = el("td");
+      td.appendChild(el("div", null, r.right + " / " + r.total));
+      td.appendChild(X("firsttry"));
+      tr.appendChild(td);
+      table.appendChild(tr);
+    });
+    card.appendChild(el("div", "score", right + " / " + total));
+    card.appendChild(table);
+    card.appendChild(btnX("again", "btn", function () { resetAll(); }));
+    app.appendChild(card);
+  }
+
+  enterStep(0);
+})();
+</script>
+</body>
+</html>
