@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übersetzungssoftware beim Sprachenlernen – Quiz</title>
+<style>
+  :root {
+    --text: #111;
+    --muted: #666;
+    --line: #cfcfcf;
+    --ok: #1b7f3b;
+    --ok-bg: #eef7f0;
+    --bad: #b3261e;
+    --bad-bg: #fbeeed;
+  }
+  * { box-sizing: border-box; border-radius: 0 !important; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #fff;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 28px 16px 56px; }
+  h1 { font-size: 1.3rem; font-weight: 600; margin: 0 0 24px; font-family: inherit; }
+  h2 { font-size: 1.05rem; font-weight: 600; margin: 24px 0 6px; font-family: inherit; }
+
+  .progress-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+  .bar { height: 2px; background: #e6e6e6; margin-bottom: 24px; }
+  .bar > div { height: 100%; background: var(--text); width: 0; transition: width .2s; }
+
+  .chapter-intro { padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .chapter-intro strong { display: block; }
+  .chapter-intro span { color: var(--muted); font-size: 0.95rem; }
+
+  .prompt { font-size: 1.1rem; font-weight: 600; margin: 0 0 18px; }
+  .options { display: grid; gap: 8px; }
+  .opt {
+    display: flex; gap: 12px; align-items: flex-start;
+    text-align: start; width: 100%;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    font: inherit; color: var(--text);
+    cursor: pointer;
+  }
+  .opt:hover:not([disabled]) { border-color: var(--text); }
+  .opt .letter { flex: 0 0 auto; font-weight: 700; color: var(--muted); width: 1.2em; }
+  .opt .txt { flex: 1 1 auto; }
+  .opt .mark { flex: 0 0 auto; font-weight: 700; font-size: 0.9rem; }
+  .opt[disabled] { cursor: default; }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .opt.dim { opacity: .55; }
+
+  .hint-row { margin-top: 14px; }
+  .linkbtn { background: none; border: none; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; }
+  .hint { margin-top: 8px; padding: 10px 12px; background: #f3f3f3; font-size: 0.95rem; }
+  .feedback { margin-top: 18px; padding: 4px 0; padding-inline-start: 14px; border-inline-start: 3px solid var(--line); }
+  .feedback.ok { border-inline-start-color: var(--ok); }
+  .feedback.bad { border-inline-start-color: var(--bad); }
+  .feedback strong { display: block; margin-bottom: 2px; }
+  .next-note { margin-top: 12px; font-size: 0.9rem; color: var(--muted); }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .btn {
+    padding: 10px 20px; border: 1px solid var(--text);
+    background: var(--text); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { background: #333; border-color: #333; }
+  .btn.secondary { background: #fff; color: var(--text); }
+  .btn.secondary:hover { background: #f3f3f3; }
+
+  .score-big { font-size: 2.2rem; font-weight: 700; margin: 4px 0; }
+  .chap-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .chap-table td { padding: 6px 0; border-top: 1px solid var(--line); }
+  .chap-table td:last-child { text-align: end; font-weight: 700; white-space: nowrap; }
+  .review { margin: 6px 0 0; padding: 0; list-style: none; }
+  .review li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .review .r-mark { font-weight: 700; margin-right: 6px; }
+  .review .r-ok { color: var(--ok); }
+  .review .r-bad { color: var(--bad); }
+  .review .r-ans { color: var(--muted); display: block; margin-inline-start: 22px; font-size: 0.9rem; }
+
+
+  .langbar { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 22px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .lang { background: none; border: none; padding: 2px 0; font: inherit; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+  .lang:hover { color: var(--text); }
+  .lang.on { color: var(--text); font-weight: 700; border-bottom-color: var(--text); }
+
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  @media print { .actions, .hint-row { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">Übersetzungssoftware beim Sprachenlernen</h1>
+  <div class="langbar" id="langbar" role="group"></div>
+  <div id="stage" aria-live="polite"></div>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- Daten ----------
+   ch = Kapitel-Nummer, k = "neu" (neue Situation) oder "folge" (Ergebnis passt nicht)
+   c  = Index der richtigen Antwort in o (ab 0). Antworten werden bei jedem Durchgang gemischt. */
+var CHAPTERS = [
+  { t: "Die neue Wohnung", i: "Du ziehst um und musst mit Mietvertrag und Vermieter zurechtkommen." },
+  { t: "Behörde und Arzt", i: "Briefe und Gespräche, bei denen Fehler teuer werden können." },
+  { t: "Im Deutschkurs", i: "Du liest Texte und lernst Wörter und Grammatik." },
+  { t: "Übersetzungen prüfen", i: "Du benutzt einen Übersetzer und willst wissen, ob du ihm trauen kannst." },
+  { t: "Die Prüfung", i: "Bald steht die DTZ-Prüfung an." }
+];
+
+var QUESTIONS = [
+  /* ===== Kapitel 1: Die neue Wohnung ===== */
+  {
+    ch: 0, k: "neu",
+    p: "Meine Situation: Ich ziehe in eine neue Wohnung. Im Mietvertrag steht das Wort „Kaution“. Ich kenne es nicht, den Rest des Satzes verstehe ich. Was soll ich benutzen?",
+    o: ["Den ganzen Vertrag mit der Kamera übersetzen",
+        "Erst aus dem Satz raten, dann nur das Wort „Kaution“ im Wörterbuch nachschlagen",
+        "Einen Chatbot bitten, den ganzen Vertrag zu erklären",
+        "Das Wort überspringen und weiterlesen, ohne es zu klären"],
+    c: 1,
+    h: "Wie viel fehlt dir wirklich: ein Wort oder der ganze Text?",
+    e: "Es fehlt nur ein Wort. Also reicht die kleinste Einheit: Raten, dann Wörterbuch. So bleibt man im deutschen Text und lernt aktiv. Bei einem Mietvertrag sollte man das Wort außerdem wirklich klären, nicht überspringen."
+  },
+  {
+    ch: 0, k: "folge",
+    p: "Problem mit dem Tool: Ein Satz im Vertrag lautet „Schäden am Schloss zahlt der Mieter.“ Das Wörterbuch zeigt für „Schloss“ mehrere Bedeutungen, und ich weiß nicht, welche passt. Was kann ich tun?",
+    o: ["Die erste Bedeutung nehmen",
+        "Beispielsätze ansehen und die Bedeutung wählen, die zu meinem Satz passt",
+        "So lange andere Tools ausprobieren, bis eines die Bedeutung liefert, die ich erwarte",
+        "Raten"],
+    c: 1,
+    h: "Was zeigt dir, wie ein Wort in einem Satz verwendet wird?",
+    e: "Bei mehreren Bedeutungen entscheidet der Kontext. Beispielsätze zeigen, welche Bedeutung in einem ähnlichen Satz verwendet wird (hier: Türschloss, nicht Burg). Der erste Treffer ist nicht automatisch der passende."
+  },
+  {
+    ch: 0, k: "neu",
+    p: "Meine Situation: Das Schloss meiner Wohnungstür ist kaputt. Ich möchte besser schreiben lernen und schreibe deshalb die E-Mail an meinen Vermieter selbst auf Deutsch. Ich will wissen, ob Fehler drin sind. Was soll ich benutzen?",
+    o: ["Die E-Mail in meiner Muttersprache schreiben und komplett übersetzen lassen",
+        "Einen Chatbot einen neuen Text schreiben lassen",
+        "Die E-Mail löschen und gar nichts schicken",
+        "Meinen eigenen Text von einer Korrekturhilfe oder KI prüfen lassen und die Korrekturen anschauen"],
+    c: 3,
+    h: "Wer soll den ersten Entwurf schreiben?",
+    e: "Wer schreiben lernen will, schreibt zuerst selbst. Danach zeigt die Korrektur die eigenen Fehler, und man kann daraus lernen. Wichtig ist, die Korrektur zu verstehen und nicht blind zu übernehmen."
+  },
+  {
+    ch: 0, k: "folge",
+    p: "Problem mit dem Tool: Die Korrekturhilfe hat meine einfachen Sätze viel schwieriger umgeschrieben. Ich verstehe sie kaum und würde sie so nicht schreiben. Was kann ich tun?",
+    o: ["Die schwierigen Sätze auswendig lernen",
+        "Alles löschen und nie wieder Korrekturhilfen benutzen",
+        "Nach einer Korrektur auf meinem Niveau fragen, die nur die Fehler verbessert",
+        "Die Sätze noch länger machen"],
+    c: 2,
+    h: "Du kannst dem Tool sagen, was du brauchst.",
+    e: "Viele Tools und Chatbots verändern mehr, als nötig ist. Man kann sagen: „Korrigiere nur die Fehler und bleibe auf Niveau B1.“ So bleibt der Text verständlich und für die Prüfung realistisch."
+  },
+  {
+    ch: 0, k: "folge",
+    p: "Problem mit dem Tool: Die korrigierte E-Mail spricht den Vermieter mit „du“ an. Ich möchte ihn aber mit „Sie“ ansprechen. Was kann ich tun?",
+    o: ["Bei einem Chatbot oder im Tool die formelle Anrede angeben und dann die Verbformen selbst kontrollieren",
+        "Es so lassen, der Vermieter versteht es schon",
+        "Alle „du“ gegen „Sie“ austauschen, ohne die Verben zu ändern",
+        "Die E-Mail auf Englisch schreiben"],
+    c: 0,
+    h: "Die Anrede betrifft nicht nur ein Wort.",
+    e: "Tools raten die Anrede oft. Man kann ausdrücklich „förmlich, mit Sie“ verlangen. Danach prüfen, ob auch die Verben stimmen („du hast“ → „Sie haben“), denn nur das Wort „du“ zu ersetzen reicht nicht."
+  },
+
+  /* ===== Kapitel 2: Behörde und Arzt ===== */
+  {
+    ch: 1, k: "neu",
+    p: "Meine Situation: Ich habe einen Brief vom Jobcenter mit einer Frist bekommen. Mein Deutsch ist erst A1. Was soll ich benutzen?",
+    o: ["Warten, bis mein Deutsch besser ist",
+        "Nur Wort für Wort im Wörterbuch nachschlagen",
+        "Mit der Kamera übersetzen, bei Frist oder Geld zusätzlich eine Beratungsstelle oder Sprachmittler fragen",
+        "Den Brief mit Namen und Aktenzeichen in ein Online-Tool kopieren und danach nichts mehr prüfen"],
+    c: 2,
+    h: "Wann ist Verstehen wichtiger als Lernen?",
+    e: "Hier geht es ums Handeln, nicht ums Lernen. Die Kamera-Übersetzung gibt schnell einen Überblick. Fachbegriffe wie „Bescheid“ oder „Widerspruch“ können aber ungenau übersetzt werden. Bei Fristen und Geld deshalb zusätzlich nachfragen. Persönliche Daten nicht unüberlegt eingeben."
+  },
+  {
+    ch: 1, k: "folge",
+    p: "Problem mit dem Tool: Ich habe den Brief mit der Kamera übersetzt, aber die Kamera hat ihn falsch gelesen. In der Übersetzung stehen komische Wörter, die es nicht gibt. Was kann ich tun?",
+    o: ["Das Foto neu machen: gerade, mit gutem Licht, näher dran, wenn nötig nur einen Abschnitt",
+        "Die komischen Wörter einfach ignorieren",
+        "Den Brief wegwerfen",
+        "Den Text auf Verdacht ergänzen"],
+    c: 0,
+    h: "Woran liegt der Fehler: am Text oder am Foto?",
+    e: "Bei unscharfen, schiefen oder dunklen Fotos erkennt die Kamera Buchstaben falsch. Ein besseres Foto oder ein kleinerer Ausschnitt hilft oft sofort. Wenn nötig, kann man den Text auch abtippen."
+  },
+  {
+    ch: 1, k: "folge",
+    p: "Problem mit dem Tool: Ich habe den Brief neu fotografiert und mehrmals übersetzen lassen, verstehe ihn aber immer noch nicht richtig. Die Frist läuft. Was kann ich tun?",
+    o: ["Noch zehnmal übersetzen, bis es klarer wird",
+        "Eine Person fragen: Lehrkraft, Beratungsstelle oder Sprachmittler",
+        "Die Frist verstreichen lassen",
+        "Den Brief in ein weiteres Online-Tool kopieren, mit allen persönlichen Daten"],
+    c: 1,
+    h: "Wann ist ein Tool nicht mehr genug?",
+    e: "Wenn mehrere Versuche nicht helfen und es um Fristen oder Geld geht, ist ein Mensch die sichere Lösung. Beratungsstellen und Lehrkräfte können außerdem erklären, was man tun muss, nicht nur, was dasteht."
+  },
+  {
+    ch: 1, k: "neu",
+    p: "Meine Situation: Nächste Woche habe ich einen Arzttermin. Ich möchte den Satz „Entschuldigung, ich habe das nicht verstanden“ gut aussprechen können. Was soll ich benutzen?",
+    o: ["Die Kamera auf den Satz halten",
+        "Den Echtzeit-Dolmetscher im Gespräch laufen lassen",
+        "Die Vorlesefunktion: anhören und nachsprechen",
+        "Den Satz nur aufschreiben"],
+    c: 2,
+    h: "Hier geht es um das Hören und Sprechen.",
+    e: "Die Vorlesefunktion zeigt, wie der Satz klingt, und man kann ihn beliebig oft ohne Hemmung wiederholen. Sie klingt allerdings glatter als echtes Sprechen im Alltag mit Tempo und Dialekt."
+  },
+  {
+    ch: 1, k: "neu",
+    p: "Meine Situation: Jetzt sitze ich beim Arzt und verstehe fast nichts, auch nach dem Satz von vorhin. Was soll ich benutzen?",
+    o: ["Nichts sagen und nicken",
+        "Die Echtzeit-Übersetzung als Notlösung, bei wichtigen Infos nachfragen und wiederholen lassen oder einen Sprachmittler holen",
+        "Jedes Wort einzeln im Wörterbuch nachschlagen",
+        "Später den Arztbrief übersetzen und dann entscheiden"],
+    c: 1,
+    h: "Das Gespräch läuft jetzt, später ist zu spät.",
+    e: "Im Gespräch zählt Verstehen, nicht Lernen. Echtzeit-Übersetzung hilft sofort. Bei Diagnosen, Medikamenten und Dosierungen kann ein Fehler aber gefährlich sein, deshalb Wichtiges wiederholen lassen oder einen Sprachmittler nutzen."
+  },
+
+  /* ===== Kapitel 3: Im Deutschkurs ===== */
+  {
+    ch: 2, k: "neu",
+    p: "Meine Situation: Im Kurs lese ich einen Text und will prüfen, ob ich ihn richtig verstanden habe. Was soll ich benutzen?",
+    o: ["Sofort den ganzen Text übersetzen lassen und dann die Übersetzung lesen",
+        "Den Text vorlesen lassen, ohne selbst zu lesen",
+        "Erst selbst lesen und notieren, was ich verstehe, dann zur Kontrolle übersetzen",
+        "Nur die Überschrift lesen"],
+    c: 2,
+    h: "Was sollte zuerst passieren, das Lesen oder die Übersetzung?",
+    e: "Die Übersetzung dient hier als Kontrolle, nicht als Ersatz. Wer zuerst selbst liest, übt das Lesen und sieht dann genau, wo das eigene Verständnis falsch lag."
+  },
+  {
+    ch: 2, k: "neu",
+    p: "Meine Situation: In dem Text kommen „Termin“ und „Frist“ vor. Ich verwechsle die beiden Wörter immer. Was soll ich benutzen?",
+    o: ["Ein Kontext-Tool oder Wörterbuch mit Beispielsätzen",
+        "Eine Wort-für-Wort-Liste aus einem Übersetzer",
+        "Die Kamera auf ein beliebiges deutsches Plakat halten",
+        "Den Echtzeit-Dolmetscher im Gespräch laufen lassen"],
+    c: 0,
+    h: "Was zeigt dir den Unterschied zwischen zwei Wörtern am besten?",
+    e: "Bei Wörtern, die sich ähnlich anfühlen, helfen Beispielsätze: „Ich habe einen Termin beim Arzt“ und „Die Frist endet am Freitag“. Eine einfache Gleichung Wort = Wort in der Muttersprache bringt die beiden dagegen oft durcheinander."
+  },
+  {
+    ch: 2, k: "folge",
+    p: "Problem mit dem Tool: Im Text steht auch der Satz „Das ist mir Wurst.“ Ich habe ihn übersetzen lassen. Das Ergebnis redet über Essen und ergibt keinen Sinn. Was kann ich tun?",
+    o: ["Den Satz noch einmal Wort für Wort übersetzen",
+        "Annehmen, dass der Sprecher über Essen redet",
+        "Den Satz ignorieren",
+        "Nach der Bedeutung der Redewendung fragen oder suchen (Wörterbuch, Chatbot)"],
+    c: 3,
+    h: "Welche Einheit muss man nachschlagen: ein Wort oder die ganze Wendung?",
+    e: "Redewendungen kann man nicht Wort für Wort verstehen. Man sucht die Bedeutung der ganzen Wendung („Das ist mir egal“) und lernt sie als feste Einheit."
+  },
+  {
+    ch: 2, k: "neu",
+    p: "Meine Situation: Im Kurs verstehe ich nicht, warum man „Ich habe Hunger“ sagt und nicht „Ich bin hungrig“. Was soll ich benutzen?",
+    o: ["Einen Übersetzer, der einfach beide Sätze übersetzt",
+        "Die Kamera auf den Satz halten",
+        "Nur das Wort „Hunger“ im Wörterbuch nachschlagen",
+        "Einen Chatbot um eine kurze Erklärung mit Vergleich zur Muttersprache bitten und die Regel in einem Grammatikbuch prüfen"],
+    c: 3,
+    h: "Wer kann auf eine Warum-Frage antworten und nachfragen?",
+    e: "Für „Warum?“-Fragen eignet sich ein Chatbot gut, weil man nachfragen kann. Die Antwort kann aber auch falsche oder erfundene Regeln enthalten. Wichtige Regeln deshalb mit Grammatikbuch oder Lehrkraft gegenprüfen."
+  },
+  {
+    ch: 2, k: "folge",
+    p: "Problem mit dem Tool: Der Chatbot hat die Regel erklärt, aber die Erklärung ist lang und kompliziert. Was kann ich tun?",
+    o: ["Die ganze Erklärung noch einmal lesen, bis ich sie verstehe",
+        "Aufgeben",
+        "Die Regel in einen Übersetzer eingeben",
+        "Nachfragen: in zwei Sätzen, mit einfachen Wörtern und einem Beispiel"],
+    c: 3,
+    h: "Was kann ein Chatbot, was ein Buch nicht kann?",
+    e: "Ein Chatbot kann seine Antwort anpassen. Man kann um eine kürzere, einfachere Erklärung bitten, um ein Beispiel oder um einen Vergleich mit der Muttersprache."
+  },
+  {
+    ch: 2, k: "folge",
+    p: "Problem mit dem Tool: Ich habe nachgefragt und die Regel im Grammatikbuch nachgeschlagen. Jetzt sagt der Chatbot etwas anderes als das Buch. Ich weiß nicht, wem ich glauben soll. Was kann ich tun?",
+    o: ["Dem Chatbot glauben, weil er schneller ist",
+        "Das Beispiel genau prüfen, die Lehrkraft fragen und dem Chatbot das Buchbeispiel zeigen",
+        "Immer das Gegenteil von dem tun, was der Chatbot sagt",
+        "Die Frage nicht mehr stellen"],
+    c: 1,
+    h: "Bei einem Widerspruch braucht man eine dritte, verlässliche Quelle.",
+    e: "Chatbots können Regeln falsch oder zu allgemein darstellen. Bei einem Widerspruch hilft eine Lehrkraft oder eine verlässliche Quelle. Man kann dem Chatbot auch das Beispiel aus dem Buch zeigen und nachfragen, wo der Unterschied liegt."
+  },
+
+  /* ===== Kapitel 4: Übersetzungen prüfen ===== */
+  {
+    ch: 3, k: "neu",
+    p: "Meine Situation: Für die Hausaufgabe habe ich einen Satz übersetzen lassen und will prüfen, ob er stimmt. Er klingt flüssig. Was soll ich tun?",
+    o: ["Nichts, flüssig heißt richtig",
+        "Den Satz länger und schwieriger machen",
+        "Nur auf die Grammatik achten, nicht auf die Bedeutung",
+        "Zurückübersetzen lassen und das Ergebnis mit einem zweiten Tool vergleichen"],
+    c: 3,
+    h: "Flüssig bedeutet nicht automatisch richtig.",
+    e: "Maschinelle Übersetzungen klingen oft überzeugend, auch wenn sie falsch sind. Rückübersetzung und ein zweiter Vergleich zeigen Abweichungen. Weicht der Satz stark ab, stimmt etwas nicht."
+  },
+  {
+    ch: 3, k: "folge",
+    p: "Problem mit dem Tool: Mein Satz war lang und kompliziert. Die Rückübersetzung weicht stark ab und klingt seltsam. Was kann ich tun?",
+    o: ["Das Ergebnis trotzdem verwenden",
+        "Den Satz noch länger und genauer formulieren",
+        "Das Tool einfach öfter drücken, bis es passt",
+        "Den Satz in kürzere, einfachere Sätze teilen und neu übersetzen"],
+    c: 3,
+    h: "Was ist für ein Tool leichter: ein langer Satz oder zwei kurze?",
+    e: "Lange, verschachtelte Sätze sind für Tools schwierig. Kurze Sätze mit einer Aussage werden meist besser übersetzt und sind leichter zu prüfen."
+  },
+  {
+    ch: 3, k: "folge",
+    p: "Problem mit dem Tool: Ich habe den Satz in kürzere Sätze geteilt und mit einem zweiten Tool verglichen. Die zwei Übersetzer geben unterschiedliche Ergebnisse. Was kann ich tun?",
+    o: ["Die schönere Version nehmen",
+        "Die kürzere Version nehmen",
+        "Die Wörter im Kontext-Tool oder Wörterbuch prüfen oder die Lehrkraft fragen",
+        "Beide Versionen mischen"],
+    c: 2,
+    h: "Was ist ein gutes Kriterium: schön, kurz oder richtig?",
+    e: "Wenn Tools sich widersprechen, hilft ein dritter Blick auf die Wörter: Beispielsätze im Kontext-Tool oder jemand, der die Sprache gut kann. „Schöner“ oder „kürzer“ sagt nichts darüber, ob es stimmt."
+  },
+
+  /* ===== Kapitel 5: Die Prüfung ===== */
+  {
+    ch: 4, k: "neu",
+    p: "Meine Situation: In drei Wochen schreibe ich die DTZ-Prüfung. Wie setze ich Übersetzungstools beim Üben ein?",
+    o: ["Nur mit der Kamera üben, die Prüfung ist ja auch Lesen",
+        "Beim Üben zur Kontrolle, bei Probeprüfungen ganz ohne Hilfsmittel",
+        "Texte vom Chatbot schreiben lassen und auswendig lernen",
+        "In der Prüfung heimlich den Übersetzer auf dem Handy benutzen"],
+    c: 1,
+    h: "Was darfst du am Prüfungstag benutzen?",
+    e: "In der Prüfung sind keine Hilfsmittel erlaubt. Deshalb muss man ohne Tools üben, um den echten Stand zu sehen. Nach der Probeprüfung kann man die Fehler mit Tools kontrollieren."
+  }
+];
+
+var I18N = {
+ "en": {
+  "ui": {
+   "title": "Translation software in language learning",
+   "lang": "Language",
+   "q": "Question {n} of {t}",
+   "right": "{n} correct",
+   "ch": "Chapter {n} of {t}: {title}",
+   "tipShow": "Show hint",
+   "tipHide": "Hide hint",
+   "tip": "Hint: ",
+   "markOk": "✓ correct",
+   "markBad": "✗ wrong",
+   "fbOk": "✓ Correct.",
+   "fbBad": "✗ Not quite.",
+   "nextNote": "Coming up: there is a problem with the tool. What now?",
+   "next": "Next",
+   "finish": "See result",
+   "resTitle": "Your result",
+   "score": "{r} of {t}",
+   "msgAll": "All correct. Very good!",
+   "msgGood": "Well done. Take another look at the questions you got wrong.",
+   "msgLow": "There is room to improve. Read the explanations and try again.",
+   "chapRow": "Chapter {n}: {title}",
+   "review": "Review",
+   "correctWas": "Correct answer: ",
+   "again": "Start over",
+   "retryWrong": "Repeat wrong questions only ({n})"
+  },
+  "ch": [
+   {
+    "t": "The new apartment",
+    "i": "You are moving and have to deal with the rental contract and the landlord."
+   },
+   {
+    "t": "Authorities and doctor",
+    "i": "Letters and conversations where mistakes can be costly."
+   },
+   {
+    "t": "In the German course",
+    "i": "You read texts and learn words and grammar."
+   },
+   {
+    "t": "Checking translations",
+    "i": "You use a translator and want to know whether you can trust it."
+   },
+   {
+    "t": "The exam",
+    "i": "The DTZ exam is coming up soon."
+   }
+  ],
+  "q": [
+   {
+    "p": "My situation: I am moving into a new apartment. The rental contract contains the word «Kaution». I don't know it, but I understand the rest of the sentence. What should I use?",
+    "o": [
+     "Translate the whole contract with the camera",
+     "First guess from the sentence, then look up only the word «Kaution» in a dictionary",
+     "Ask a chatbot to explain the whole contract",
+     "Skip the word and keep reading without clarifying it"
+    ],
+    "h": "How much is really missing: one word or the whole text?",
+    "e": "Only one word is missing, so the smallest unit is enough: guess, then dictionary. That way you stay in the German text and learn actively. In a rental contract you should really clarify the word rather than skip it."
+   },
+   {
+    "p": "Problem with the tool: A sentence in the contract reads «Schäden am Schloss zahlt der Mieter.» The dictionary shows several meanings for «Schloss», and I don't know which one fits. What can I do?",
+    "o": [
+     "Take the first meaning",
+     "Look at example sentences and choose the meaning that fits my sentence",
+     "Try other tools until one gives the meaning I expect",
+     "Guess"
+    ],
+    "h": "What shows you how a word is used in a sentence?",
+    "e": "When there are several meanings, the context decides. Example sentences show which meaning is used in a similar sentence (here: Türschloss = door lock, not Burg = castle). The first hit is not automatically the right one."
+   },
+   {
+    "p": "My situation: The lock on my apartment door is broken. I want to learn to write better, so I write the email to my landlord in German myself. I want to know whether it contains mistakes. What should I use?",
+    "o": [
+     "Write the email in my native language and have it translated completely",
+     "Let a chatbot write a new text",
+     "Delete the email and send nothing",
+     "Have my own text checked by a correction tool or AI and look at the corrections"
+    ],
+    "h": "Who should write the first draft?",
+    "e": "If you want to learn to write, you write first yourself. Then the correction shows your own mistakes, and you can learn from them. It is important to understand the corrections and not just accept them blindly."
+   },
+   {
+    "p": "Problem with the tool: The correction tool rewrote my simple sentences into much harder ones. I hardly understand them and wouldn't write them that way. What can I do?",
+    "o": [
+     "Memorize the difficult sentences",
+     "Delete everything and never use correction tools again",
+     "Ask for a correction at my level that only fixes the mistakes",
+     "Make the sentences even longer"
+    ],
+    "h": "You can tell the tool what you need.",
+    "e": "Many tools and chatbots change more than necessary. You can say: «Korrigiere nur die Fehler und bleibe auf Niveau B1.» That way the text stays understandable and realistic for the exam."
+   },
+   {
+    "p": "Problem with the tool: The corrected email addresses the landlord with «du». But I want to address him with «Sie». What can I do?",
+    "o": [
+     "Tell the chatbot or tool to use the formal address and then check the verb forms myself",
+     "Leave it, the landlord will understand",
+     "Replace all «du» with «Sie» without changing the verbs",
+     "Write the email in English"
+    ],
+    "h": "The form of address affects more than one word.",
+    "e": "Tools often guess the form of address. You can explicitly ask for «förmlich, mit Sie». Then check whether the verbs are correct too («du hast» → «Sie haben»), because replacing only the word «du» is not enough."
+   },
+   {
+    "p": "My situation: I received a letter from the Jobcenter with a deadline. My German is only A1. What should I use?",
+    "o": [
+     "Wait until my German is better",
+     "Look it up word by word in a dictionary only",
+     "Translate it with the camera, and for deadlines or money also ask an advice center or an interpreter",
+     "Copy the letter with my name and reference number into an online tool and not check anything afterwards"
+    ],
+    "h": "When is understanding more important than learning?",
+    "e": "This is about acting, not learning. Camera translation gives a quick overview. But technical terms such as «Bescheid» or «Widerspruch» can be translated imprecisely. For deadlines and money, ask additionally. Don't enter personal data without thinking."
+   },
+   {
+    "p": "Problem with the tool: I translated the letter with the camera, but the camera misread it. The translation contains strange words that don't exist. What can I do?",
+    "o": [
+     "Take the photo again: straight, with good light, closer, and if necessary only one section",
+     "Simply ignore the strange words",
+     "Throw the letter away",
+     "Fill in the text on a hunch"
+    ],
+    "h": "Where is the mistake: in the text or in the photo?",
+    "e": "With blurry, crooked or dark photos, the camera recognizes letters wrongly. A better photo or a smaller section often helps immediately. If necessary, you can also type the text."
+   },
+   {
+    "p": "Problem with the tool: I photographed the letter again and had it translated several times, but I still don't really understand it. The deadline is running. What can I do?",
+    "o": [
+     "Translate it ten more times until it gets clearer",
+     "Ask a person: teacher, advice center or interpreter",
+     "Let the deadline pass",
+     "Copy the letter with all personal data into yet another online tool"
+    ],
+    "h": "When is a tool no longer enough?",
+    "e": "If several attempts don't help and it's about deadlines or money, a person is the safe solution. Advice centers and teachers can also explain what you have to do, not just what the letter says."
+   },
+   {
+    "p": "My situation: Next week I have a doctor's appointment. I want to be able to pronounce the sentence «Entschuldigung, ich habe das nicht verstanden» well. What should I use?",
+    "o": [
+     "Hold the camera over the sentence",
+     "Let the real-time interpreter run during the conversation",
+     "The read-aloud function: listen and repeat",
+     "Just write the sentence down"
+    ],
+    "h": "This is about listening and speaking.",
+    "e": "The read-aloud function shows how the sentence sounds, and you can repeat it as often as you like without embarrassment. However, it sounds smoother than real speech in everyday life, with its speed and dialect."
+   },
+   {
+    "p": "My situation: Now I am sitting at the doctor's and understand almost nothing, even after the sentence from before. What should I use?",
+    "o": [
+     "Say nothing and nod",
+     "Real-time translation as an emergency solution; for important information ask for it to be repeated or get an interpreter",
+     "Look up every word individually in a dictionary",
+     "Translate the doctor's letter later and then decide"
+    ],
+    "h": "The conversation is happening now; later is too late.",
+    "e": "In a conversation, understanding matters, not learning. Real-time translation helps immediately. But with diagnoses, medications and dosages a mistake can be dangerous, so have important things repeated or use an interpreter."
+   },
+   {
+    "p": "My situation: In class I read a text and want to check whether I understood it correctly. What should I use?",
+    "o": [
+     "Have the whole text translated right away and then read the translation",
+     "Have the text read aloud without reading it myself",
+     "First read it myself and note what I understand, then translate to check",
+     "Read only the heading"
+    ],
+    "h": "What should happen first, reading or the translation?",
+    "e": "Here the translation serves as a check, not as a replacement. If you read first yourself, you practice reading and then see exactly where your understanding was wrong."
+   },
+   {
+    "p": "My situation: The words «Termin» and «Frist» appear in the text. I always mix the two words up. What should I use?",
+    "o": [
+     "A context tool or dictionary with example sentences",
+     "A word-for-word list from a translator",
+     "Hold the camera over any German poster",
+     "Let the real-time interpreter run during a conversation"
+    ],
+    "h": "What shows you the difference between two words best?",
+    "e": "For words that feel similar, example sentences help: «Ich habe einen Termin beim Arzt» and «Die Frist endet am Freitag». A simple equation word = word in your native language often mixes the two up."
+   },
+   {
+    "p": "Problem with the tool: The text also contains the sentence «Das ist mir Wurst.» I had it translated. The result talks about food and makes no sense. What can I do?",
+    "o": [
+     "Translate the sentence again word for word",
+     "Assume the speaker is talking about food",
+     "Ignore the sentence",
+     "Ask or search for the meaning of the idiom (dictionary, chatbot)"
+    ],
+    "h": "What unit do you need to look up: one word or the whole expression?",
+    "e": "You can't understand idioms word for word. You look up the meaning of the whole expression («Das ist mir egal») and learn it as a fixed unit."
+   },
+   {
+    "p": "My situation: In class I don't understand why people say «Ich habe Hunger» and not «Ich bin hungrig». What should I use?",
+    "o": [
+     "A translator that simply translates both sentences",
+     "Hold the camera over the sentence",
+     "Only look up the word «Hunger» in the dictionary",
+     "Ask a chatbot for a short explanation with a comparison to my native language and check the rule in a grammar book"
+    ],
+    "h": "Who can answer a why question and take follow-up questions?",
+    "e": "A chatbot is well suited to «why» questions because you can ask follow-up questions. But the answer can also contain wrong or invented rules. So check important rules against a grammar book or with a teacher."
+   },
+   {
+    "p": "Problem with the tool: The chatbot explained the rule, but the explanation is long and complicated. What can I do?",
+    "o": [
+     "Read the whole explanation again until I understand it",
+     "Give up",
+     "Enter the rule into a translator",
+     "Ask again: in two sentences, with simple words and an example"
+    ],
+    "h": "What can a chatbot do that a book can't?",
+    "e": "A chatbot can adapt its answer. You can ask for a shorter, simpler explanation, for an example, or for a comparison with your native language."
+   },
+   {
+    "p": "Problem with the tool: I asked again and looked up the rule in the grammar book. Now the chatbot says something different from the book. I don't know whom to believe. What can I do?",
+    "o": [
+     "Believe the chatbot because it is faster",
+     "Check the example carefully, ask the teacher, and show the chatbot the example from the book",
+     "Always do the opposite of what the chatbot says",
+     "Stop asking the question"
+    ],
+    "h": "When two sources disagree, you need a third, reliable source.",
+    "e": "Chatbots can present rules wrongly or too generally. If there is a contradiction, a teacher or a reliable source helps. You can also show the chatbot the example from the book and ask where the difference lies."
+   },
+   {
+    "p": "My situation: For my homework I had a sentence translated and want to check whether it is correct. It sounds fluent. What should I do?",
+    "o": [
+     "Nothing, fluent means correct",
+     "Make the sentence longer and harder",
+     "Only pay attention to the grammar, not the meaning",
+     "Have it translated back and compare the result with a second tool"
+    ],
+    "h": "Fluent does not automatically mean correct.",
+    "e": "Machine translations often sound convincing even when they are wrong. Back-translation and a second comparison reveal differences. If the sentence differs strongly, something is wrong."
+   },
+   {
+    "p": "Problem with the tool: My sentence was long and complicated. The back-translation differs strongly and sounds strange. What can I do?",
+    "o": [
+     "Use the result anyway",
+     "Phrase the sentence even longer and more precisely",
+     "Just press the tool again and again until it fits",
+     "Split the sentence into shorter, simpler sentences and translate again"
+    ],
+    "h": "What is easier for a tool: one long sentence or two short ones?",
+    "e": "Long, nested sentences are difficult for tools. Short sentences with one statement are usually translated better and are easier to check."
+   },
+   {
+    "p": "Problem with the tool: I split the sentence into shorter sentences and compared with a second tool. The two translators give different results. What can I do?",
+    "o": [
+     "Take the nicer version",
+     "Take the shorter version",
+     "Check the words in the context tool or dictionary, or ask the teacher",
+     "Mix both versions"
+    ],
+    "h": "What is a good criterion: nice, short or correct?",
+    "e": "When tools contradict each other, a third look at the words helps: example sentences in a context tool, or someone who knows the language well. «Nicer» or «shorter» says nothing about whether it is correct."
+   },
+   {
+    "p": "My situation: In three weeks I take the DTZ exam. How do I use translation tools while practicing?",
+    "o": [
+     "Practice only with the camera, the exam is reading too",
+     "While practicing for checking, in mock exams completely without aids",
+     "Let a chatbot write texts and memorize them",
+     "Secretly use the translator on my phone during the exam"
+    ],
+    "h": "What may you use on exam day?",
+    "e": "No aids are allowed in the exam. So you have to practice without tools to see your real level. After the mock exam you can check the mistakes with tools."
+   }
+  ]
+ },
+ "ru": {
+  "ui": {
+   "title": "Программы-переводчики в изучении языка",
+   "lang": "Язык",
+   "q": "Вопрос {n} из {t}",
+   "right": "Правильно: {n}",
+   "ch": "Глава {n} из {t}: {title}",
+   "tipShow": "Показать подсказку",
+   "tipHide": "Скрыть подсказку",
+   "tip": "Подсказка: ",
+   "markOk": "✓ верно",
+   "markBad": "✗ неверно",
+   "fbOk": "✓ Верно.",
+   "fbBad": "✗ Не совсем.",
+   "nextNote": "Дальше: возникла проблема с программой. Что делать?",
+   "next": "Дальше",
+   "finish": "Посмотреть результат",
+   "resTitle": "Ваш результат",
+   "score": "{r} из {t}",
+   "msgAll": "Всё верно. Отлично!",
+   "msgGood": "Хорошо. Ещё раз посмотрите на вопросы с ошибками.",
+   "msgLow": "Есть куда расти. Прочитайте пояснения и попробуйте ещё раз.",
+   "chapRow": "Глава {n}: {title}",
+   "review": "Обзор",
+   "correctWas": "Правильный ответ: ",
+   "again": "Начать сначала",
+   "retryWrong": "Повторить только вопросы с ошибками ({n})"
+  },
+  "ch": [
+   {
+    "t": "Новая квартира",
+    "i": "Вы переезжаете и должны разобраться с договором аренды и арендодателем."
+   },
+   {
+    "t": "Учреждения и врач",
+    "i": "Письма и разговоры, где ошибки могут дорого обойтись."
+   },
+   {
+    "t": "На курсе немецкого",
+    "i": "Вы читаете тексты и учите слова и грамматику."
+   },
+   {
+    "t": "Проверка переводов",
+    "i": "Вы пользуетесь переводчиком и хотите знать, можно ли ему доверять."
+   },
+   {
+    "t": "Экзамен",
+    "i": "Скоро экзамен DTZ."
+   }
+  ],
+  "q": [
+   {
+    "p": "Моя ситуация: Я переезжаю в новую квартиру. В договоре аренды есть слово «Kaution». Я его не знаю, а остальную часть предложения понимаю. Чем мне пользоваться?",
+    "o": [
+     "Перевести весь договор с помощью камеры",
+     "Сначала догадаться по предложению, потом найти в словаре только слово «Kaution»",
+     "Попросить чат-бота объяснить весь договор",
+     "Пропустить слово и читать дальше, не выясняя его значение"
+    ],
+    "h": "Чего на самом деле не хватает: одного слова или всего текста?",
+    "e": "Не хватает только одного слова, поэтому достаточно самой маленькой единицы: сначала догадка, потом словарь. Так вы остаётесь в немецком тексте и учитесь активно. В договоре аренды слово лучше действительно выяснить, а не пропускать."
+   },
+   {
+    "p": "Проблема с программой: В договоре есть предложение «Schäden am Schloss zahlt der Mieter.» Словарь показывает для слова «Schloss» несколько значений, и я не знаю, какое подходит. Что можно сделать?",
+    "o": [
+     "Взять первое значение",
+     "Посмотреть примеры предложений и выбрать значение, которое подходит к моему предложению",
+     "Пробовать другие программы, пока одна не даст ожидаемое значение",
+     "Угадывать"
+    ],
+    "h": "Что показывает, как слово употребляется в предложении?",
+    "e": "Если значений несколько, решает контекст. Примеры предложений показывают, какое значение используется в похожем предложении (здесь: Türschloss = дверной замок, а не Burg = крепость). Первое найденное значение не обязательно подходящее."
+   },
+   {
+    "p": "Моя ситуация: Замок на двери моей квартиры сломан. Я хочу научиться лучше писать и поэтому сам(а) пишу письмо арендодателю по-немецки. Я хочу узнать, есть ли в нём ошибки. Чем мне пользоваться?",
+    "o": [
+     "Написать письмо на родном языке и перевести его целиком",
+     "Попросить чат-бота написать новый текст",
+     "Удалить письмо и ничего не отправлять",
+     "Дать свой собственный текст на проверку программе-корректору или ИИ и изучить исправления"
+    ],
+    "h": "Кто должен написать первый вариант?",
+    "e": "Кто хочет научиться писать, сначала пишет сам. Затем исправления показывают собственные ошибки, и на них можно учиться. Важно понимать исправления, а не принимать их вслепую."
+   },
+   {
+    "p": "Проблема с программой: Программа-корректор переписала мои простые предложения намного сложнее. Я их почти не понимаю и сам(а) так бы не написал(а). Что можно сделать?",
+    "o": [
+     "Выучить сложные предложения наизусть",
+     "Удалить всё и больше никогда не пользоваться программами-корректорами",
+     "Попросить исправление на моём уровне, которое исправляет только ошибки",
+     "Сделать предложения ещё длиннее"
+    ],
+    "h": "Вы можете сказать программе, что вам нужно.",
+    "e": "Многие программы и чат-боты меняют больше, чем нужно. Можно сказать: «Korrigiere nur die Fehler und bleibe auf Niveau B1.» Так текст остаётся понятным и реалистичным для экзамена."
+   },
+   {
+    "p": "Проблема с программой: В исправленном письме арендодателю говорится «du». А я хочу обращаться к нему на «Sie». Что можно сделать?",
+    "o": [
+     "Указать чат-боту или программе вежливую форму обращения, а затем самому проверить формы глаголов",
+     "Оставить как есть, арендодатель поймёт",
+     "Заменить все «du» на «Sie», не меняя глаголы",
+     "Написать письмо по-английски"
+    ],
+    "h": "Форма обращения затрагивает не только одно слово.",
+    "e": "Программы часто угадывают форму обращения. Можно прямо потребовать «förmlich, mit Sie». Затем проверьте, правильны ли и глаголы («du hast» → «Sie haben»), потому что одной замены слова «du» недостаточно."
+   },
+   {
+    "p": "Моя ситуация: Я получил(а) письмо из Jobcenter со сроком. Мой немецкий пока только уровня A1. Чем мне пользоваться?",
+    "o": [
+     "Подождать, пока мой немецкий станет лучше",
+     "Искать только слова по одному в словаре",
+     "Перевести с помощью камеры, а при сроках и деньгах дополнительно обратиться в консультационную службу или к переводчику",
+     "Скопировать письмо с именем и номером дела в онлайн-программу и больше ничего не проверять"
+    ],
+    "h": "Когда понимание важнее, чем обучение?",
+    "e": "Здесь речь о действиях, а не об обучении. Перевод с камеры быстро даёт общее представление. Но специальные термины, например «Bescheid» или «Widerspruch», могут быть переведены неточно. При сроках и деньгах нужно дополнительно спросить. Не вводите личные данные, не задумываясь."
+   },
+   {
+    "p": "Проблема с программой: Я перевёл(а) письмо с помощью камеры, но камера прочитала его неправильно. В переводе стоят странные слова, которых не существует. Что можно сделать?",
+    "o": [
+     "Сфотографировать заново: ровно, при хорошем освещении, ближе, при необходимости только один фрагмент",
+     "Просто игнорировать странные слова",
+     "Выбросить письмо",
+     "Дополнить текст наугад"
+    ],
+    "h": "В чём ошибка: в тексте или в фотографии?",
+    "e": "На нечётких, косых или тёмных фотографиях камера неправильно распознаёт буквы. Более хорошая фотография или меньший фрагмент часто сразу помогают. При необходимости текст можно также набрать вручную."
+   },
+   {
+    "p": "Проблема с программой: Я заново сфотографировал(а) письмо и несколько раз перевёл(а) его, но всё равно не понимаю его как следует. Срок идёт. Что можно сделать?",
+    "o": [
+     "Перевести ещё десять раз, пока не станет яснее",
+     "Спросить человека: преподавателя, консультационную службу или переводчика",
+     "Дать сроку истечь",
+     "Скопировать письмо со всеми личными данными в ещё одну онлайн-программу"
+    ],
+    "h": "Когда программы уже недостаточно?",
+    "e": "Если несколько попыток не помогают, а речь идёт о сроках или деньгах, надёжное решение — человек. Консультационные службы и преподаватели могут также объяснить, что нужно делать, а не только то, что написано."
+   },
+   {
+    "p": "Моя ситуация: На следующей неделе у меня приём у врача. Я хочу хорошо произносить предложение «Entschuldigung, ich habe das nicht verstanden». Чем мне пользоваться?",
+    "o": [
+     "Навести камеру на предложение",
+     "Включить переводчик в реальном времени во время разговора",
+     "Функцию озвучивания текста: послушать и повторить",
+     "Просто записать предложение"
+    ],
+    "h": "Здесь речь о слушании и говорении.",
+    "e": "Функция озвучивания показывает, как звучит предложение, и его можно повторять сколько угодно раз без стеснения. Правда, она звучит более гладко, чем настоящая речь в повседневной жизни, с её темпом и диалектами."
+   },
+   {
+    "p": "Моя ситуация: Теперь я сижу у врача и почти ничего не понимаю, даже после той фразы. Чем мне пользоваться?",
+    "o": [
+     "Ничего не говорить и кивать",
+     "Переводчик в реальном времени как запасной вариант; при важной информации просить повторить или позвать переводчика",
+     "Искать каждое слово по отдельности в словаре",
+     "Позже перевести письмо врача и потом решить"
+    ],
+    "h": "Разговор идёт сейчас, потом будет поздно.",
+    "e": "В разговоре важно понимание, а не обучение. Переводчик в реальном времени помогает сразу. Но при диагнозах, лекарствах и дозировках ошибка может быть опасной, поэтому важное лучше просить повторить или пригласить переводчика."
+   },
+   {
+    "p": "Моя ситуация: На курсе я читаю текст и хочу проверить, правильно ли я его понял(а). Чем мне пользоваться?",
+    "o": [
+     "Сразу перевести весь текст и затем прочитать перевод",
+     "Дать прослушать текст, не читая его самому",
+     "Сначала прочитать самому и записать, что я понимаю, а затем для проверки перевести",
+     "Прочитать только заголовок"
+    ],
+    "h": "Что должно быть первым: чтение или перевод?",
+    "e": "Здесь перевод служит проверкой, а не заменой. Кто сначала читает сам, тренирует чтение и затем видит, где именно его понимание было неверным."
+   },
+   {
+    "p": "Моя ситуация: В тексте встречаются слова «Termin» и «Frist». Я постоянно путаю эти два слова. Чем мне пользоваться?",
+    "o": [
+     "Контекстной программой или словарём с примерами предложений",
+     "Списком «слово в слово» из переводчика",
+     "Навести камеру на любой немецкий плакат",
+     "Включить переводчик в реальном времени во время разговора"
+    ],
+    "h": "Что лучше всего показывает разницу между двумя словами?",
+    "e": "Когда слова кажутся похожими, помогают примеры предложений: «Ich habe einen Termin beim Arzt» и «Die Frist endet am Freitag». Простое приравнивание «слово = слово на родном языке» часто путает эти два слова."
+   },
+   {
+    "p": "Проблема с программой: В тексте есть ещё предложение «Das ist mir Wurst.» Я перевёл(а) его. В результате речь идёт о еде, и это не имеет смысла. Что можно сделать?",
+    "o": [
+     "Ещё раз перевести предложение слово в слово",
+     "Решить, что говорящий говорит о еде",
+     "Проигнорировать предложение",
+     "Спросить или поискать значение этого выражения (словарь, чат-бот)"
+    ],
+    "h": "Что нужно искать: одно слово или всё выражение целиком?",
+    "e": "Устойчивые выражения нельзя понять слово в слово. Нужно искать значение всего выражения («Das ist mir egal») и учить его как единое целое."
+   },
+   {
+    "p": "Моя ситуация: На курсе я не понимаю, почему говорят «Ich habe Hunger», а не «Ich bin hungrig». Чем мне пользоваться?",
+    "o": [
+     "Переводчиком, который просто переводит оба предложения",
+     "Навести камеру на предложение",
+     "Только найти слово «Hunger» в словаре",
+     "Попросить чат-бота дать краткое объяснение со сравнением с родным языком и проверить правило в учебнике грамматики"
+    ],
+    "h": "Кто может ответить на вопрос «почему» и принять уточняющие вопросы?",
+    "e": "Для вопросов «почему» чат-бот подходит хорошо, потому что можно задавать уточняющие вопросы. Но ответ может содержать и неверные или выдуманные правила. Поэтому важные правила проверяйте по учебнику грамматики или у преподавателя."
+   },
+   {
+    "p": "Проблема с программой: Чат-бот объяснил правило, но объяснение длинное и сложное. Что можно сделать?",
+    "o": [
+     "Ещё раз прочитать всё объяснение, пока не пойму",
+     "Сдаться",
+     "Ввести правило в переводчик",
+     "Переспросить: в двух предложениях, простыми словами и с примером"
+    ],
+    "h": "Что может чат-бот, чего не может книга?",
+    "e": "Чат-бот может подстроить свой ответ. Можно попросить более короткое и простое объяснение, пример или сравнение с родным языком."
+   },
+   {
+    "p": "Проблема с программой: Я переспросил(а) и нашёл(нашла) правило в учебнике грамматики. Теперь чат-бот говорит не то же, что книга. Я не знаю, кому верить. Что можно сделать?",
+    "o": [
+     "Верить чат-боту, потому что он быстрее",
+     "Внимательно проверить пример, спросить преподавателя и показать чат-боту пример из книги",
+     "Всегда делать противоположное тому, что говорит чат-бот",
+     "Больше не задавать этот вопрос"
+    ],
+    "h": "При противоречии нужен третий, надёжный источник.",
+    "e": "Чат-боты могут излагать правила неверно или слишком обобщённо. При противоречии помогает преподаватель или надёжный источник. Можно также показать чат-боту пример из книги и спросить, в чём разница."
+   },
+   {
+    "p": "Моя ситуация: Для домашнего задания я перевёл(а) предложение и хочу проверить, правильно ли оно. Оно звучит гладко. Что мне делать?",
+    "o": [
+     "Ничего, гладко значит правильно",
+     "Сделать предложение длиннее и сложнее",
+     "Обращать внимание только на грамматику, а не на смысл",
+     "Сделать обратный перевод и сравнить результат со второй программой"
+    ],
+    "h": "Гладко не значит автоматически правильно.",
+    "e": "Машинные переводы часто звучат убедительно, даже когда они неверны. Обратный перевод и второе сравнение показывают расхождения. Если предложение сильно отличается, что-то не так."
+   },
+   {
+    "p": "Проблема с программой: Моё предложение было длинным и сложным. Обратный перевод сильно отличается и звучит странно. Что можно сделать?",
+    "o": [
+     "Всё равно использовать результат",
+     "Сформулировать предложение ещё длиннее и точнее",
+     "Просто нажимать на программу снова и снова, пока не получится",
+     "Разделить предложение на более короткие и простые и перевести заново"
+    ],
+    "h": "Что легче для программы: одно длинное предложение или два коротких?",
+    "e": "Длинные, вложенные предложения трудны для программ. Короткие предложения с одним утверждением обычно переводятся лучше, и их легче проверить."
+   },
+   {
+    "p": "Проблема с программой: Я разделил(а) предложение на более короткие и сравнил(а) со второй программой. Два переводчика дают разные результаты. Что можно сделать?",
+    "o": [
+     "Взять более красивый вариант",
+     "Взять более короткий вариант",
+     "Проверить слова в контекстной программе или словаре либо спросить преподавателя",
+     "Смешать оба варианта"
+    ],
+    "h": "Какой критерий хорош: красиво, коротко или правильно?",
+    "e": "Когда программы противоречат друг другу, помогает третий взгляд на слова: примеры предложений в контекстной программе или человек, хорошо знающий язык. «Красивее» или «короче» ничего не говорит о том, верно ли это."
+   },
+   {
+    "p": "Моя ситуация: Через три недели я сдаю экзамен DTZ. Как использовать программы-переводчики при подготовке?",
+    "o": [
+     "Тренироваться только с камерой, ведь экзамен — это тоже чтение",
+     "При тренировке для проверки, а на пробных экзаменах совсем без пособий",
+     "Просить чат-бота писать тексты и учить их наизусть",
+     "Тайно пользоваться переводчиком в телефоне на экзамене"
+    ],
+    "h": "Чем можно пользоваться в день экзамена?",
+    "e": "На экзамене никакие пособия не разрешены. Поэтому нужно тренироваться без программ, чтобы увидеть свой реальный уровень. После пробного экзамена ошибки можно проверить с помощью программ."
+   }
+  ]
+ },
+ "tr": {
+  "ui": {
+   "title": "Dil öğrenirken çeviri yazılımları",
+   "lang": "Dil",
+   "q": "Soru {n} / {t}",
+   "right": "{n} doğru",
+   "ch": "Bölüm {n} / {t}: {title}",
+   "tipShow": "İpucu göster",
+   "tipHide": "İpucunu gizle",
+   "tip": "İpucu: ",
+   "markOk": "✓ doğru",
+   "markBad": "✗ yanlış",
+   "fbOk": "✓ Doğru.",
+   "fbBad": "✗ Pek değil.",
+   "nextNote": "Şimdi devam ediyor: programla ilgili bir sorun var. Ne yapmalı?",
+   "next": "Devam",
+   "finish": "Sonucu gör",
+   "resTitle": "Sonucunuz",
+   "score": "{t} üzerinden {r}",
+   "msgAll": "Hepsi doğru. Çok iyi!",
+   "msgGood": "İyi iş. Yanlış yaptığınız sorulara bir kez daha bakın.",
+   "msgLow": "Geliştirilecek yer var. Açıklamaları okuyun ve tekrar deneyin.",
+   "chapRow": "Bölüm {n}: {title}",
+   "review": "Gözden geçirme",
+   "correctWas": "Doğru cevap: ",
+   "again": "Baştan başla",
+   "retryWrong": "Yalnızca yanlış soruları tekrarla ({n})"
+  },
+  "ch": [
+   {
+    "t": "Yeni daire",
+    "i": "Taşınıyorsunuz ve kira sözleşmesi ile ev sahibiyle uğraşmanız gerekiyor."
+   },
+   {
+    "t": "Kurumlar ve doktor",
+    "i": "Hataların pahalıya mal olabileceği mektuplar ve görüşmeler."
+   },
+   {
+    "t": "Almanca kursunda",
+    "i": "Metinler okuyor, kelime ve dilbilgisi öğreniyorsunuz."
+   },
+   {
+    "t": "Çevirileri kontrol etme",
+    "i": "Bir çeviri programı kullanıyorsunuz ve ona güvenip güvenemeyeceğinizi bilmek istiyorsunuz."
+   },
+   {
+    "t": "Sınav",
+    "i": "DTZ sınavı yaklaşıyor."
+   }
+  ],
+  "q": [
+   {
+    "p": "Durumum: Yeni bir daireye taşınıyorum. Kira sözleşmesinde “Kaution” kelimesi yazıyor. Kelimeyi bilmiyorum, cümlenin geri kalanını anlıyorum. Ne kullanmalıyım?",
+    "o": [
+     "Tüm sözleşmeyi kamerayla çevirmek",
+     "Önce cümleden tahmin etmek, sonra yalnızca “Kaution” kelimesini sözlükte aramak",
+     "Bir sohbet botundan tüm sözleşmeyi açıklamasını istemek",
+     "Kelimeyi atlayıp açıklığa kavuşturmadan okumaya devam etmek"
+    ],
+    "h": "Gerçekte ne eksik: bir kelime mi, yoksa tüm metin mi?",
+    "e": "Eksik olan yalnızca bir kelime, bu yüzden en küçük birim yeterli: önce tahmin, sonra sözlük. Böylece Almanca metinde kalır ve aktif öğrenirsiniz. Kira sözleşmesinde kelimeyi atlamak yerine gerçekten öğrenmek gerekir."
+   },
+   {
+    "p": "Programla ilgili sorun: Sözleşmedeki bir cümle şöyle: “Schäden am Schloss zahlt der Mieter.” Sözlük “Schloss” için birkaç anlam gösteriyor ve hangisinin uygun olduğunu bilmiyorum. Ne yapabilirim?",
+    "o": [
+     "İlk anlamı almak",
+     "Örnek cümlelere bakıp cümlemin uyan anlamı seçmek",
+     "Beklediğim anlamı veren bir program bulana kadar başka programlar denemek",
+     "Tahmin etmek"
+    ],
+    "h": "Bir kelimenin cümlede nasıl kullanıldığını ne gösterir?",
+    "e": "Birden fazla anlam olduğunda bağlam karar verir. Örnek cümleler, benzer bir cümlede hangi anlamın kullanıldığını gösterir (burada: Türschloss = kapı kilidi, Burg = kale değil). İlk sonuç kendiliğinden uygun olan değildir."
+   },
+   {
+    "p": "Durumum: Daire kapımın kilidi bozuk. Daha iyi yazmayı öğrenmek istiyorum ve bu yüzden ev sahibine e-postayı kendim Almanca yazıyorum. İçinde hata olup olmadığını öğrenmek istiyorum. Ne kullanmalıyım?",
+    "o": [
+     "E-postayı ana dilimde yazıp tamamen çevirtmek",
+     "Bir sohbet botuna yeni bir metin yazdırmak",
+     "E-postayı silip hiçbir şey göndermemek",
+     "Kendi metnimi bir düzeltme programına veya yapay zekâya kontrol ettirip düzeltmelere bakmak"
+    ],
+    "h": "İlk taslağı kim yazmalı?",
+    "e": "Yazmayı öğrenmek isteyen önce kendisi yazar. Ardından düzeltme kişinin kendi hatalarını gösterir ve ondan öğrenilebilir. Düzeltmeleri anlamak önemlidir; körü körüne kabul etmemek gerekir."
+   },
+   {
+    "p": "Programla ilgili sorun: Düzeltme programı basit cümlelerimi çok daha zor cümlelere dönüştürdü. Onları pek anlamıyorum ve bu şekilde yazmazdım. Ne yapabilirim?",
+    "o": [
+     "Zor cümleleri ezberlemek",
+     "Her şeyi silip bir daha düzeltme programı kullanmamak",
+     "Yalnızca hataları düzelten, seviyeme uygun bir düzeltme istemek",
+     "Cümleleri daha da uzatmak"
+    ],
+    "h": "Programa neye ihtiyacın olduğunu söyleyebilirsin.",
+    "e": "Birçok program ve sohbet botu gerekenden fazlasını değiştirir. Şunu söyleyebilirsiniz: “Korrigiere nur die Fehler und bleibe auf Niveau B1.” Böylece metin anlaşılır ve sınav için gerçekçi kalır."
+   },
+   {
+    "p": "Programla ilgili sorun: Düzeltilmiş e-posta ev sahibine “du” ile hitap ediyor. Ama ben ona “Sie” ile hitap etmek istiyorum. Ne yapabilirim?",
+    "o": [
+     "Sohbet botuna veya programa resmî hitabı belirtip fiil biçimlerini sonra kendim kontrol etmek",
+     "Olduğu gibi bırakmak, ev sahibi anlar",
+     "Fiilleri değiştirmeden tüm “du” kelimelerini “Sie” ile değiştirmek",
+     "E-postayı İngilizce yazmak"
+    ],
+    "h": "Hitap şekli yalnızca bir kelimeyi etkilemez.",
+    "e": "Programlar hitap şeklini çoğu zaman tahmin eder. Açıkça “förmlich, mit Sie” isteyebilirsiniz. Ardından fiillerin de doğru olup olmadığını kontrol edin (“du hast” → “Sie haben”), çünkü yalnızca “du” kelimesini değiştirmek yetmez."
+   },
+   {
+    "p": "Durumum: Jobcenter’dan süreli bir mektup aldım. Almancam daha A1 seviyesinde. Ne kullanmalıyım?",
+    "o": [
+     "Almancam düzelene kadar beklemek",
+     "Yalnızca kelime kelime sözlükte aramak",
+     "Kamerayla çevirmek, süre veya para söz konusuysa ayrıca bir danışma merkezine veya tercümana sormak",
+     "Mektubu adım ve dosya numaramla birlikte bir çevrimiçi programa kopyalayıp sonra hiçbir şeyi kontrol etmemek"
+    ],
+    "h": "Anlamak ne zaman öğrenmekten daha önemlidir?",
+    "e": "Burada mesele öğrenmek değil, harekete geçmek. Kamerayla çeviri hızlı bir genel bakış verir. Ancak “Bescheid” veya “Widerspruch” gibi terimler yanlış çevrilebilir. Süre ve para söz konusuysa ayrıca sorun. Kişisel verileri düşünmeden girmeyin."
+   },
+   {
+    "p": "Programla ilgili sorun: Mektubu kamerayla çevirdim ama kamera onu yanlış okudu. Çeviride var olmayan garip kelimeler var. Ne yapabilirim?",
+    "o": [
+     "Fotoğrafı yeniden çekmek: düz, iyi ışıkta, daha yakından, gerekirse yalnızca bir bölümü",
+     "Garip kelimeleri görmezden gelmek",
+     "Mektubu atmak",
+     "Metni tahminle tamamlamak"
+    ],
+    "h": "Hata nerede: metinde mi, fotoğrafta mı?",
+    "e": "Bulanık, eğri veya karanlık fotoğraflarda kamera harfleri yanlış tanır. Daha iyi bir fotoğraf veya daha küçük bir bölüm çoğu zaman hemen işe yarar. Gerekirse metni elle de yazabilirsiniz."
+   },
+   {
+    "p": "Programla ilgili sorun: Mektubu yeniden fotoğrafladım ve birkaç kez çevirttim ama hâlâ tam anlamıyorum. Süre işliyor. Ne yapabilirim?",
+    "o": [
+     "Daha açık olana kadar on kez daha çevirtmek",
+     "Bir kişiye sormak: öğretmen, danışma merkezi veya tercüman",
+     "Sürenin geçmesine izin vermek",
+     "Mektubu tüm kişisel verilerle birlikte bir çevrimiçi programa daha kopyalamak"
+    ],
+    "h": "Program ne zaman yetmez?",
+    "e": "Birkaç deneme işe yaramıyorsa ve süre veya para söz konusuysa güvenli çözüm bir insandır. Danışma merkezleri ve öğretmenler, mektupta ne yazdığını değil, ne yapmanız gerektiğini de açıklayabilir."
+   },
+   {
+    "p": "Durumum: Önümüzdeki hafta doktor randevum var. “Entschuldigung, ich habe das nicht verstanden” cümlesini iyi telaffuz edebilmek istiyorum. Ne kullanmalıyım?",
+    "o": [
+     "Kamerayı cümleye tutmak",
+     "Konuşma sırasında gerçek zamanlı tercümanı çalıştırmak",
+     "Sesli okuma işlevi: dinleyip tekrar etmek",
+     "Cümleyi yalnızca yazmak"
+    ],
+    "h": "Burada konu dinleme ve konuşma.",
+    "e": "Sesli okuma işlevi cümlenin nasıl duyulduğunu gösterir ve cümleyi çekinmeden istediğiniz kadar tekrarlayabilirsiniz. Ancak günlük hayattaki gerçek konuşmadan, hızı ve lehçesiyle, daha pürüzsüz duyulur."
+   },
+   {
+    "p": "Durumum: Şimdi doktorun karşısında oturuyorum ve az önceki cümleden sonra bile neredeyse hiçbir şey anlamıyorum. Ne kullanmalıyım?",
+    "o": [
+     "Hiçbir şey söylememek ve başımı sallamak",
+     "Acil çözüm olarak gerçek zamanlı çeviri; önemli bilgileri tekrar ettirmek veya tercüman çağırmak",
+     "Her kelimeyi tek tek sözlükte aramak",
+     "Doktor mektubunu sonra çevirip ondan sonra karar vermek"
+    ],
+    "h": "Konuşma şimdi yapılıyor, sonrası çok geç.",
+    "e": "Konuşmada önemli olan anlamaktır, öğrenmek değil. Gerçek zamanlı çeviri hemen yardımcı olur. Ancak teşhis, ilaç ve dozajlarda bir hata tehlikeli olabilir; bu yüzden önemli şeyleri tekrar ettirin veya tercüman çağırın."
+   },
+   {
+    "p": "Durumum: Kursta bir metin okuyorum ve onu doğru anlayıp anlamadığımı kontrol etmek istiyorum. Ne kullanmalıyım?",
+    "o": [
+     "Tüm metni hemen çevirtip sonra çeviriyi okumak",
+     "Metni kendim okumadan sesli okutmak",
+     "Önce kendim okuyup anladıklarımı not etmek, sonra kontrol için çevirmek",
+     "Yalnızca başlığı okumak"
+    ],
+    "h": "Önce ne olmalı: okumak mı, çeviri mi?",
+    "e": "Burada çeviri bir yerine koyma değil, kontrol işlevi görür. Önce kendisi okuyan okumayı çalışır ve kendi anlayışının tam olarak nerede yanlış olduğunu görür."
+   },
+   {
+    "p": "Durumum: Metinde “Termin” ve “Frist” kelimeleri geçiyor. Bu iki kelimeyi hep karıştırıyorum. Ne kullanmalıyım?",
+    "o": [
+     "Örnek cümleli bir bağlam programı veya sözlük",
+     "Bir çeviri programından kelime kelime liste",
+     "Kamerayı rastgele bir Almanca afişe tutmak",
+     "Konuşma sırasında gerçek zamanlı tercümanı çalıştırmak"
+    ],
+    "h": "İki kelime arasındaki farkı en iyi ne gösterir?",
+    "e": "Birbirine benzer hissedilen kelimelerde örnek cümleler yardımcı olur: “Ich habe einen Termin beim Arzt” ve “Die Frist endet am Freitag”. Ana dildeki basit “kelime = kelime” eşitlemesi bu ikisini çoğu zaman karıştırır."
+   },
+   {
+    "p": "Programla ilgili sorun: Metinde ayrıca “Das ist mir Wurst.” cümlesi var. Onu çevirttim. Sonuç yemekten söz ediyor ve anlamsız. Ne yapabilirim?",
+    "o": [
+     "Cümleyi bir kez daha kelime kelime çevirmek",
+     "Konuşanın yemekten söz ettiğini varsaymak",
+     "Cümleyi görmezden gelmek",
+     "Deyimin anlamını sormak veya aramak (sözlük, sohbet botu)"
+    ],
+    "h": "Hangi birimi aramak gerekir: tek kelimeyi mi, tüm ifadeyi mi?",
+    "e": "Deyimler kelime kelime anlaşılmaz. Tüm ifadenin anlamı aranır (“Das ist mir egal”) ve sabit bir birim olarak öğrenilir."
+   },
+   {
+    "p": "Durumum: Kursta neden “Ich habe Hunger” deniyor da “Ich bin hungrig” denmiyor, anlamıyorum. Ne kullanmalıyım?",
+    "o": [
+     "İki cümleyi de sadece çeviren bir çeviri programı",
+     "Kamerayı cümleye tutmak",
+     "Yalnızca “Hunger” kelimesini sözlükte aramak",
+     "Bir sohbet botundan ana dille karşılaştırmalı kısa bir açıklama istemek ve kuralı bir dilbilgisi kitabında kontrol etmek"
+    ],
+    "h": "“Neden” sorusuna kim cevap verebilir ve ek soru sorulabilir?",
+    "e": "“Neden?” soruları için sohbet botu iyi uygundur, çünkü ek soru sorabilirsiniz. Ancak cevap yanlış veya uydurma kurallar da içerebilir. Önemli kuralları bu yüzden dilbilgisi kitabı veya öğretmenle kontrol edin."
+   },
+   {
+    "p": "Programla ilgili sorun: Sohbet botu kuralı açıkladı ama açıklama uzun ve karmaşık. Ne yapabilirim?",
+    "o": [
+     "Anlayana kadar tüm açıklamayı bir kez daha okumak",
+     "Vazgeçmek",
+     "Kuralı bir çeviri programına girmek",
+     "Yeniden sormak: iki cümleyle, basit kelimelerle ve bir örnekle"
+    ],
+    "h": "Bir sohbet botu neyi yapabilir, bir kitap yapamaz?",
+    "e": "Bir sohbet botu cevabını uyarlayabilir. Daha kısa ve basit bir açıklama, bir örnek veya ana dille bir karşılaştırma isteyebilirsiniz."
+   },
+   {
+    "p": "Programla ilgili sorun: Yeniden sordum ve kuralı dilbilgisi kitabında da buldum. Şimdi sohbet botu kitaptan farklı bir şey söylüyor. Kime inanacağımı bilmiyorum. Ne yapabilirim?",
+    "o": [
+     "Sohbet botuna inanmak, çünkü daha hızlı",
+     "Örneği dikkatle kontrol etmek, öğretmene sormak ve sohbet botuna kitaptaki örneği göstermek",
+     "Sohbet botunun söylediğinin her zaman tersini yapmak",
+     "Soruyu bir daha sormamak"
+    ],
+    "h": "Çelişki olduğunda üçüncü, güvenilir bir kaynak gerekir.",
+    "e": "Sohbet botları kuralları yanlış veya fazla genel sunabilir. Çelişki olduğunda bir öğretmen veya güvenilir bir kaynak yardımcı olur. Sohbet botuna kitaptaki örneği gösterip farkın nerede olduğunu da sorabilirsiniz."
+   },
+   {
+    "p": "Durumum: Ödevim için bir cümle çevirttim ve doğru olup olmadığını kontrol etmek istiyorum. Akıcı duruyor. Ne yapmalıyım?",
+    "o": [
+     "Hiçbir şey, akıcı doğru demektir",
+     "Cümleyi daha uzun ve daha zor yapmak",
+     "Yalnızca dilbilgisine dikkat etmek, anlama değil",
+     "Geri çevirtip sonucu ikinci bir programla karşılaştırmak"
+    ],
+    "h": "Akıcı olmak kendiliğinden doğru olmak demek değildir.",
+    "e": "Makine çevirileri yanlış olsalar bile çoğu zaman ikna edici görünür. Geri çeviri ve ikinci bir karşılaştırma farkları gösterir. Cümle çok farklıysa bir şey yanlıştır."
+   },
+   {
+    "p": "Programla ilgili sorun: Cümlem uzun ve karmaşıktı. Geri çeviri çok farklı ve garip duruyor. Ne yapabilirim?",
+    "o": [
+     "Sonucu yine de kullanmak",
+     "Cümleyi daha da uzun ve daha ayrıntılı kurmak",
+     "Uygun olana kadar programa tekrar tekrar basmak",
+     "Cümleyi daha kısa ve basit cümlelere bölüp yeniden çevirmek"
+    ],
+    "h": "Bir program için hangisi daha kolay: tek uzun cümle mi, iki kısa cümle mi?",
+    "e": "Uzun, iç içe cümleler programlar için zordur. Tek bir anlatımı olan kısa cümleler genellikle daha iyi çevrilir ve kontrol etmesi daha kolaydır."
+   },
+   {
+    "p": "Programla ilgili sorun: Cümleyi daha kısa cümlelere böldüm ve ikinci bir programla karşılaştırdım. İki çeviri programı farklı sonuçlar veriyor. Ne yapabilirim?",
+    "o": [
+     "Daha güzel olan versiyonu almak",
+     "Daha kısa olan versiyonu almak",
+     "Kelimeleri bağlam programında veya sözlükte kontrol etmek ya da öğretmene sormak",
+     "İki versiyonu karıştırmak"
+    ],
+    "h": "İyi bir ölçüt hangisi: güzel mi, kısa mı, doğru mu?",
+    "e": "Programlar birbiriyle çeliştiğinde kelimelere üçüncü bir bakış yardımcı olur: bağlam programındaki örnek cümleler veya dili iyi bilen biri. “Daha güzel” ya da “daha kısa” doğru olup olmadığı hakkında bir şey söylemez."
+   },
+   {
+    "p": "Durumum: Üç hafta sonra DTZ sınavına giriyorum. Çalışırken çeviri programlarını nasıl kullanmalıyım?",
+    "o": [
+     "Yalnızca kamerayla çalışmak, sınav da okumadır",
+     "Çalışırken kontrol için, deneme sınavlarında hiçbir yardımcı olmadan",
+     "Sohbet botuna metin yazdırıp ezberlemek",
+     "Sınavda gizlice telefondaki çeviri programını kullanmak"
+    ],
+    "h": "Sınav gününde neyi kullanmana izin var?",
+    "e": "Sınavda hiçbir yardımcı araç serbest değildir. Bu yüzden gerçek seviyenizi görmek için programsız çalışmak gerekir. Deneme sınavından sonra hataları programlarla kontrol edebilirsiniz."
+   }
+  ]
+ },
+ "ar": {
+  "ui": {
+   "title": "برامج الترجمة في تعلّم اللغة",
+   "lang": "اللغة",
+   "q": "السؤال {n} من {t}",
+   "right": "الصحيحة: {n}",
+   "ch": "الفصل {n} من {t}: {title}",
+   "tipShow": "إظهار تلميح",
+   "tipHide": "إخفاء التلميح",
+   "tip": "تلميح: ",
+   "markOk": "✓ صحيح",
+   "markBad": "✗ خطأ",
+   "fbOk": "✓ صحيح.",
+   "fbBad": "✗ ليس تمامًا.",
+   "nextNote": "التالي: هناك مشكلة مع الأداة. ماذا نفعل الآن؟",
+   "next": "التالي",
+   "finish": "عرض النتيجة",
+   "resTitle": "نتيجتك",
+   "score": "{r} من {t}",
+   "msgAll": "كل الإجابات صحيحة. ممتاز!",
+   "msgGood": "أحسنت. ألقِ نظرة أخرى على الأسئلة التي أخطأت فيها.",
+   "msgLow": "هناك مجال للتحسّن. اقرأ التوضيحات وحاول مرة أخرى.",
+   "chapRow": "الفصل {n}: {title}",
+   "review": "مراجعة",
+   "correctWas": "الإجابة الصحيحة: ",
+   "again": "البدء من جديد",
+   "retryWrong": "إعادة الأسئلة الخاطئة فقط ({n})"
+  },
+  "ch": [
+   {
+    "t": "الشقة الجديدة",
+    "i": "أنت تنتقل إلى شقة جديدة وعليك التعامل مع عقد الإيجار ومع المؤجِّر."
+   },
+   {
+    "t": "الدوائر الرسمية والطبيب",
+    "i": "رسائل ومحادثات قد تكلّف فيها الأخطاء كثيرًا."
+   },
+   {
+    "t": "في دورة اللغة الألمانية",
+    "i": "تقرأ نصوصًا وتتعلّم كلمات وقواعد."
+   },
+   {
+    "t": "التحقق من الترجمات",
+    "i": "تستخدم برنامج ترجمة وتريد أن تعرف هل يمكنك الوثوق به."
+   },
+   {
+    "t": "الامتحان",
+    "i": "امتحان DTZ يقترب."
+   }
+  ],
+  "q": [
+   {
+    "p": "وضعي: أنتقل إلى شقة جديدة. في عقد الإيجار توجد كلمة «Kaution». لا أعرفها، لكنني أفهم بقية الجملة. ماذا أستخدم؟",
+    "o": [
+     "ترجمة العقد كله بالكاميرا",
+     "التخمين أولًا من الجملة، ثم البحث عن كلمة «Kaution» وحدها في القاموس",
+     "أن أطلب من روبوت محادثة شرح العقد كله",
+     "تخطّي الكلمة ومتابعة القراءة دون توضيحها"
+    ],
+    "h": "ما الذي ينقصك فعلًا: كلمة واحدة أم النص كله؟",
+    "e": "الناقص كلمة واحدة فقط، لذلك تكفي أصغر وحدة: التخمين ثم القاموس. وهكذا تبقى داخل النص الألماني وتتعلّم بنشاط. وفي عقد الإيجار يجب أن توضّح الكلمة فعلًا لا أن تتخطّاها."
+   },
+   {
+    "p": "مشكلة مع الأداة: في العقد جملة تقول «Schäden am Schloss zahlt der Mieter.» يعرض القاموس عدة معانٍ لكلمة «Schloss» ولا أعرف أيّها يناسب جملتي. ماذا يمكنني أن أفعل؟",
+    "o": [
+     "أخذ المعنى الأول",
+     "النظر في جمل المثال واختيار المعنى الذي يناسب جملتي",
+     "تجربة برامج أخرى حتى يعطيني أحدها المعنى الذي أتوقعه",
+     "التخمين"
+    ],
+    "h": "ما الذي يُظهر كيف تُستخدم الكلمة في الجملة؟",
+    "e": "عندما تتعدد المعاني يحسم السياق. تُظهر جمل المثال أي معنى يُستخدم في جملة مشابهة (هنا: Türschloss أي قفل الباب، وليس Burg أي قلعة). النتيجة الأولى ليست بالضرورة المناسبة."
+   },
+   {
+    "p": "وضعي: قفل باب شقتي مكسور. أريد أن أتعلّم الكتابة بشكل أفضل، لذلك أكتب رسالة البريد الإلكتروني إلى المؤجِّر بنفسي بالألمانية. أريد أن أعرف هل فيها أخطاء. ماذا أستخدم؟",
+    "o": [
+     "كتابة الرسالة بلغتي الأم وترجمتها كاملةً",
+     "أن أطلب من روبوت محادثة كتابة نص جديد",
+     "حذف الرسالة وعدم إرسال شيء",
+     "أن أترك نصّي أنا يُفحص بأداة تصحيح أو بالذكاء الاصطناعي ثم أنظر في التصحيحات"
+    ],
+    "h": "من يجب أن يكتب المسودة الأولى؟",
+    "e": "من يريد تعلّم الكتابة يكتب أولًا بنفسه. بعد ذلك يُظهر التصحيح أخطاءه الخاصة ويمكنه أن يتعلّم منها. من المهم أن تفهم التصحيحات ولا تقبلها بشكل أعمى."
+   },
+   {
+    "p": "مشكلة مع الأداة: أعادت أداة التصحيح كتابة جملي البسيطة بجمل أصعب بكثير. بالكاد أفهمها ولن أكتبها بهذا الشكل. ماذا يمكنني أن أفعل؟",
+    "o": [
+     "حفظ الجمل الصعبة عن ظهر قلب",
+     "حذف كل شيء وعدم استخدام أدوات التصحيح مرة أخرى",
+     "طلب تصحيح بمستواي يصحّح الأخطاء فقط",
+     "جعل الجمل أطول"
+    ],
+    "h": "يمكنك أن تقول للأداة ما تحتاجه.",
+    "e": "كثير من الأدوات وروبوتات المحادثة تغيّر أكثر من اللازم. يمكنك أن تقول: «Korrigiere nur die Fehler und bleibe auf Niveau B1.» وهكذا يبقى النص مفهومًا وواقعيًا للامتحان."
+   },
+   {
+    "p": "مشكلة مع الأداة: الرسالة المصحَّحة تخاطب المؤجِّر بـ «du». لكنني أريد أن أخاطبه بـ «Sie». ماذا يمكنني أن أفعل؟",
+    "o": [
+     "تحديد صيغة المخاطبة الرسمية لروبوت المحادثة أو الأداة ثم مراجعة صيغ الأفعال بنفسي",
+     "تركها كما هي، المؤجِّر سيفهم",
+     "استبدال كل «du» بـ «Sie» دون تغيير الأفعال",
+     "كتابة الرسالة بالإنجليزية"
+    ],
+    "h": "صيغة المخاطبة لا تخص كلمة واحدة فقط.",
+    "e": "غالبًا ما تخمّن الأدوات صيغة المخاطبة. يمكنك أن تطلب صراحةً «förmlich, mit Sie». ثم تحقّق من أن الأفعال صحيحة أيضًا (بدلًا من «du hast» يصبح «Sie haben»)، لأن استبدال كلمة «du» وحدها لا يكفي."
+   },
+   {
+    "p": "وضعي: وصلتني رسالة من Jobcenter فيها موعد نهائي. ألمانيتي ما زالت في مستوى A1. ماذا أستخدم؟",
+    "o": [
+     "الانتظار حتى تتحسّن لغتي الألمانية",
+     "البحث كلمة كلمة في القاموس فقط",
+     "الترجمة بالكاميرا، ومع المواعيد النهائية أو المال أسأل أيضًا مركز استشارات أو مترجمًا",
+     "نسخ الرسالة مع الاسم والرقم المرجعي إلى أداة على الإنترنت وعدم التحقق من أي شيء بعد ذلك"
+    ],
+    "h": "متى يكون الفهم أهمّ من التعلّم؟",
+    "e": "الأمر هنا يتعلّق بالتصرّف لا بالتعلّم. تعطي الترجمة بالكاميرا نظرة عامة سريعة. لكن المصطلحات المتخصصة مثل «Bescheid» أو «Widerspruch» قد تُترجم بشكل غير دقيق. مع المواعيد النهائية والمال اسأل أيضًا. ولا تُدخل بيانات شخصية دون تفكير."
+   },
+   {
+    "p": "مشكلة مع الأداة: ترجمت الرسالة بالكاميرا لكن الكاميرا قرأتها خطأً. في الترجمة كلمات غريبة غير موجودة. ماذا يمكنني أن أفعل؟",
+    "o": [
+     "إعادة التقاط الصورة: بشكل مستقيم، بإضاءة جيدة، من مسافة أقرب، ولو لزم الأمر جزء واحد فقط",
+     "تجاهل الكلمات الغريبة ببساطة",
+     "رمي الرسالة",
+     "إكمال النص بالتخمين"
+    ],
+    "h": "أين الخطأ: في النص أم في الصورة؟",
+    "e": "في الصور غير الواضحة أو المائلة أو المظلمة تتعرّف الكاميرا على الحروف خطأً. وغالبًا ما تساعد صورة أفضل أو جزء أصغر فورًا. ويمكنك عند الحاجة كتابة النص يدويًا."
+   },
+   {
+    "p": "مشكلة مع الأداة: صوّرت الرسالة من جديد وترجمتها عدة مرات، لكنني ما زلت لا أفهمها جيدًا. الموعد النهائي يقترب. ماذا يمكنني أن أفعل؟",
+    "o": [
+     "ترجمتها عشر مرات أخرى حتى تتضح",
+     "سؤال شخص: معلّم أو مركز استشارات أو مترجم",
+     "ترك الموعد النهائي يفوت",
+     "نسخ الرسالة مع كل البيانات الشخصية إلى أداة أخرى على الإنترنت"
+    ],
+    "h": "متى لا تكفي الأداة؟",
+    "e": "إذا لم تنفع عدة محاولات وكان الأمر يتعلّق بمواعيد نهائية أو مال، فالحل الآمن هو شخص. ويمكن لمراكز الاستشارات والمعلّمين أن يشرحوا ما يجب فعله، لا ما هو مكتوب فقط."
+   },
+   {
+    "p": "وضعي: لديّ الأسبوع القادم موعد عند الطبيب. أريد أن أنطق جملة «Entschuldigung, ich habe das nicht verstanden» نطقًا جيدًا. ماذا أستخدم؟",
+    "o": [
+     "توجيه الكاميرا إلى الجملة",
+     "تشغيل المترجم الفوري أثناء المحادثة",
+     "وظيفة القراءة بصوت عالٍ: الاستماع ثم التكرار",
+     "كتابة الجملة فقط"
+    ],
+    "h": "الأمر هنا يتعلّق بالاستماع والنطق.",
+    "e": "تُظهر وظيفة القراءة بصوت عالٍ كيف تبدو الجملة، ويمكن تكرارها قدر ما تشاء دون حرج. لكنها تبدو أنعم من الكلام الحقيقي في الحياة اليومية بسرعته ولهجاته."
+   },
+   {
+    "p": "وضعي: أجلس الآن عند الطبيب ولا أفهم تقريبًا شيئًا، حتى بعد الجملة السابقة. ماذا أستخدم؟",
+    "o": [
+     "عدم قول شيء والإيماء بالرأس",
+     "الترجمة الفورية كحل طارئ؛ ومع المعلومات المهمة أطلب التكرار أو أستعين بمترجم",
+     "البحث عن كل كلمة على حدة في القاموس",
+     "ترجمة تقرير الطبيب لاحقًا ثم اتخاذ القرار"
+    ],
+    "h": "المحادثة تجري الآن، وبعدها يكون الوقت قد فات.",
+    "e": "في المحادثة المهم هو الفهم لا التعلّم. تساعد الترجمة الفورية على الفور. لكن مع التشخيصات والأدوية والجرعات قد يكون الخطأ خطيرًا، لذلك اطلب تكرار المهم أو استعن بمترجم."
+   },
+   {
+    "p": "وضعي: في الدورة أقرأ نصًا وأريد أن أتحقق هل فهمته جيدًا. ماذا أستخدم؟",
+    "o": [
+     "ترجمة النص كله فورًا ثم قراءة الترجمة",
+     "الاستماع إلى النص دون أن أقرأه بنفسي",
+     "القراءة بنفسي أولًا وتدوين ما أفهمه، ثم الترجمة للتحقق",
+     "قراءة العنوان فقط"
+    ],
+    "h": "ما الذي يجب أن يحدث أولًا: القراءة أم الترجمة؟",
+    "e": "الترجمة هنا وسيلة تحقق وليست بديلًا. من يقرأ بنفسه أولًا يتدرّب على القراءة ثم يرى بالضبط أين كان فهمه خاطئًا."
+   },
+   {
+    "p": "وضعي: تظهر في النص كلمتا «Termin» و«Frist». أخلط بين الكلمتين دائمًا. ماذا أستخدم؟",
+    "o": [
+     "أداة سياق أو قاموس فيه جمل أمثلة",
+     "قائمة كلمة بكلمة من برنامج ترجمة",
+     "توجيه الكاميرا إلى أي ملصق ألماني",
+     "تشغيل المترجم الفوري أثناء المحادثة"
+    ],
+    "h": "ما الذي يُظهر الفرق بين كلمتين على أفضل وجه؟",
+    "e": "في الكلمات التي تبدو متشابهة تساعد جمل الأمثلة: «Ich habe einen Termin beim Arzt» و«Die Frist endet am Freitag». أما مقابلة كلمة بكلمة بلغتي الأم فكثيرًا ما تخلط بين الكلمتين."
+   },
+   {
+    "p": "مشكلة مع الأداة: في النص أيضًا جملة «Das ist mir Wurst.» ترجمتها. تتحدث النتيجة عن الطعام ولا معنى لها. ماذا يمكنني أن أفعل؟",
+    "o": [
+     "ترجمة الجملة مرة أخرى كلمة بكلمة",
+     "افتراض أن المتحدث يتحدث عن الطعام",
+     "تجاهل الجملة",
+     "السؤال عن معنى التعبير الاصطلاحي أو البحث عنه (قاموس، روبوت محادثة)"
+    ],
+    "h": "أي وحدة يجب البحث عنها: كلمة واحدة أم التعبير كله؟",
+    "e": "لا يمكن فهم التعابير الاصطلاحية كلمة بكلمة. يُبحث عن معنى التعبير كله («Das ist mir egal») ويُتعلَّم كوحدة ثابتة."
+   },
+   {
+    "p": "وضعي: في الدورة لا أفهم لماذا يقولون «Ich habe Hunger» وليس «Ich bin hungrig». ماذا أستخدم؟",
+    "o": [
+     "برنامج ترجمة يترجم الجملتين فقط",
+     "توجيه الكاميرا إلى الجملة",
+     "البحث عن كلمة «Hunger» فقط في القاموس",
+     "أن أطلب من روبوت محادثة شرحًا قصيرًا مع مقارنة بلغتي الأم وأتحقق من القاعدة في كتاب قواعد"
+    ],
+    "h": "من يستطيع الإجابة عن سؤال «لماذا» وتلقّي أسئلة المتابعة؟",
+    "e": "روبوت المحادثة مناسب جيدًا لأسئلة «لماذا» لأنه يمكنك طرح أسئلة المتابعة. لكن الإجابة قد تحتوي أيضًا على قواعد خاطئة أو مختلقة. لذلك تحقّق من القواعد المهمة في كتاب قواعد أو مع المعلّم."
+   },
+   {
+    "p": "مشكلة مع الأداة: شرح روبوت المحادثة القاعدة، لكن الشرح طويل ومعقّد. ماذا يمكنني أن أفعل؟",
+    "o": [
+     "قراءة الشرح كله مرة أخرى حتى أفهمه",
+     "الاستسلام",
+     "إدخال القاعدة في برنامج ترجمة",
+     "إعادة السؤال: بجملتين وبكلمات بسيطة ومع مثال"
+    ],
+    "h": "ماذا يستطيع روبوت المحادثة أن يفعل ولا يستطيعه الكتاب؟",
+    "e": "يستطيع روبوت المحادثة أن يكيّف إجابته. يمكنك أن تطلب شرحًا أقصر وأبسط، أو مثالًا، أو مقارنة بلغتك الأم."
+   },
+   {
+    "p": "مشكلة مع الأداة: أعدت السؤال وبحثت عن القاعدة في كتاب القواعد. الآن يقول روبوت المحادثة شيئًا مختلفًا عن الكتاب. لا أعرف من أصدّق. ماذا يمكنني أن أفعل؟",
+    "o": [
+     "تصديق روبوت المحادثة لأنه أسرع",
+     "فحص المثال بدقة وسؤال المعلّم وعرض مثال الكتاب على روبوت المحادثة",
+     "فعل عكس ما يقوله روبوت المحادثة دائمًا",
+     "عدم طرح السؤال مرة أخرى"
+    ],
+    "h": "عند التناقض نحتاج إلى مصدر ثالث موثوق.",
+    "e": "قد تعرض روبوتات المحادثة القواعد خطأً أو بشكل عام جدًا. عند التناقض يساعد المعلّم أو مصدر موثوق. ويمكنك أيضًا أن تُري روبوت المحادثة المثال من الكتاب وتسأله أين الفرق."
+   },
+   {
+    "p": "وضعي: ترجمت جملة لواجبي وأريد أن أتحقق هل هي صحيحة. تبدو سلسة. ماذا يجب أن أفعل؟",
+    "o": [
+     "لا شيء، السلس يعني الصحيح",
+     "جعل الجملة أطول وأصعب",
+     "الانتباه إلى القواعد فقط لا إلى المعنى",
+     "الترجمة العكسية ومقارنة النتيجة ببرنامج ثانٍ"
+    ],
+    "h": "السلاسة لا تعني تلقائيًا الصحة.",
+    "e": "كثيرًا ما تبدو الترجمات الآلية مقنعة حتى عندما تكون خاطئة. تُظهر الترجمة العكسية والمقارنة الثانية الفروق. إذا اختلفت الجملة كثيرًا فهناك خطأ ما."
+   },
+   {
+    "p": "مشكلة مع الأداة: كانت جملتي طويلة ومعقّدة. الترجمة العكسية تختلف كثيرًا وتبدو غريبة. ماذا يمكنني أن أفعل؟",
+    "o": [
+     "استخدام النتيجة رغم ذلك",
+     "صياغة الجملة أطول وأدق",
+     "الضغط على الأداة مرارًا حتى تناسب",
+     "تقسيم الجملة إلى جمل أقصر وأبسط وترجمتها من جديد"
+    ],
+    "h": "ما الأسهل على الأداة: جملة طويلة أم جملتان قصيرتان؟",
+    "e": "الجمل الطويلة المتداخلة صعبة على الأدوات. أما الجمل القصيرة ذات الفكرة الواحدة فتُترجم عادةً بشكل أفضل ويسهل فحصها."
+   },
+   {
+    "p": "مشكلة مع الأداة: قسّمت الجملة إلى جمل أقصر وقارنتها ببرنامج ثانٍ. يعطي المترجمان نتيجتين مختلفتين. ماذا يمكنني أن أفعل؟",
+    "o": [
+     "أخذ النسخة الأجمل",
+     "أخذ النسخة الأقصر",
+     "التحقق من الكلمات في أداة السياق أو القاموس أو سؤال المعلّم",
+     "دمج النسختين"
+    ],
+    "h": "ما المعيار الجيد: الجمال أم القِصر أم الصحة؟",
+    "e": "عندما تتناقض الأدوات تساعد نظرة ثالثة إلى الكلمات: جمل أمثلة في أداة سياق، أو شخص يتقن اللغة. «أجمل» أو «أقصر» لا يقول شيئًا عن صحتها."
+   },
+   {
+    "p": "وضعي: بعد ثلاثة أسابيع سأخضع لامتحان DTZ. كيف أستخدم أدوات الترجمة أثناء التدرّب؟",
+    "o": [
+     "التدرّب بالكاميرا فقط، فالامتحان أيضًا قراءة",
+     "أثناء التدرّب للتحقق، وفي الامتحانات التجريبية دون أي وسائل مساعدة إطلاقًا",
+     "أن أجعل روبوت محادثة يكتب نصوصًا وأحفظها عن ظهر قلب",
+     "استخدام برنامج الترجمة في هاتفي سرًّا أثناء الامتحان"
+    ],
+    "h": "ما الذي يُسمح لك باستخدامه يوم الامتحان؟",
+    "e": "لا يُسمح بأي وسائل مساعدة في الامتحان. لذلك يجب التدرّب دون أدوات لترى مستواك الحقيقي. وبعد الامتحان التجريبي يمكنك فحص الأخطاء بالأدوات."
+   }
+  ]
+ },
+ "uk": {
+  "ui": {
+   "title": "Програми-перекладачі у вивченні мови",
+   "lang": "Мова",
+   "q": "Питання {n} з {t}",
+   "right": "Правильно: {n}",
+   "ch": "Розділ {n} з {t}: {title}",
+   "tipShow": "Показати підказку",
+   "tipHide": "Сховати підказку",
+   "tip": "Підказка: ",
+   "markOk": "✓ правильно",
+   "markBad": "✗ неправильно",
+   "fbOk": "✓ Правильно.",
+   "fbBad": "✗ Не зовсім.",
+   "nextNote": "Далі: виникла проблема з програмою. Що робити?",
+   "next": "Далі",
+   "finish": "Переглянути результат",
+   "resTitle": "Ваш результат",
+   "score": "{r} з {t}",
+   "msgAll": "Усе правильно. Чудово!",
+   "msgGood": "Добре. Ще раз погляньте на запитання з помилками.",
+   "msgLow": "Є що покращувати. Прочитайте пояснення й спробуйте ще раз.",
+   "chapRow": "Розділ {n}: {title}",
+   "review": "Огляд",
+   "correctWas": "Правильна відповідь: ",
+   "again": "Почати спочатку",
+   "retryWrong": "Повторити лише запитання з помилками ({n})"
+  },
+  "ch": [
+   {
+    "t": "Нова квартира",
+    "i": "Ви переїжджаєте й маєте розібратися з договором оренди та орендодавцем."
+   },
+   {
+    "t": "Установи та лікар",
+    "i": "Листи й розмови, де помилки можуть дорого коштувати."
+   },
+   {
+    "t": "На курсі німецької",
+    "i": "Ви читаєте тексти й вчите слова та граматику."
+   },
+   {
+    "t": "Перевірка перекладів",
+    "i": "Ви користуєтеся перекладачем і хочете знати, чи можна йому довіряти."
+   },
+   {
+    "t": "Іспит",
+    "i": "Невдовзі іспит DTZ."
+   }
+  ],
+  "q": [
+   {
+    "p": "Моя ситуація: Я переїжджаю до нової квартири. У договорі оренди є слово «Kaution». Я його не знаю, а решту речення розумію. Чим мені користуватися?",
+    "o": [
+     "Перекласти весь договір за допомогою камери",
+     "Спочатку здогадатися з речення, потім знайти в словнику лише слово «Kaution»",
+     "Попросити чат-бота пояснити весь договір",
+     "Пропустити слово й читати далі, не з'ясовуючи його"
+    ],
+    "h": "Чого насправді бракує: одного слова чи всього тексту?",
+    "e": "Бракує лише одного слова, тому достатньо найменшої одиниці: спочатку здогадка, потім словник. Так ви залишаєтеся в німецькому тексті й вчитеся активно. У договорі оренди слово краще справді з'ясувати, а не пропускати."
+   },
+   {
+    "p": "Проблема з програмою: У договорі є речення «Schäden am Schloss zahlt der Mieter.» Словник показує для слова «Schloss» кілька значень, і я не знаю, яке підходить. Що можна зробити?",
+    "o": [
+     "Взяти перше значення",
+     "Подивитися приклади речень і вибрати значення, яке підходить до мого речення",
+     "Пробувати інші програми, доки одна не дасть очікуване значення",
+     "Вгадувати"
+    ],
+    "h": "Що показує, як слово вживається в реченні?",
+    "e": "Якщо значень кілька, вирішує контекст. Приклади речень показують, яке значення вживається в подібному реченні (тут: Türschloss = дверний замок, а не Burg = фортеця). Перше знайдене значення не обов'язково підходяще."
+   },
+   {
+    "p": "Моя ситуація: Замок на дверях моєї квартири зламаний. Я хочу навчитися краще писати, тому сам(а) пишу листа орендодавцю німецькою. Хочу знати, чи є в ньому помилки. Чим мені користуватися?",
+    "o": [
+     "Написати листа рідною мовою й перекласти його повністю",
+     "Попросити чат-бота написати новий текст",
+     "Видалити листа й нічого не надсилати",
+     "Дати власний текст на перевірку програмі-коректору або ШІ та переглянути виправлення"
+    ],
+    "h": "Хто має написати перший варіант?",
+    "e": "Хто хоче навчитися писати, спочатку пише сам. Потім виправлення показують власні помилки, і на них можна вчитися. Важливо розуміти виправлення, а не приймати їх наосліп."
+   },
+   {
+    "p": "Проблема з програмою: Програма-коректор переписала мої прості речення значно складніше. Я їх майже не розумію й сам(а) так би не написав(ла). Що можна зробити?",
+    "o": [
+     "Вивчити складні речення напам'ять",
+     "Видалити все й більше ніколи не користуватися програмами-коректорами",
+     "Попросити виправлення на моєму рівні, яке виправляє лише помилки",
+     "Зробити речення ще довшими"
+    ],
+    "h": "Ви можете сказати програмі, що вам потрібно.",
+    "e": "Багато програм і чат-ботів змінюють більше, ніж потрібно. Можна сказати: «Korrigiere nur die Fehler und bleibe auf Niveau B1.» Так текст залишається зрозумілим і реалістичним для іспиту."
+   },
+   {
+    "p": "Проблема з програмою: У виправленому листі до орендодавця звертаються на «du». А я хочу звертатися до нього на «Sie». Що можна зробити?",
+    "o": [
+     "Вказати чат-боту чи програмі ввічливу форму звертання, а потім самому перевірити форми дієслів",
+     "Залишити як є, орендодавець зрозуміє",
+     "Замінити всі «du» на «Sie», не змінюючи дієслова",
+     "Написати листа англійською"
+    ],
+    "h": "Форма звертання стосується не лише одного слова.",
+    "e": "Програми часто вгадують форму звертання. Можна прямо вимагати «förmlich, mit Sie». Потім перевірте, чи правильні й дієслова («du hast» → «Sie haben»), бо замінити лише слово «du» недостатньо."
+   },
+   {
+    "p": "Моя ситуація: Я отримав(ла) листа з Jobcenter зі строком. Моя німецька поки що лише рівня A1. Чим мені користуватися?",
+    "o": [
+     "Зачекати, доки моя німецька покращає",
+     "Шукати лише слова по одному в словнику",
+     "Перекласти за допомогою камери, а щодо строків і грошей додатково звернутися до консультаційної служби чи перекладача",
+     "Скопіювати листа з іменем і номером справи в онлайн-програму й більше нічого не перевіряти"
+    ],
+    "h": "Коли розуміння важливіше, ніж навчання?",
+    "e": "Тут ідеться про дії, а не про навчання. Переклад камерою швидко дає загальне уявлення. Але фахові терміни, як-от «Bescheid» чи «Widerspruch», можуть бути перекладені неточно. Щодо строків і грошей слід додатково запитати. Не вводьте особисті дані, не подумавши."
+   },
+   {
+    "p": "Проблема з програмою: Я переклав(ла) листа камерою, але камера прочитала його неправильно. У перекладі є дивні слова, яких не існує. Що можна зробити?",
+    "o": [
+     "Сфотографувати заново: рівно, за гарного освітлення, ближче, за потреби лише один фрагмент",
+     "Просто ігнорувати дивні слова",
+     "Викинути листа",
+     "Дописати текст навмання"
+    ],
+    "h": "У чому помилка: у тексті чи у фотографії?",
+    "e": "На нечітких, кривих або темних фотографіях камера неправильно розпізнає літери. Краща фотографія або менший фрагмент часто одразу допомагає. За потреби текст можна й надрукувати вручну."
+   },
+   {
+    "p": "Проблема з програмою: Я заново сфотографував(ла) листа й кілька разів переклав(ла) його, але все одно не розумію його як слід. Строк спливає. Що можна зробити?",
+    "o": [
+     "Перекласти ще десять разів, доки не стане зрозуміліше",
+     "Запитати людину: викладача, консультаційну службу чи перекладача",
+     "Дозволити строку спливти",
+     "Скопіювати листа з усіма особистими даними в ще одну онлайн-програму"
+    ],
+    "h": "Коли програми вже недостатньо?",
+    "e": "Якщо кілька спроб не допомагають, а йдеться про строки чи гроші, надійне рішення — людина. Консультаційні служби та викладачі можуть також пояснити, що треба робити, а не лише що написано."
+   },
+   {
+    "p": "Моя ситуація: Наступного тижня я йду до лікаря. Хочу добре вимовляти речення «Entschuldigung, ich habe das nicht verstanden». Чим мені користуватися?",
+    "o": [
+     "Навести камеру на речення",
+     "Увімкнути перекладача в реальному часі під час розмови",
+     "Функцію озвучення тексту: послухати й повторити",
+     "Просто записати речення"
+    ],
+    "h": "Тут ідеться про слухання й говоріння.",
+    "e": "Функція озвучення показує, як звучить речення, і його можна повторювати скільки завгодно без ніяковості. Щоправда, вона звучить гладкіше, ніж справжнє мовлення в повсякденні, з його темпом і діалектами."
+   },
+   {
+    "p": "Моя ситуація: Тепер я сиджу в лікаря й майже нічого не розумію, навіть після того речення. Чим мені користуватися?",
+    "o": [
+     "Нічого не казати й кивати",
+     "Переклад у реальному часі як запасний варіант; щодо важливої інформації просити повторити або покликати перекладача",
+     "Шукати кожне слово окремо в словнику",
+     "Пізніше перекласти лікарський лист і тоді вирішити"
+    ],
+    "h": "Розмова відбувається зараз, потім буде запізно.",
+    "e": "У розмові важливе розуміння, а не навчання. Переклад у реальному часі допомагає одразу. Але щодо діагнозів, ліків і дозування помилка може бути небезпечною, тому важливе просіть повторити або покличте перекладача."
+   },
+   {
+    "p": "Моя ситуація: На курсі я читаю текст і хочу перевірити, чи правильно я його зрозумів(ла). Чим мені користуватися?",
+    "o": [
+     "Одразу перекласти весь текст, а потім прочитати переклад",
+     "Дати прослухати текст, не читаючи його самому",
+     "Спочатку прочитати самому й записати, що я розумію, а потім для перевірки перекласти",
+     "Прочитати лише заголовок"
+    ],
+    "h": "Що має бути першим: читання чи переклад?",
+    "e": "Тут переклад править за перевірку, а не за заміну. Хто спочатку читає сам, тренує читання й потім бачить, де саме його розуміння було хибним."
+   },
+   {
+    "p": "Моя ситуація: У тексті трапляються слова «Termin» і «Frist». Я постійно плутаю ці два слова. Чим мені користуватися?",
+    "o": [
+     "Контекстною програмою чи словником із прикладами речень",
+     "Списком «слово в слово» з перекладача",
+     "Навести камеру на будь-який німецький плакат",
+     "Увімкнути перекладача в реальному часі під час розмови"
+    ],
+    "h": "Що найкраще показує різницю між двома словами?",
+    "e": "Коли слова здаються схожими, допомагають приклади речень: «Ich habe einen Termin beim Arzt» і «Die Frist endet am Freitag». Просте прирівнювання «слово = слово рідною мовою» часто плутає ці два слова."
+   },
+   {
+    "p": "Проблема з програмою: У тексті є ще речення «Das ist mir Wurst.» Я переклав(ла) його. У результаті йдеться про їжу, і це не має сенсу. Що можна зробити?",
+    "o": [
+     "Ще раз перекласти речення слово в слово",
+     "Припустити, що мовець говорить про їжу",
+     "Проігнорувати речення",
+     "Запитати або пошукати значення цього виразу (словник, чат-бот)"
+    ],
+    "h": "Що треба шукати: одне слово чи весь вираз?",
+    "e": "Усталені вирази не можна зрозуміти слово в слово. Треба шукати значення всього виразу («Das ist mir egal») і вчити його як єдине ціле."
+   },
+   {
+    "p": "Моя ситуація: На курсі я не розумію, чому кажуть «Ich habe Hunger», а не «Ich bin hungrig». Чим мені користуватися?",
+    "o": [
+     "Перекладачем, який просто перекладає обидва речення",
+     "Навести камеру на речення",
+     "Лише знайти слово «Hunger» у словнику",
+     "Попросити чат-бота дати коротке пояснення з порівнянням із рідною мовою й перевірити правило в підручнику з граматики"
+    ],
+    "h": "Хто може відповісти на запитання «чому» і прийняти уточнювальні запитання?",
+    "e": "Для запитань «чому» чат-бот добре підходить, бо можна ставити уточнювальні запитання. Але відповідь може містити й хибні чи вигадані правила. Тому важливі правила перевіряйте за підручником із граматики або в викладача."
+   },
+   {
+    "p": "Проблема з програмою: Чат-бот пояснив правило, але пояснення довге й складне. Що можна зробити?",
+    "o": [
+     "Ще раз прочитати все пояснення, доки не зрозумію",
+     "Здатися",
+     "Ввести правило в перекладач",
+     "Перепитати: двома реченнями, простими словами й з прикладом"
+    ],
+    "h": "Що може чат-бот, чого не може книжка?",
+    "e": "Чат-бот може підлаштувати свою відповідь. Можна попросити коротше й простіше пояснення, приклад або порівняння з рідною мовою."
+   },
+   {
+    "p": "Проблема з програмою: Я перепитав(ла) й знайшов(знайшла) правило в підручнику з граматики. Тепер чат-бот каже не те, що книжка. Я не знаю, кому вірити. Що можна зробити?",
+    "o": [
+     "Вірити чат-боту, бо він швидший",
+     "Уважно перевірити приклад, запитати викладача й показати чат-боту приклад із книжки",
+     "Завжди робити протилежне до того, що каже чат-бот",
+     "Більше не ставити це запитання"
+    ],
+    "h": "У разі суперечності потрібне третє, надійне джерело.",
+    "e": "Чат-боти можуть викладати правила неправильно або надто загально. У разі суперечності допомагає викладач або надійне джерело. Можна також показати чат-боту приклад із книжки й запитати, у чому різниця."
+   },
+   {
+    "p": "Моя ситуація: Для домашнього завдання я переклав(ла) речення й хочу перевірити, чи воно правильне. Воно звучить гладко. Що мені робити?",
+    "o": [
+     "Нічого, гладко означає правильно",
+     "Зробити речення довшим і складнішим",
+     "Звертати увагу лише на граматику, а не на зміст",
+     "Зробити зворотний переклад і порівняти результат з іншою програмою"
+    ],
+    "h": "Гладко не означає автоматично правильно.",
+    "e": "Машинні переклади часто звучать переконливо, навіть коли вони хибні. Зворотний переклад і друге порівняння показують розбіжності. Якщо речення сильно відрізняється, щось не так."
+   },
+   {
+    "p": "Проблема з програмою: Моє речення було довгим і складним. Зворотний переклад сильно відрізняється й звучить дивно. Що можна зробити?",
+    "o": [
+     "Усе одно використати результат",
+     "Сформулювати речення ще довше й точніше",
+     "Просто натискати на програму знову й знову, доки не вийде",
+     "Розділити речення на коротші й простіші та перекласти заново"
+    ],
+    "h": "Що легше для програми: одне довге речення чи два короткі?",
+    "e": "Довгі, вкладені речення складні для програм. Короткі речення з одним твердженням зазвичай перекладаються краще, і їх легше перевірити."
+   },
+   {
+    "p": "Проблема з програмою: Я розділив(ла) речення на коротші й порівняв(ла) з другою програмою. Два перекладачі дають різні результати. Що можна зробити?",
+    "o": [
+     "Взяти гарніший варіант",
+     "Взяти коротший варіант",
+     "Перевірити слова в контекстній програмі чи словнику або запитати викладача",
+     "Змішати обидва варіанти"
+    ],
+    "h": "Який критерій хороший: гарно, коротко чи правильно?",
+    "e": "Коли програми суперечать одна одній, допомагає третій погляд на слова: приклади речень у контекстній програмі або людина, яка добре знає мову. «Гарніше» чи «коротше» нічого не каже про те, чи це правильно."
+   },
+   {
+    "p": "Моя ситуація: Через три тижні я складаю іспит DTZ. Як користуватися програмами-перекладачами під час підготовки?",
+    "o": [
+     "Тренуватися лише з камерою, адже іспит — це теж читання",
+     "Під час тренування для перевірки, а на пробних іспитах зовсім без допоміжних засобів",
+     "Просити чат-бота писати тексти й вчити їх напам'ять",
+     "Потай користуватися перекладачем у телефоні на іспиті"
+    ],
+    "h": "Чим можна користуватися в день іспиту?",
+    "e": "На іспиті жодні допоміжні засоби не дозволені. Тому треба тренуватися без програм, щоб побачити свій справжній рівень. Після пробного іспиту помилки можна перевірити за допомогою програм."
+   }
+  ]
+ },
+ "fa": {
+  "ui": {
+   "title": "نرم‌افزارهای ترجمه در یادگیری زبان",
+   "lang": "زبان",
+   "q": "پرسش {n} از {t}",
+   "right": "درست: {n}",
+   "ch": "فصل {n} از {t}: {title}",
+   "tipShow": "نمایش راهنما",
+   "tipHide": "پنهان کردن راهنما",
+   "tip": "راهنما: ",
+   "markOk": "✓ درست",
+   "markBad": "✗ نادرست",
+   "fbOk": "✓ درست.",
+   "fbBad": "✗ نه کاملاً.",
+   "nextNote": "ادامه: با ابزار مشکلی پیش آمده است. حالا چه کنیم؟",
+   "next": "ادامه",
+   "finish": "دیدن نتیجه",
+   "resTitle": "نتیجهٔ شما",
+   "score": "{r} از {t}",
+   "msgAll": "همه درست. عالی!",
+   "msgGood": "آفرین. دوباره به پرسش‌هایی که اشتباه کردید نگاه کنید.",
+   "msgLow": "جای پیشرفت هست. توضیحات را بخوانید و دوباره تلاش کنید.",
+   "chapRow": "فصل {n}: {title}",
+   "review": "مرور",
+   "correctWas": "پاسخ درست: ",
+   "again": "شروع دوباره",
+   "retryWrong": "فقط پرسش‌های نادرست را تکرار کن ({n})"
+  },
+  "ch": [
+   {
+    "t": "آپارتمان جدید",
+    "i": "شما در حال اسباب‌کشی هستید و باید با قرارداد اجاره و صاحب‌خانه سروکار داشته باشید."
+   },
+   {
+    "t": "ادارات و پزشک",
+    "i": "نامه‌ها و گفت‌وگوهایی که اشتباه در آن‌ها می‌تواند گران تمام شود."
+   },
+   {
+    "t": "در کلاس آلمانی",
+    "i": "شما متن می‌خوانید و واژه و دستور زبان یاد می‌گیرید."
+   },
+   {
+    "t": "بررسی ترجمه‌ها",
+    "i": "شما از یک مترجم استفاده می‌کنید و می‌خواهید بدانید می‌توانید به آن اعتماد کنید یا نه."
+   },
+   {
+    "t": "امتحان",
+    "i": "امتحان DTZ نزدیک است."
+   }
+  ],
+  "q": [
+   {
+    "p": "وضعیت من: به یک آپارتمان جدید اسباب‌کشی می‌کنم. در قرارداد اجاره واژهٔ «Kaution» آمده است. آن را نمی‌شناسم، ولی بقیهٔ جمله را می‌فهمم. از چه چیزی استفاده کنم؟",
+    "o": [
+     "کل قرارداد را با دوربین ترجمه کنم",
+     "اول از روی جمله حدس بزنم، بعد فقط واژهٔ «Kaution» را در فرهنگ لغت جست‌وجو کنم",
+     "از یک چت‌بات بخواهم کل قرارداد را توضیح بدهد",
+     "واژه را رد کنم و بدون روشن کردن آن به خواندن ادامه بدهم"
+    ],
+    "h": "واقعاً چه چیزی کم است: یک واژه یا کل متن؟",
+    "e": "فقط یک واژه کم است، پس کوچک‌ترین واحد کافی است: اول حدس، بعد فرهنگ لغت. به این ترتیب در متن آلمانی می‌مانید و فعالانه یاد می‌گیرید. در قرارداد اجاره باید واژه را واقعاً روشن کرد، نه اینکه از آن گذشت."
+   },
+   {
+    "p": "مشکل با ابزار: جمله‌ای در قرارداد این است: «Schäden am Schloss zahlt der Mieter.» فرهنگ لغت برای «Schloss» چند معنا نشان می‌دهد و نمی‌دانم کدام مناسب است. چه می‌توانم بکنم؟",
+    "o": [
+     "معنای اول را بردارم",
+     "جمله‌های نمونه را ببینم و معنایی را انتخاب کنم که به جملهٔ من می‌خورد",
+     "ابزارهای دیگر را امتحان کنم تا یکی معنایی را بدهد که انتظار دارم",
+     "حدس بزنم"
+    ],
+    "h": "چه چیزی نشان می‌دهد یک واژه در جمله چگونه به کار می‌رود؟",
+    "e": "وقتی چند معنا وجود دارد، بافت تصمیم می‌گیرد. جمله‌های نمونه نشان می‌دهند در جمله‌ای مشابه کدام معنا به کار می‌رود (اینجا: Türschloss یعنی قفل در، نه Burg یعنی قلعه). نتیجهٔ اول لزوماً مناسب نیست."
+   },
+   {
+    "p": "وضعیت من: قفل در آپارتمانم خراب است. می‌خواهم نوشتن را بهتر یاد بگیرم و برای همین ایمیل به صاحب‌خانه را خودم به آلمانی می‌نویسم. می‌خواهم بدانم غلط دارد یا نه. از چه چیزی استفاده کنم؟",
+    "o": [
+     "ایمیل را به زبان مادری بنویسم و کامل ترجمه کنم",
+     "از یک چت‌بات بخواهم متن تازه‌ای بنویسد",
+     "ایمیل را پاک کنم و چیزی نفرستم",
+     "متن خودم را به یک ابزار تصحیح یا هوش مصنوعی بدهم تا بررسی کند و به اصلاحات نگاه کنم"
+    ],
+    "h": "چه کسی باید پیش‌نویس اول را بنویسد؟",
+    "e": "کسی که می‌خواهد نوشتن یاد بگیرد، اول خودش می‌نویسد. بعد اصلاح، اشتباه‌های خودش را نشان می‌دهد و می‌تواند از آن‌ها یاد بگیرد. مهم است که اصلاحات را بفهمید و کورکورانه نپذیرید."
+   },
+   {
+    "p": "مشکل با ابزار: ابزار تصحیح جمله‌های ساده‌ام را به جمله‌های خیلی سخت‌تر بازنویسی کرد. به‌سختی آن‌ها را می‌فهمم و خودم این‌طور نمی‌نوشتم. چه می‌توانم بکنم؟",
+    "o": [
+     "جمله‌های سخت را حفظ کنم",
+     "همه‌چیز را پاک کنم و دیگر هرگز از ابزار تصحیح استفاده نکنم",
+     "اصلاحی در سطح خودم بخواهم که فقط اشتباه‌ها را درست کند",
+     "جمله‌ها را باز هم بلندتر کنم"
+    ],
+    "h": "می‌توانید به ابزار بگویید چه نیاز دارید.",
+    "e": "بسیاری از ابزارها و چت‌بات‌ها بیشتر از لازم تغییر می‌دهند. می‌توانید بگویید: «Korrigiere nur die Fehler und bleibe auf Niveau B1.» به این ترتیب متن قابل‌فهم و برای امتحان واقع‌گرایانه می‌ماند."
+   },
+   {
+    "p": "مشکل با ابزار: در ایمیل اصلاح‌شده صاحب‌خانه با «du» خطاب شده است. ولی من می‌خواهم او را با «Sie» خطاب کنم. چه می‌توانم بکنم؟",
+    "o": [
+     "به چت‌بات یا ابزار بگویم خطاب رسمی به کار ببرد و بعد خودم شکل فعل‌ها را بررسی کنم",
+     "همین‌طور بگذارم، صاحب‌خانه می‌فهمد",
+     "همهٔ «du»ها را بدون تغییر فعل‌ها با «Sie» عوض کنم",
+     "ایمیل را به انگلیسی بنویسم"
+    ],
+    "h": "شکل خطاب فقط به یک واژه مربوط نمی‌شود.",
+    "e": "ابزارها اغلب شکل خطاب را حدس می‌زنند. می‌توانید صریحاً «förmlich, mit Sie» بخواهید. سپس بررسی کنید فعل‌ها هم درست باشند (به‌جای «du hast» می‌شود «Sie haben»)، چون عوض کردن فقط واژهٔ «du» کافی نیست."
+   },
+   {
+    "p": "وضعیت من: نامه‌ای از Jobcenter با مهلت مشخص گرفته‌ام. آلمانی من هنوز فقط در سطح A1 است. از چه چیزی استفاده کنم؟",
+    "o": [
+     "صبر کنم تا آلمانی‌ام بهتر شود",
+     "فقط واژه‌به‌واژه در فرهنگ لغت جست‌وجو کنم",
+     "با دوربین ترجمه کنم و برای مهلت یا پول علاوه بر آن از مرکز مشاوره یا مترجم بپرسم",
+     "نامه را با نام و شمارهٔ پرونده در یک ابزار آنلاین کپی کنم و بعد از آن چیزی را بررسی نکنم"
+    ],
+    "h": "چه زمانی فهمیدن مهم‌تر از یادگیری است؟",
+    "e": "اینجا موضوع اقدام کردن است، نه یادگیری. ترجمهٔ دوربین سریع یک دید کلی می‌دهد. اما اصطلاحات تخصصی مثل «Bescheid» یا «Widerspruch» ممکن است نادقیق ترجمه شوند. برای مهلت و پول علاوه بر آن بپرسید. اطلاعات شخصی را بدون فکر وارد نکنید."
+   },
+   {
+    "p": "مشکل با ابزار: نامه را با دوربین ترجمه کردم ولی دوربین آن را اشتباه خواند. در ترجمه واژه‌های عجیبی هست که وجود ندارند. چه می‌توانم بکنم؟",
+    "o": [
+     "دوباره عکس بگیرم: صاف، با نور خوب، نزدیک‌تر، و در صورت لزوم فقط یک بخش",
+     "واژه‌های عجیب را نادیده بگیرم",
+     "نامه را دور بیندازم",
+     "متن را حدسی کامل کنم"
+    ],
+    "h": "اشتباه کجاست: در متن یا در عکس؟",
+    "e": "در عکس‌های تار، کج یا تاریک، دوربین حرف‌ها را اشتباه تشخیص می‌دهد. یک عکس بهتر یا بخش کوچک‌تر اغلب بلافاصله کمک می‌کند. در صورت لزوم می‌توانید متن را تایپ هم بکنید."
+   },
+   {
+    "p": "مشکل با ابزار: نامه را دوباره عکس گرفتم و چند بار ترجمه کردم، ولی هنوز آن را درست نمی‌فهمم. مهلت در حال گذشتن است. چه می‌توانم بکنم؟",
+    "o": [
+     "ده بار دیگر ترجمه کنم تا روشن‌تر شود",
+     "از یک نفر بپرسم: معلم، مرکز مشاوره یا مترجم",
+     "بگذارم مهلت بگذرد",
+     "نامه را با همهٔ اطلاعات شخصی در یک ابزار آنلاین دیگر کپی کنم"
+    ],
+    "h": "چه زمانی یک ابزار دیگر کافی نیست؟",
+    "e": "اگر چند تلاش کمک نکند و موضوع مهلت یا پول باشد، راه مطمئن یک انسان است. مراکز مشاوره و معلمان می‌توانند توضیح بدهند چه باید کرد، نه فقط اینکه چه نوشته شده است."
+   },
+   {
+    "p": "وضعیت من: هفتهٔ آینده وقت دکتر دارم. می‌خواهم جملهٔ «Entschuldigung, ich habe das nicht verstanden» را خوب تلفظ کنم. از چه چیزی استفاده کنم؟",
+    "o": [
+     "دوربین را روی جمله بگیرم",
+     "مترجم همزمان را در طول گفت‌وگو روشن بگذارم",
+     "قابلیت خواندن با صدای بلند: گوش بدهم و تکرار کنم",
+     "جمله را فقط بنویسم"
+    ],
+    "h": "اینجا موضوع شنیدن و حرف زدن است.",
+    "e": "قابلیت خواندن با صدای بلند نشان می‌دهد جمله چگونه شنیده می‌شود و می‌توانید آن را هر چند بار که بخواهید بدون خجالت تکرار کنید. البته صدایش از گفتار واقعی در زندگی روزمره، با سرعت و گویش‌هایش، صاف‌تر است."
+   },
+   {
+    "p": "وضعیت من: حالا پیش دکتر نشسته‌ام و تقریباً چیزی نمی‌فهمم، حتی بعد از آن جمله. از چه چیزی استفاده کنم؟",
+    "o": [
+     "چیزی نگویم و سر تکان بدهم",
+     "ترجمهٔ همزمان به‌عنوان راه اضطراری؛ برای اطلاعات مهم بخواهم تکرار شود یا مترجم بخواهم",
+     "هر واژه را جداگانه در فرهنگ لغت جست‌وجو کنم",
+     "بعداً نامهٔ دکتر را ترجمه کنم و بعد تصمیم بگیرم"
+    ],
+    "h": "گفت‌وگو همین حالا در جریان است، بعدش دیر است.",
+    "e": "در گفت‌وگو فهمیدن مهم است، نه یادگیری. ترجمهٔ همزمان فوراً کمک می‌کند. اما در تشخیص‌ها، داروها و مقدار مصرف، یک اشتباه می‌تواند خطرناک باشد؛ پس بخواهید موارد مهم تکرار شوند یا از مترجم کمک بگیرید."
+   },
+   {
+    "p": "وضعیت من: در کلاس متنی می‌خوانم و می‌خواهم بررسی کنم آیا آن را درست فهمیده‌ام. از چه چیزی استفاده کنم؟",
+    "o": [
+     "فوراً کل متن را ترجمه کنم و بعد ترجمه را بخوانم",
+     "بگذارم متن برایم خوانده شود، بدون اینکه خودم بخوانم",
+     "اول خودم بخوانم و یادداشت کنم چه فهمیده‌ام، بعد برای کنترل ترجمه کنم",
+     "فقط عنوان را بخوانم"
+    ],
+    "h": "چه چیزی باید اول انجام شود: خواندن یا ترجمه؟",
+    "e": "اینجا ترجمه نقش کنترل را دارد، نه جایگزین. کسی که اول خودش می‌خواند، خواندن را تمرین می‌کند و بعد دقیقاً می‌بیند فهمش کجا اشتباه بوده است."
+   },
+   {
+    "p": "وضعیت من: در متن واژه‌های «Termin» و «Frist» آمده‌اند. همیشه این دو واژه را با هم اشتباه می‌گیرم. از چه چیزی استفاده کنم؟",
+    "o": [
+     "یک ابزار بافتی یا فرهنگ لغت با جمله‌های نمونه",
+     "فهرست واژه‌به‌واژه از یک مترجم",
+     "دوربین را روی هر پوستر آلمانی بگیرم",
+     "مترجم همزمان را در طول گفت‌وگو روشن بگذارم"
+    ],
+    "h": "چه چیزی تفاوت دو واژه را بهتر از همه نشان می‌دهد؟",
+    "e": "برای واژه‌هایی که شبیه هم به نظر می‌رسند، جمله‌های نمونه کمک می‌کنند: «Ich habe einen Termin beim Arzt» و «Die Frist endet am Freitag». معادل‌سازی ساده و واژه‌به‌واژه با زبان مادری اغلب این دو را با هم قاطی می‌کند."
+   },
+   {
+    "p": "مشکل با ابزار: در متن جملهٔ «Das ist mir Wurst.» هم هست. آن را ترجمه کردم. نتیجه دربارهٔ غذاست و معنایی ندارد. چه می‌توانم بکنم؟",
+    "o": [
+     "جمله را دوباره واژه‌به‌واژه ترجمه کنم",
+     "فرض کنم گوینده دربارهٔ غذا حرف می‌زند",
+     "جمله را نادیده بگیرم",
+     "معنای این اصطلاح را بپرسم یا جست‌وجو کنم (فرهنگ لغت، چت‌بات)"
+    ],
+    "h": "کدام واحد را باید جست‌وجو کرد: یک واژه یا کل عبارت؟",
+    "e": "اصطلاحات را نمی‌شود واژه‌به‌واژه فهمید. معنای کل عبارت را پیدا می‌کنید («Das ist mir egal») و آن را به‌عنوان یک واحد ثابت یاد می‌گیرید."
+   },
+   {
+    "p": "وضعیت من: در کلاس نمی‌فهمم چرا می‌گویند «Ich habe Hunger» و نه «Ich bin hungrig». از چه چیزی استفاده کنم؟",
+    "o": [
+     "مترجمی که فقط هر دو جمله را ترجمه کند",
+     "دوربین را روی جمله بگیرم",
+     "فقط واژهٔ «Hunger» را در فرهنگ لغت جست‌وجو کنم",
+     "از یک چت‌بات توضیح کوتاهی همراه با مقایسه با زبان مادری‌ام بخواهم و قاعده را در یک کتاب دستور زبان بررسی کنم"
+    ],
+    "h": "چه کسی می‌تواند به پرسش «چرا» جواب بدهد و پرسش‌های بعدی را بپذیرد؟",
+    "e": "برای پرسش‌های «چرا؟» چت‌بات مناسب است، چون می‌توانید پرسش‌های بعدی بپرسید. اما پاسخ ممکن است قاعده‌های نادرست یا ساختگی هم داشته باشد. پس قاعده‌های مهم را با کتاب دستور زبان یا معلم کنترل کنید."
+   },
+   {
+    "p": "مشکل با ابزار: چت‌بات قاعده را توضیح داد، ولی توضیح طولانی و پیچیده است. چه می‌توانم بکنم؟",
+    "o": [
+     "کل توضیح را دوباره بخوانم تا بفهمم",
+     "تسلیم شوم",
+     "قاعده را در یک مترجم وارد کنم",
+     "دوباره بپرسم: در دو جمله، با واژه‌های ساده و با یک مثال"
+    ],
+    "h": "یک چت‌بات چه کاری می‌تواند بکند که کتاب نمی‌تواند؟",
+    "e": "چت‌بات می‌تواند پاسخش را تنظیم کند. می‌توانید توضیح کوتاه‌تر و ساده‌تر، یک مثال یا مقایسه با زبان مادری‌تان بخواهید."
+   },
+   {
+    "p": "مشکل با ابزار: دوباره پرسیدم و قاعده را در کتاب دستور زبان هم دیدم. حالا چت‌بات چیزی غیر از کتاب می‌گوید. نمی‌دانم به کدام اعتماد کنم. چه می‌توانم بکنم؟",
+    "o": [
+     "به چت‌بات اعتماد کنم چون سریع‌تر است",
+     "مثال را دقیق بررسی کنم، از معلم بپرسم و مثال کتاب را به چت‌بات نشان بدهم",
+     "همیشه عکس آنچه چت‌بات می‌گوید عمل کنم",
+     "دیگر این پرسش را نپرسم"
+    ],
+    "h": "وقتی دو منبع با هم نمی‌خوانند، به منبع سوم و قابل‌اعتماد نیاز دارید.",
+    "e": "چت‌بات‌ها ممکن است قاعده‌ها را نادرست یا بیش از حد کلی بیان کنند. در صورت تناقض، معلم یا یک منبع قابل‌اعتماد کمک می‌کند. می‌توانید مثال کتاب را به چت‌بات هم نشان بدهید و بپرسید تفاوت کجاست."
+   },
+   {
+    "p": "وضعیت من: برای تکلیفم جمله‌ای را ترجمه کرده‌ام و می‌خواهم بررسی کنم درست است یا نه. روان به نظر می‌رسد. چه کار کنم؟",
+    "o": [
+     "هیچ، روان یعنی درست",
+     "جمله را بلندتر و سخت‌تر کنم",
+     "فقط به دستور زبان توجه کنم، نه به معنا",
+     "آن را برگردان کنم و نتیجه را با ابزار دوم مقایسه کنم"
+    ],
+    "h": "روان بودن خودبه‌خود به معنای درست بودن نیست.",
+    "e": "ترجمه‌های ماشینی اغلب قانع‌کننده به نظر می‌رسند، حتی وقتی نادرست‌اند. ترجمهٔ برگشتی و یک مقایسهٔ دوم تفاوت‌ها را نشان می‌دهد. اگر جمله خیلی فرق کند، یک جای کار می‌لنگد."
+   },
+   {
+    "p": "مشکل با ابزار: جملهٔ من بلند و پیچیده بود. ترجمهٔ برگشتی خیلی فرق می‌کند و عجیب به نظر می‌رسد. چه می‌توانم بکنم؟",
+    "o": [
+     "به‌هرحال از نتیجه استفاده کنم",
+     "جمله را باز هم بلندتر و دقیق‌تر بنویسم",
+     "مدام روی ابزار بزنم تا درست شود",
+     "جمله را به جمله‌های کوتاه‌تر و ساده‌تر تقسیم کنم و دوباره ترجمه کنم"
+    ],
+    "h": "برای یک ابزار کدام آسان‌تر است: یک جملهٔ بلند یا دو جملهٔ کوتاه؟",
+    "e": "جمله‌های بلند و تودرتو برای ابزارها دشوارند. جمله‌های کوتاه با یک پیام معمولاً بهتر ترجمه می‌شوند و بررسی‌شان آسان‌تر است."
+   },
+   {
+    "p": "مشکل با ابزار: جمله را به جمله‌های کوتاه‌تر تقسیم کردم و با ابزار دوم مقایسه کردم. دو مترجم نتیجه‌های متفاوتی می‌دهند. چه می‌توانم بکنم؟",
+    "o": [
+     "نسخهٔ قشنگ‌تر را بردارم",
+     "نسخهٔ کوتاه‌تر را بردارم",
+     "واژه‌ها را در ابزار بافتی یا فرهنگ لغت بررسی کنم یا از معلم بپرسم",
+     "هر دو نسخه را با هم ترکیب کنم"
+    ],
+    "h": "معیار خوب کدام است: قشنگی، کوتاهی یا درستی؟",
+    "e": "وقتی ابزارها با هم تناقض دارند، نگاه سوم به واژه‌ها کمک می‌کند: جمله‌های نمونه در یک ابزار بافتی یا کسی که زبان را خوب بلد است. «قشنگ‌تر» یا «کوتاه‌تر» دربارهٔ درست بودن چیزی نمی‌گوید."
+   },
+   {
+    "p": "وضعیت من: سه هفتهٔ دیگر امتحان DTZ دارم. هنگام تمرین چگونه از ابزارهای ترجمه استفاده کنم؟",
+    "o": [
+     "فقط با دوربین تمرین کنم، امتحان هم خواندن است",
+     "هنگام تمرین برای کنترل، و در امتحان‌های آزمایشی کاملاً بدون کمک",
+     "از چت‌بات بخواهم متن بنویسد و آن‌ها را حفظ کنم",
+     "در امتحان پنهانی از مترجم گوشی استفاده کنم"
+    ],
+    "h": "در روز امتحان مجاز به استفاده از چه چیزی هستید؟",
+    "e": "در امتحان هیچ وسیلهٔ کمکی مجاز نیست. پس باید بدون ابزار تمرین کرد تا سطح واقعی‌تان را ببینید. بعد از امتحان آزمایشی می‌توانید اشتباه‌ها را با ابزارها بررسی کنید."
+   }
+  ]
+ }
+};
+
+/* ---------- Sprachen ---------- */
+var LANGS = [
+  ["de", "Deutsch", "ltr"],
+  ["en", "English", "ltr"],
+  ["ru", "Русский", "ltr"],
+  ["tr", "Türkçe", "ltr"],
+  ["ar", "العربية", "rtl"],
+  ["uk", "Українська", "ltr"],
+  ["fa", "فارسی", "rtl"]
+];
+
+var UI_DE = {
+  title: "Übersetzungssoftware beim Sprachenlernen",
+  lang: "Sprache",
+  q: "Frage {n} von {t}",
+  right: "{n} richtig",
+  ch: "Kapitel {n} von {t}: {title}",
+  tipShow: "Tipp anzeigen",
+  tipHide: "Tipp verbergen",
+  tip: "Tipp: ",
+  markOk: "✓ richtig",
+  markBad: "✗ falsch",
+  fbOk: "✓ Richtig.",
+  fbBad: "✗ Nicht ganz.",
+  nextNote: "Gleich geht es weiter: Mit dem Tool gibt es ein Problem. Was nun?",
+  next: "Weiter",
+  finish: "Ergebnis ansehen",
+  resTitle: "Dein Ergebnis",
+  score: "{r} von {t}",
+  msgAll: "Alles richtig. Sehr gut!",
+  msgGood: "Gut gemacht. Schau dir die falschen Fragen noch einmal an.",
+  msgLow: "Da ist noch Luft nach oben. Lies die Erklärungen und versuche es noch einmal.",
+  chapRow: "Kapitel {n}: {title}",
+  review: "Rückblick",
+  correctWas: "Richtig wäre: ",
+  again: "Noch einmal von vorn",
+  retryWrong: "Nur falsche Fragen wiederholen ({n})"
+};
+
+var lang = "de";
+
+function ui(key, vars) {
+  var src = lang === "de" ? UI_DE : I18N[lang].ui;
+  var s = src[key];
+  if (vars) for (var k in vars) s = s.split("{" + k + "}").join(String(vars[k]));
+  return s;
+}
+function chap(i) { return lang === "de" ? CHAPTERS[i] : I18N[lang].ch[i]; }
+function qtext(qi) {
+  if (lang === "de") { var q = QUESTIONS[qi]; return { p: q.p, o: q.o, h: q.h, e: q.e }; }
+  return I18N[lang].q[qi];
+}
+
+/* ---------- Hilfsfunktionen ---------- */
+function el(tag, attrs, kids) {
+  var n = document.createElement(tag);
+  if (attrs) {
+    for (var k in attrs) {
+      if (k === "class") n.className = attrs[k];
+      else if (k === "text") n.textContent = attrs[k];
+      else if (k.indexOf("on") === 0) n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    }
+  }
+  (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+  return n;
+}
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function shortPrompt(p) {
+  return p.replace(/^[^:]{0,40}:\s*/, "");
+}
+
+var LETTERS = ["A", "B", "C", "D"];
+
+/* ---------- Zustand ---------- */
+var state = { order: [], pos: 0, opts: {}, results: {}, answered: false, hintOpen: false, finished: false };
+
+function startQuiz(onlyIdx) {
+  state.order = onlyIdx ? onlyIdx.slice() : QUESTIONS.map(function (_, i) { return i; });
+  state.pos = 0;
+  state.results = {};
+  state.opts = {};
+  state.order.forEach(function (qi) {
+    var item = QUESTIONS[qi];
+    /* i = Position der Antwort in der Antwortliste (gilt für alle Sprachen) */
+    state.opts[qi] = shuffle(item.o.map(function (_, i) { return { i: i, ok: i === item.c }; }));
+  });
+  state.answered = false;
+  state.hintOpen = false;
+  state.finished = false;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function setLang(code) {
+  var info = LANGS.filter(function (l) { return l[0] === code; })[0];
+  lang = code;
+  document.documentElement.setAttribute("lang", code);
+  document.documentElement.setAttribute("dir", info[2]);
+  document.title = ui("title");
+  document.getElementById("title").textContent = ui("title");
+  render();
+}
+
+/* ---------- Anzeige ---------- */
+function renderLangBar() {
+  var bar = document.getElementById("langbar");
+  bar.textContent = "";
+  bar.setAttribute("aria-label", ui("lang"));
+  LANGS.forEach(function (l) {
+    var b = el("button", {
+      class: "lang" + (l[0] === lang ? " on" : ""),
+      lang: l[0],
+      "aria-pressed": String(l[0] === lang),
+      onclick: function () { if (l[0] !== lang) setLang(l[0]); }
+    }, [document.createTextNode(l[1])]);
+    bar.appendChild(b);
+  });
+}
+
+function render() {
+  renderLangBar();
+  var stage = document.getElementById("stage");
+  stage.textContent = "";
+  if (state.finished) renderResult(stage); else renderQuestion(stage);
+}
+
+function renderQuestion(stage) {
+  var qi = state.order[state.pos];
+  var item = QUESTIONS[qi];
+  var tx = qtext(qi);
+  var ch = chap(item.ch);
+  var total = state.order.length;
+  var rightNow = state.order.filter(function (k) { return state.results[k] && state.results[k].ok; }).length;
+
+  stage.appendChild(el("div", { class: "progress-row" }, [
+    el("span", { text: ui("q", { n: state.pos + 1, t: total }) }),
+    el("span", { text: ui("right", { n: rightNow }) })
+  ]));
+  var bar = el("div", { class: "bar" }, [el("div")]);
+  bar.firstChild.style.width = ((state.pos + (state.answered ? 1 : 0)) / total * 100) + "%";
+  stage.appendChild(bar);
+
+  /* Kapitel-Einleitung beim ersten Auftreten eines Kapitels */
+  var prevCh = state.pos > 0 ? QUESTIONS[state.order[state.pos - 1]].ch : -1;
+  if (item.ch !== prevCh) {
+    stage.appendChild(el("div", { class: "chapter-intro" }, [
+      el("strong", { text: ui("ch", { n: item.ch + 1, t: CHAPTERS.length, title: ch.t }) }),
+      el("span", { text: ch.i })
+    ]));
+  }
+
+  stage.appendChild(el("p", { class: "prompt", text: tx.p }));
+
+  var list = state.opts[qi];
+  var res = state.results[qi];
+  var wrap = el("div", { class: "options", role: "group" });
+  list.forEach(function (o, pos) {
+    var cls = "opt", mark = "";
+    if (state.answered) {
+      if (o.ok) { cls += " correct"; mark = ui("markOk"); }
+      else if (res && res.chosen === pos) { cls += " wrong"; mark = ui("markBad"); }
+      else cls += " dim";
+    }
+    var b = el("button", { class: cls, onclick: function () { choose(pos); } }, [
+      el("span", { class: "letter", text: LETTERS[pos] }),
+      el("span", { class: "txt", text: tx.o[o.i] }),
+      mark ? el("span", { class: "mark", text: mark }) : null
+    ]);
+    if (state.answered) b.disabled = true;
+    wrap.appendChild(b);
+  });
+  stage.appendChild(wrap);
+
+  if (!state.answered) {
+    var hr = el("div", { class: "hint-row" });
+    hr.appendChild(el("button", {
+      class: "linkbtn",
+      onclick: function () { state.hintOpen = !state.hintOpen; render(); }
+    }, [document.createTextNode(state.hintOpen ? ui("tipHide") : ui("tipShow"))]));
+    if (state.hintOpen) hr.appendChild(el("div", { class: "hint", text: ui("tip") + tx.h }));
+    stage.appendChild(hr);
+  } else {
+    stage.appendChild(el("div", { class: "feedback " + (res.ok ? "ok" : "bad") }, [
+      el("strong", { text: res.ok ? ui("fbOk") : ui("fbBad") }),
+      el("span", { text: tx.e })
+    ]));
+    var last = state.pos === total - 1;
+    var nextItem = last ? null : QUESTIONS[state.order[state.pos + 1]];
+    if (nextItem && nextItem.k === "folge" && nextItem.ch === item.ch) {
+      stage.appendChild(el("div", { class: "next-note", text: ui("nextNote") }));
+    }
+    stage.appendChild(el("div", { class: "actions" }, [
+      el("button", { class: "btn", id: "nextBtn", onclick: next },
+        [document.createTextNode(last ? ui("finish") : ui("next"))])
+    ]));
+    var nb = document.getElementById("nextBtn");
+    if (nb) nb.focus();
+  }
+}
+
+function choose(pos) {
+  if (state.answered) return;
+  var qi = state.order[state.pos];
+  state.results[qi] = { chosen: pos, ok: !!state.opts[qi][pos].ok };
+  state.answered = true;
+  render();
+}
+
+function next() {
+  if (state.pos < state.order.length - 1) {
+    state.pos++;
+    state.answered = false;
+    state.hintOpen = false;
+  } else {
+    state.finished = true;
+  }
+  render();
+  window.scrollTo(0, 0);
+}
+
+function renderResult(stage) {
+  var total = state.order.length, right = 0, wrongIdx = [];
+  state.order.forEach(function (qi) {
+    if (state.results[qi].ok) right++; else wrongIdx.push(qi);
+  });
+
+  var msg;
+  if (right === total) msg = ui("msgAll");
+  else if (right >= total * 0.7) msg = ui("msgGood");
+  else msg = ui("msgLow");
+
+  stage.appendChild(el("h2", { text: ui("resTitle") }));
+  stage.appendChild(el("div", { class: "score-big", text: ui("score", { r: right, t: total }) }));
+  stage.appendChild(el("p", { text: msg }));
+
+  /* Auswertung nach Kapiteln */
+  var per = {};
+  state.order.forEach(function (qi) {
+    var c = QUESTIONS[qi].ch;
+    if (!per[c]) per[c] = { r: 0, n: 0 };
+    per[c].n++;
+    if (state.results[qi].ok) per[c].r++;
+  });
+  var tbl = el("table", { class: "chap-table" });
+  Object.keys(per).forEach(function (c) {
+    tbl.appendChild(el("tr", null, [
+      el("td", { text: ui("chapRow", { n: +c + 1, title: chap(c).t }) }),
+      el("td", { text: ui("score", { r: per[c].r, t: per[c].n }) })
+    ]));
+  });
+  stage.appendChild(tbl);
+
+  stage.appendChild(el("h2", { text: ui("review") }));
+  var ul = el("ul", { class: "review" });
+  state.order.forEach(function (qi) {
+    var item = QUESTIONS[qi], r = state.results[qi], tx = qtext(qi);
+    ul.appendChild(el("li", null, [
+      el("span", { class: "r-mark " + (r.ok ? "r-ok" : "r-bad"), text: r.ok ? "✓" : "✗" }),
+      document.createTextNode(shortPrompt(tx.p)),
+      r.ok ? null : el("span", { class: "r-ans", text: ui("correctWas") + tx.o[item.c] })
+    ]));
+  });
+  stage.appendChild(ul);
+
+  var actions = el("div", { class: "actions" });
+  actions.appendChild(el("button", { class: "btn", onclick: function () { startQuiz(); } },
+    [document.createTextNode(ui("again"))]));
+  if (wrongIdx.length) {
+    actions.appendChild(el("button", { class: "btn secondary", onclick: function () { startQuiz(wrongIdx); } },
+      [document.createTextNode(ui("retryWrong", { n: wrongIdx.length }))]));
+  }
+  stage.appendChild(actions);
+}
+
+/* Tastatur: 1–4 wählt eine Antwort */
+document.addEventListener("keydown", function (ev) {
+  if (state.finished || state.answered) return;
+  var n = parseInt(ev.key, 10);
+  if (n >= 1 && n <= 4) choose(n - 1);
+});
+
+startQuiz();
+setLang("de");
+
+</script>
+</body>
+</html>
