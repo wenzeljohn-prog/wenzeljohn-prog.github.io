@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prüfungstimer</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #fff; color: #111;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 2vmin; overflow: hidden;
+  }
+  .screen { display: none; width: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 3vmin; }
+  .screen.active { display: flex; flex: 1; }
+
+  h1 { font-size: clamp(1.6rem, 5vmin, 3rem); margin: 0 0 2vmin; }
+  button {
+    font: inherit; cursor: pointer; border: 0; border-radius: 1.2rem;
+    background: #1d4ed8; color: #fff; font-weight: 700;
+    padding: 1.2rem 2.4rem; font-size: clamp(1.3rem, 4.5vmin, 2.6rem);
+    box-shadow: 0 .3rem .8rem rgba(0,0,0,.25);
+  }
+  button:active { transform: translateY(2px); }
+  button.secondary { background: #e5e7eb; color: #111; box-shadow: none; font-size: 1rem; font-weight: 600; padding: .6rem 1.2rem; border-radius: .7rem; }
+  .menu-buttons { display: flex; gap: 3vmin; flex-wrap: wrap; justify-content: center; }
+  .menu-buttons button { min-width: 14ch; }
+
+  /* Laufender Timer */
+  #title { font-size: clamp(1rem, 3vmin, 1.8rem); color: #555; font-weight: 600; }
+  #time {
+    font-variant-numeric: tabular-nums; font-weight: 600; line-height: 1;
+    padding: .05em .25em; border-radius: .12em; letter-spacing: -.01em;
+    font-size: min(14vw, 30vh);
+    transition: font-size .4s ease;
+  }
+  #time.l1 { font-size: min(20vw, 40vh); }
+  #time.l2 { font-size: min(26vw, 50vh); }
+  #time.l3 { font-size: min(32vw, 58vh); }
+  #time.l1, #time.l2, #time.l3 { font-weight: 800; }
+  #time.blink-a { background: #facc15; color: #000; font-weight: 900; }
+  #time.blink-b { background: #000; color: #facc15; font-weight: 900; }
+  #endtime { font-size: clamp(.9rem, 2.4vmin, 1.4rem); color: #666; }
+  .hints { display: flex; flex-direction: column; gap: 1.2vmin; min-height: 3em; }
+  .hint { font-size: clamp(1.3rem, 4.2vmin, 2.8rem); font-weight: 700; }
+  .hint.perm { color: #1d4ed8; }
+  .hint.warn { color: #b91c1c; }
+
+  /* Stifte weg */
+  #done h2 { font-size: min(18vw, 30vh); margin: 0; color: #b91c1c; line-height: 1; }
+
+  /* Banner */
+  #banner {
+    position: fixed; inset: 0; background: #facc15; color: #000;
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5vmin; z-index: 10;
+  }
+  #banner.active { display: flex; }
+  #banner p { font-size: min(10vw, 18vh); font-weight: 900; margin: 0; padding: 0 4vw; }
+  #banner button { background: #000; color: #facc15; }
+
+  #corner { position: fixed; top: .6rem; right: .6rem; display: flex; gap: .5rem; z-index: 5; }
+</style>
+</head>
+<body>
+
+<div id="corner">
+  <button class="secondary" id="btnFs" title="Vollbild">⛶ Vollbild</button>
+  <button class="secondary" id="btnHome" title="Zurück zur Auswahl" hidden>✕ Abbrechen</button>
+</div>
+
+<!-- Auswahl -->
+<section class="screen active" id="menu">
+  <h1>Prüfungstimer</h1>
+  <div class="menu-buttons" id="menuButtons"></div>
+</section>
+
+<!-- Startbutton einer Phase -->
+<section class="screen" id="ready">
+  <div id="readyTitle" style="font-size:clamp(1rem,3vmin,1.8rem);color:#555;font-weight:600"></div>
+  <div class="hints" id="readyHints"></div>
+  <button id="btnStart"></button>
+</section>
+
+<!-- Timer läuft -->
+<section class="screen" id="run">
+  <div id="title"></div>
+  <div id="time">00:00</div>
+  <div id="endtime"></div>
+  <div class="hints" id="hints"></div>
+</section>
+
+<!-- Zeit abgelaufen -->
+<section class="screen" id="done">
+  <h2>Stifte weg</h2>
+  <button id="btnNext">weiter</button>
+</section>
+
+<div id="banner">
+  <p>Bleiben Sie noch sitzen</p>
+  <button id="btnBanner">OK</button>
+</div>
+
+<script>
+/* ---------- Konfiguration ----------
+   Jede Phase: Beschriftung des Startbuttons, Minuten, dauerhafte Hinweise (perm),
+   Schwellen (at = Restsekunden, blink = 20 s blinken, Zeit wird dort größer),
+   Hinweise, die ab einer Restzeit erscheinen (hints).
+   after: Banner nach der letzten Phase (optional). */
+const PRESETS = {
+  "DTZ": {
+    phases: [
+      { button: "Lesen beginnen (45 Min.)", minutes: 45, perm: [],
+        marks: [{at: 600, blink: true}, {at: 300, blink: true}],
+        hints: [{at: 600, text: "alles noch einmal kontrollieren"},
+                {at: 300, text: "keine Kreuze vergessen, wir geben keine extra Zeit"}] },
+      { button: "Schreiben beginnen", minutes: 30,
+        perm: ["Kreuzen Sie an: Aufgabe A oder B", "der ganze Text muss im Antwortbogen sein"],
+        marks: [{at: 600, blink: true}, {at: 300, blink: true}], hints: [] }
+    ],
+    banner: "Bleiben Sie noch sitzen"
+  },
+  "DTB B2": {
+    phases: [
+      { button: "Lesen beginnen (45 Min.)", minutes: 45, perm: ["Nur Nr. 1-18!"],
+        marks: [{at: 600, blink: true}, {at: 300, blink: true}],
+        hints: [{at: 600, text: "alles noch einmal kontrollieren"},
+                {at: 300, text: "Alle Antworten markieren, wir geben keine extra Zeit"}] },
+      { button: "Lesen und Schreiben beginnen", minutes: 20, perm: ["Nr. 19-21!"],
+        marks: [{at: 600, blink: true}, {at: 300, blink: true}], hints: [] },
+      { button: "Schreiben", minutes: 30, perm: [],
+        marks: [{at: 600, blink: true}, {at: 300, blink: true}, {at: 60, blink: false}], hints: [] }
+    ],
+    banner: null
+  }
+};
+
+/* ---------- Zustand ---------- */
+const $ = id => document.getElementById(id);
+const screens = ["menu", "ready", "run", "done"];
+let preset = null, phaseIdx = 0, endAt = 0, raf = null, wakeLock = null;
+
+function show(name) {
+  screens.forEach(s => $(s).classList.toggle("active", s === name));
+  $("btnHome").hidden = (name === "menu");
+}
+
+function hintEl(text, cls) {
+  const d = document.createElement("div");
+  d.className = "hint " + cls; d.textContent = text; return d;
+}
+
+/* Menü */
+Object.keys(PRESETS).forEach(name => {
+  const b = document.createElement("button");
+  b.textContent = name;
+  b.onclick = () => { preset = PRESETS[name]; phaseIdx = 0; showReady(); };
+  $("menuButtons").appendChild(b);
+});
+
+function showReady() {
+  const ph = preset.phases[phaseIdx];
+  $("readyTitle").textContent = "";
+  const h = $("readyHints"); h.innerHTML = "";
+  ph.perm.forEach(t => h.appendChild(hintEl(t, "perm")));
+  $("btnStart").textContent = ph.button;
+  show("ready");
+}
+
+$("btnStart").onclick = () => {
+  const ph = preset.phases[phaseIdx];
+  endAt = Date.now() + ph.minutes * 60000;
+  $("endtime").textContent = "Ende: " +
+    new Date(endAt).toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}) + " Uhr";
+  $("title").textContent = ph.button.replace(/ beginnen/, "").replace(/\s*\(.*\)/, "");
+  show("run");
+  requestWake();
+  tick();
+};
+
+function tick() {
+  const ph = preset.phases[phaseIdx];
+  const remMs = endAt - Date.now();
+  if (remMs <= 0) { finish(); return; }
+  const rem = remMs / 1000;
+  const secs = Math.ceil(rem);
+  $("time").textContent = String(Math.floor(secs / 60)).padStart(2, "0") + ":" + String(secs % 60).padStart(2, "0");
+
+  // Größenstufe + Blinken
+  let level = 0, blinkElapsed = -1;
+  ph.marks.forEach(m => {
+    if (rem <= m.at) {
+      level++;
+      if (m.blink && rem > m.at - 20) blinkElapsed = m.at - rem;
+    }
+  });
+  const t = $("time");
+  t.className = level ? "l" + level : "";
+  if (blinkElapsed >= 0) t.classList.add(Math.floor(blinkElapsed * 2) % 2 ? "blink-b" : "blink-a");
+
+  // Hinweise
+  const h = $("hints"); h.innerHTML = "";
+  ph.perm.forEach(x => h.appendChild(hintEl(x, "perm")));
+  ph.hints.forEach(x => { if (rem <= x.at) h.appendChild(hintEl(x.text, "warn")); });
+
+  raf = setTimeout(tick, 150);
+}
+
+function finish() {
+  clearTimeout(raf);
+  releaseWake();
+  show("done");
+  // "weiter" nur anzeigen, wenn noch etwas folgt (nächste Phase oder Banner)
+  const last = phaseIdx >= preset.phases.length - 1;
+  $("btnNext").style.display = (last && !preset.banner) ? "none" : "";
+}
+
+$("btnNext").onclick = () => {
+  if (phaseIdx < preset.phases.length - 1) { phaseIdx++; showReady(); }
+  else if (preset.banner) { $("banner").querySelector("p").textContent = preset.banner; $("banner").classList.add("active"); }
+  else goHome();
+};
+$("btnBanner").onclick = () => { $("banner").classList.remove("active"); goHome(); };
+
+function goHome() {
+  clearTimeout(raf); releaseWake();
+  $("banner").classList.remove("active");
+  show("menu");
+}
+$("btnHome").onclick = () => {
+  if (confirm("Timer abbrechen und zur Auswahl zurückkehren?")) goHome();
+};
+
+/* Vollbild + Bildschirm wach halten */
+$("btnFs").onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+};
+async function requestWake() {
+  try { if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
+}
+function releaseWake() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && $("run").classList.contains("active")) requestWake();
+});
+</script>
+</body>
+</html>
