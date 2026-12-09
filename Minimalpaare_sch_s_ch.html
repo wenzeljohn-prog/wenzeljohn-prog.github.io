@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minimalpaare sch – s – ch</title>
+<style>
+:root{--bg:#f5f2ec;--ink:#1c1b19;--mut:#5e5a52;--line:#cfc8bb;--card:#fffdf9;--sch:#b4501a;--s:#1f5fa8;--ch:#1f7a5c;--ok:#1d7a3a;--bad:#b3261e;--okbg:#e2f2e5;--badbg:#f9e1de}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--ink:#f0ece4;--mut:#a9a396;--line:#3a362f;--card:#211f1c;--sch:#f08a52;--s:#7eb1ee;--ch:#5fcaa0;--ok:#66c985;--bad:#f1857d;--okbg:#1b3322;--badbg:#3a1e1b}}
+*{box-sizing:border-box;border-radius:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:1.5rem;margin:.2em 0 0;line-height:1.2}
+h2{font-size:1.3rem;margin:.5em 0 .4em;line-height:1.25}
+h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;margin:0 0 .5em;color:var(--mut)}
+p{margin:.4em 0 .7em}
+.sub{color:var(--mut);margin:.2em 0 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);padding:9px 14px;min-height:44px;cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+.primary{background:var(--ink);color:var(--bg);font-weight:600}
+.tabs{display:flex;border:2px solid var(--ink);margin:10px 0 14px}
+.tabs button{flex:1;border:0;border-right:2px solid var(--ink);font-weight:600;padding:8px 4px}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.langrow{display:flex;align-items:center;gap:10px;margin:12px 0 0;flex-wrap:wrap}
+.langrow select,.settings select{font:inherit;max-width:100%;padding:6px;background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+.settings{border:1px solid var(--line);background:var(--card);padding:8px 12px;margin-bottom:14px}
+.settings summary{cursor:pointer;font-weight:600}
+.settings label{display:block;margin:.6em 0}
+.warn{border:2px solid var(--bad);background:var(--badbg);padding:8px 12px}
+.note{color:var(--mut);font-size:.92rem}
+.blk{border:1px solid var(--line);background:var(--card);padding:12px 14px;margin:0 0 12px}
+.stepno{color:var(--mut);font-size:.9rem}
+.wr{margin:.4em 0 .8em}
+.wr .lab{font-size:.92rem;color:var(--mut);margin-bottom:4px}
+.wbtn{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;font-size:1.1rem}
+.mini{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:3px 10px}
+svg.ic{width:20px;height:20px;flex:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:.6em 0}
+.opt{text-align:left;font-size:1.2rem;min-height:56px}
+.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:inset 6px 0 0 var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);box-shadow:inset 6px 0 0 var(--bad)}
+.fb{border-left:6px solid var(--mut);background:var(--card);padding:8px 12px;margin:10px 0}
+.fb.okfb{border-color:var(--ok);background:var(--okbg)}
+.fb.badfb{border-color:var(--bad);background:var(--badbg)}
+.fb p{margin:.3em 0}
+.pairrow{display:flex;flex-wrap:wrap;gap:10px 18px;margin:.4em 0 .6em}
+.hint{color:var(--mut);font-size:.92rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border:1.5px solid currentColor;padding:0 6px;margin-left:2px;white-space:nowrap}
+.c-sch{color:var(--sch)}.c-s{color:var(--s)}.c-ch{color:var(--ch)}
+mark{background:transparent;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.qhead{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--mut);font-size:.9rem;white-space:nowrap}
+.bar{flex:1;height:6px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.listen{display:flex;gap:10px;margin:8px 0}
+.listen .big{flex:1;min-height:68px;font-size:1.25rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--bg)}
+.listen .big svg{width:28px;height:28px}
+.listen .slowb{display:flex;align-items:center;gap:6px}
+.bigword{font-size:2rem;font-weight:700;margin:.4em 0}
+.q{font-weight:600;margin:.8em 0 .2em}
+.typef{display:flex;gap:10px;margin:.6em 0}
+.typef input{flex:1;min-width:0;font:inherit;font-size:1.6rem;padding:8px 12px;background:var(--card);color:var(--ink);border:2px solid var(--ink);text-align:center;letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0 .6em}
+.chip{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--card);padding:8px 12px;cursor:pointer}
+.chip input{width:20px;height:20px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.wl{padding-left:0;list-style:none}
+.wl li{border-top:1px solid var(--line);padding:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:var(--bg)}
+.scroll{overflow-x:auto}
+.gap{display:inline-block;min-width:2.1em;border-bottom:3px solid var(--ink);margin:0 3px;height:1em;vertical-align:baseline}
+/* Übersetzungen */
+.tr{display:none;font-weight:400;color:var(--mut)}
+body.l-en .tr.en,body.l-es .tr.es{display:block;font-size:.88em;line-height:1.35}
+body.l-en .tr.in.en,body.l-es .tr.in.es{display:inline;font-size:inherit;color:inherit}
+.primary .tr,.big .tr,.tabs [aria-selected=true] .tr{color:inherit;opacity:.85}
+.tabs .tr{font-size:.78em!important}
+h2 .tr,h1 .tr{font-weight:600}
+.fb p .tr{margin-top:2px}
+.tag .tr{font-size:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="h1"></h1>
+<p class="sub" id="sub"></p>
+
+<div class="langrow">
+<label for="langSel"><b>Hilfe · Help · Ayuda</b></label>
+<select id="langSel">
+<option value="">Nur Deutsch</option>
+<option value="en">Deutsch + English</option>
+<option value="es">Deutsch + Español</option>
+</select>
+</div>
+
+<div class="tabs" role="tablist">
+<button class="tabbtn" role="tab" data-tab="disc" aria-selected="true" id="tabDisc"></button>
+<button class="tabbtn" role="tab" data-tab="mc" aria-selected="false" id="tabMc"></button>
+<button class="tabbtn" role="tab" data-tab="type" aria-selected="false" id="tabType"></button>
+</div>
+
+<p id="noTTS" class="warn" hidden></p>
+<details class="settings">
+<summary id="setSum"></summary>
+<label><span id="lblVoice"></span><br><select id="voiceSel"></select></label>
+<label><input type="checkbox" id="slowChk"> <span id="lblSlow"></span></label>
+<button class="mini play" data-say="Schal. Saal." id="testBtn"></button>
+<p id="voiceNote" class="note" hidden></p>
+<p class="note" id="devNote"></p>
+</details>
+
+<section id="pane-disc" class="pane">
+<div id="discHost"></div>
+</section>
+
+<section id="pane-mc" class="pane" hidden>
+<h2 id="mcH2"></h2>
+<div id="mcSetup">
+<p id="mcP"></p>
+<h3 id="mcH3"></h3>
+<div class="chips" data-chips></div>
+<p class="note cnt"></p>
+<button class="primary" id="mcStart"></button>
+</div>
+<div id="mcHost" hidden></div>
+</section>
+
+<section id="pane-type" class="pane" hidden>
+<h2 id="tyH2"></h2>
+<div id="tySetup">
+<p id="tyP"></p>
+<h3 id="tyH3"></h3>
+<div class="chips" data-chips></div>
+<p class="note cnt"></p>
+<button class="primary" id="tyStart"></button>
+</div>
+<div id="tyHost" hidden></div>
+</section>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Übersetzungen: T(de, en, es, inline) ---------- */
+function T(de,en,es,inl){
+ const c=inl?' in':'';
+ const pre=inl?' / ':'';
+ return de+'<span class="tr en'+c+'">'+pre+en+'</span><span class="tr es'+c+'">'+pre+es+'</span>';
+}
+const A=a=>T(a[0],a[1],a[2]);
+
+/* ---------- Daten ---------- */
+// Laute: sch, z = stimmhaftes s (summt), s = stimmloses s (zischt), ch = ich-Laut
+const TYPES={
+ 'sch-z':['sch ↔ s (stimmhaft)','sch ↔ s (voiced)','sch ↔ s (sonora)'],
+ 'sch-s':['sch ↔ s (stimmlos)','sch ↔ s (voiceless)','sch ↔ s (sorda)'],
+ 'ch-z':['ch ↔ s (stimmhaft)','ch ↔ s (voiced)','ch ↔ s (sonora)'],
+ 'ch-s':['ch ↔ s (stimmlos)','ch ↔ s (voiceless)','ch ↔ s (sorda)'],
+ 'sch-ch':['sch ↔ ch','sch ↔ ch','sch ↔ ch']
+};
+const PAIRS=[
+ ['sch-z','Schal','sch','Saal','z'],['sch-z','schon','sch','Sohn','z'],['sch-z','Schein','sch','sein','z'],
+ ['sch-z','Schatz','sch','Satz','z'],['sch-z','Schau','sch','Sau','z'],['sch-z','Schaft','sch','Saft','z'],
+ ['sch-z','Schuppe','sch','Suppe','z'],['sch-z','Schaum','sch','Saum','z'],
+ ['sch-s','Fisch','sch','Fis','s'],['sch-s','Busch','sch','Bus','s'],['sch-s','Tasche','sch','Tasse','s'],
+ ['sch-s','Masche','sch','Masse','s'],['sch-s','Rausch','sch','raus','s'],['sch-s','mischen','sch','missen','s'],
+ ['ch-s','ich','ch','iss','s'],['ch-s','mich','ch','miss','s'],['ch-s','weich','ch','weiß','s'],
+ ['ch-s','Reich','ch','Reis','s'],['ch-s','gleich','ch','Gleis','s'],['ch-s','Küche','ch','Küsse','s'],
+ ['ch-s','Bäche','ch','Bässe','s'],
+ ['ch-z','Reiche','ch','Reise','z'],['ch-z','Weiche','ch','Weise','z'],['ch-z','Leiche','ch','leise','z'],
+ ['sch-ch','Kirsche','sch','Kirche','ch'],['sch-ch','misch','sch','mich','ch'],['sch-ch','wisch','sch','wich','ch']
+];
+const VOI=[['Sand','z'],['Sonne','z'],['Suppe','z'],['Reise','z'],['leise','z'],['Bus','s'],['Haus','s'],['Fuß','s'],['Tasse','s'],['Reis','s'],['Gleis','s']];
+const TAGTXT={sch:null,ch:null,z:['s · summt','buzzes','vibra'],s:['s · zischt','hisses','sisea']};
+const TAGCLS={sch:'c-sch',z:'c-s',s:'c-s',ch:'c-ch'};
+
+/* ---------- Hilfen ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const ICON='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function tagHTML(k){
+ const t=TAGTXT[k];
+ let inner;
+ if(!t)inner=k;
+ else inner=T(t[0],t[1],t[2],true);
+ return '<span class="tag '+TAGCLS[k]+'">'+inner+'</span>';
+}
+function hl(w,k){
+ const re=k==='sch'?/sch/i:(k==='ch'?/ch/i:/ss|ß|s/i);
+ const c=k==='sch'?'c-sch':(k==='ch'?'c-ch':'c-s');
+ return w.replace(re,m=>'<mark class="'+c+'">'+m+'</mark>');
+}
+function gapped(w,k){
+ const re=k==='sch'?/sch/i:(k==='ch'?/ch/i:/ss|ß|s/i);
+ return w.replace(re,'<span class="gap" aria-label="?"></span>');
+}
+// Diese Wörter verraten den Laut durch ihre Rechtschreibung (Saal/Schal, Sohn/schon) und bleiben in Teil 2 draußen
+const LEAK=['Schal','Saal','schon','Sohn'];
+const sel=new Set(Object.keys(TYPES));
+const pool=()=>PAIRS.filter(p=>sel.has(p[0]));
+
+/* ---------- Hilfesprache ---------- */
+function setLang(l){
+ document.body.className=l?'l-'+l:'';
+ $('#langSel').value=l||'';
+ try{localStorage.setItem('mpschSchLang',l||'');}catch(e){}
+}
+$('#langSel').addEventListener('change',e=>setLang(e.target.value));
+(function(){let l='';try{l=localStorage.getItem('mpschSchLang')||'';}catch(e){}setLang(l);})();
+
+/* ---------- Statische Texte ---------- */
+const STATIC=[
+ ['#h1','Minimalpaare: sch – s – ch','Minimal pairs: sch – s – ch','Pares mínimos: sch – s – ch'],
+ ['#sub','Hören, unterscheiden, richtig schreiben','Listen, tell the sounds apart, spell correctly','Escuchar, distinguir, escribir correctamente'],
+ ['#tabDisc','Entdecken','Discover','Descubrir'],
+ ['#tabMc','1 · Wählen','1 · Choose','1 · Elegir'],
+ ['#tabType','2 · Tippen','2 · Type','2 · Escribir'],
+ ['#noTTS','Dieser Browser kann keine Wörter vorlesen. Bitte öffne die Seite in Chrome, Edge oder Safari.','This browser cannot read words aloud. Please open the page in Chrome, Edge or Safari.','Este navegador no puede leer palabras en voz alta. Abre la página en Chrome, Edge o Safari.'],
+ ['#setSum','Stimme und Tempo','Voice and speed','Voz y velocidad'],
+ ['#lblVoice','Stimme','Voice','Voz'],
+ ['#lblSlow','Immer langsam sprechen','Always speak slowly','Hablar siempre despacio'],
+ ['#testBtn','Stimme testen','Test voice','Probar voz'],
+ ['#voiceNote','Keine deutsche Stimme gefunden. Das Gerät nimmt seine Standardstimme. In den Geräteeinstellungen kann man eine deutsche Stimme installieren.','No German voice found. The device uses its default voice. You can install a German voice in the device settings.','No se encontró ninguna voz alemana. El dispositivo usa su voz predeterminada. En los ajustes del dispositivo se puede instalar una voz alemana.'],
+ ['#devNote','Die Wörter werden von der Stimme deines Geräts gesprochen. Wie deutlich sie klingt, hängt vom Gerät ab.','The words are spoken by your device’s voice. How clear it sounds depends on the device.','Las palabras las pronuncia la voz de tu dispositivo. La claridad depende del dispositivo.'],
+ ['#mcH2','Teil 1: Hören und wählen','Part 1: Listen and choose','Parte 1: Escuchar y elegir'],
+ ['#mcP','Du hörst ein Wort. Welches Wort ist es?','You hear a word. Which word is it?','Oyes una palabra. ¿Qué palabra es?'],
+ ['#mcH3','Was möchtest du üben?','What do you want to practise?','¿Qué quieres practicar?'],
+ ['#mcStart','Start: 10 Aufgaben','Start: 10 tasks','Empezar: 10 ejercicios'],
+ ['#tyH2','Teil 2: Hören und tippen','Part 2: Listen and type','Parte 2: Escuchar y escribir'],
+ ['#tyP','Du hörst ein Wort. Im Wort fehlt ein Laut: <b>s</b>, <b>sch</b> oder <b>ch</b> (wie in „ich“). Tippe nur die fehlenden Buchstaben.','You hear a word. One sound is missing: <b>s</b>, <b>sch</b> or <b>ch</b> (as in “ich”). Type only the missing letters.','Oyes una palabra. Falta un sonido: <b>s</b>, <b>sch</b> o <b>ch</b> (como en «ich»). Escribe solo las letras que faltan.'],
+ ['#tyH3','Was möchtest du üben?','What do you want to practise?','¿Qué quieres practicar?'],
+ ['#tyStart','Start: 10 Aufgaben','Start: 10 tasks','Empezar: 10 ejercicios']
+];
+STATIC.forEach(a=>{$(a[0]).innerHTML=T(a[1],a[2],a[3]);});
+
+/* ---------- Sprachausgabe ---------- */
+const hasTTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+let voice=null,deVoices=[],slowAlways=false;
+function speak(text,slow){
+ if(!hasTTS)return;
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=voice?voice.lang:'de-DE';
+  if(voice)u.voice=voice;
+  u.rate=(slow||slowAlways)?0.55:0.85;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+function fillVoices(){
+ if(!hasTTS)return;
+ deVoices=speechSynthesis.getVoices().filter(v=>/^de([-_]|$)/i.test(v.lang));
+ deVoices.sort((a,b)=>(/de[-_]DE/i.test(b.lang)?1:0)-(/de[-_]DE/i.test(a.lang)?1:0));
+ const s=$('#voiceSel');s.innerHTML='';
+ if(!deVoices.length){s.innerHTML='<option>Standardstimme / default voice / voz predeterminada</option>';voice=null;$('#voiceNote').hidden=false;return;}
+ $('#voiceNote').hidden=true;
+ let saved=null;try{saved=localStorage.getItem('mpschSchVoice');}catch(e){}
+ deVoices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';s.appendChild(o);});
+ voice=deVoices.find(v=>v.name===saved)||deVoices[0];
+ s.value=voice.name;
+}
+if(hasTTS){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;}else{$('#noTTS').hidden=false;}
+$('#voiceSel').addEventListener('change',e=>{
+ voice=deVoices.find(v=>v.name===e.target.value)||null;
+ try{localStorage.setItem('mpschSchVoice',e.target.value);}catch(err){}
+});
+$('#slowChk').addEventListener('change',e=>{slowAlways=e.target.checked;});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-say]');
+ if(b)speak(b.dataset.say,!!b.dataset.slow);
+});
+
+/* ---------- Tabs ---------- */
+function tab(n){
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n?'true':'false'));
+ document.querySelectorAll('.pane').forEach(p=>{p.hidden=p.id!=='pane-'+n;});
+ if(hasTTS)try{speechSynthesis.cancel();}catch(e){}
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+
+/* ---------- Auswahl (Chips) ---------- */
+function syncSel(){
+ document.querySelectorAll('[data-chips] input').forEach(c=>{c.checked=sel.has(c.value);});
+ const n=pool().length;
+ document.querySelectorAll('.cnt').forEach(x=>{
+  x.innerHTML=n?T(n+' Minimalpaare in dieser Auswahl',n+' minimal pairs in this selection',n+' pares mínimos en esta selección')
+   :T('Bitte wähle mindestens einen Bereich.','Please choose at least one area.','Elige al menos un área.');
+ });
+ $('#mcStart').disabled=$('#tyStart').disabled=!n;
+}
+document.querySelectorAll('[data-chips]').forEach(h=>{
+ h.innerHTML=Object.keys(TYPES).map(k=>'<label class="chip"><input type="checkbox" value="'+k+'"><span>'+A(TYPES[k])+'</span></label>').join('');
+ h.addEventListener('change',e=>{const c=e.target;if(c.checked)sel.add(c.value);else sel.delete(c.value);syncSel();});
+});
+syncSel();
+
+/* ---------- Aufgaben bauen ---------- */
+function mcQ(it){
+ const P=it.p,X={w:P[1],s:P[2]},Y={w:P[3],s:P[4]},Tg=it.side?Y:X;
+ const row=()=>'<div class="pairrow">'+[X,Y].map(x=>'<span><button class="mini play" data-say="'+x.w+'">'+ICON+x.w+'</button> '+tagHTML(x.s)+'</span>').join('')+'</div>';
+ return {say:Tg.w,prompt:T('Welches Wort hörst du?','Which word do you hear?','¿Qué palabra oyes?'),options:shuffle([X,Y]).map(x=>({id:x.w,label:x.w})),answer:Tg.w,info:row};
+}
+function mcItems(types,n){
+ const items=[];
+ PAIRS.filter(p=>types.includes(p[0])).forEach(p=>{items.push({p:p,side:0});items.push({p:p,side:1});});
+ return shuffle(items).slice(0,n).map(mcQ);
+}
+function voiceQ(a){
+ const w=a[0],k=a[1];
+ return {say:w,show:w,prompt:T('Das s in diesem Wort …','The s in this word …','La s de esta palabra …'),
+  options:[{id:'z',label:T('summt (stimmhaft)','buzzes (voiced)','vibra (sonora)')},{id:'s',label:T('zischt (stimmlos)','hisses (voiceless)','sisea (sorda)')}],answer:k,
+  info:()=>'<p><button class="mini play" data-say="'+w+'">'+ICON+hl(w,k)+'</button> '+tagHTML(k)+'</p>'};
+}
+function typeQ(w,k){
+ const accept=k==='sch'?['sch']:(k==='ch'?['ch']:(k==='s'?['s','ss','ß']:['s']));
+ return {kind:'type',say:w,show:gapped(w,k),
+  prompt:T('Welche Buchstaben fehlen? Tippe <b>s</b>, <b>sch</b> oder <b>ch</b>.','Which letters are missing? Type <b>s</b>, <b>sch</b> or <b>ch</b>.','¿Qué letras faltan? Escribe <b>s</b>, <b>sch</b> o <b>ch</b>.'),
+  accept:accept,
+  info:(good,typed)=>{
+   let h='<p><button class="mini play" data-say="'+w+'">'+ICON+hl(w,k)+'</button> '+tagHTML(k)+'</p>';
+   if(typed==='ss'&&k==='z')h+='<p class="hint">'+T('„ss“ schreibt man nur beim stimmlosen s (zischt). Hier summt das s.','“ss” is only used for the voiceless s (hisses). Here the s buzzes.','«ss» solo se escribe con la s sorda (sisea). Aquí la s vibra.')+'</p>';
+   else if(k==='s'&&/ss|ß/i.test(w))h+='<p class="hint">'+T('Das stimmlose s schreibt man manchmal auch „ss“ oder „ß“.','The voiceless s is sometimes also written “ss” or “ß”.','La s sorda a veces se escribe también «ss» o «ß».')+'</p>';
+   return h;
+  }};
+}
+
+/* ---------- Quiz-Motor ---------- */
+function runQuiz(host,items,o){
+ let i=0,ok=0,wrong=[];
+ function q(){
+  const it=items[i];
+  let h='<div class="qhead"><span>'+T('Aufgabe '+(i+1)+' von '+items.length,'Task '+(i+1)+' of '+items.length,'Ejercicio '+(i+1)+' de '+items.length,true)+'</span><div class="bar"><i style="width:'+Math.round(i/items.length*100)+'%"></i></div></div>';
+  h+='<div class="listen"><button class="big play" data-say="'+it.say+'">'+ICON+'<span>'+T('Hören','Listen','Escuchar',true)+'</span></button><button class="slowb play" data-say="'+it.say+'" data-slow="1">'+ICON+'<span>'+T('langsam','slowly','despacio',true)+'</span></button></div>';
+  if(it.show)h+='<div class="bigword">'+it.show+'</div>';
+  h+='<p class="q">'+it.prompt+'</p>';
+  if(it.kind==='type'){
+   h+='<form class="typef" autocomplete="off"><input type="text" maxlength="4" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Antwort"><button class="primary" type="submit">'+T('Prüfen','Check','Comprobar')+'</button></form>';
+  }else{
+   h+='<div class="opts">'+it.options.map(x=>'<button class="opt" data-id="'+x.id+'">'+x.label+'</button>').join('')+'</div>';
+  }
+  h+='<div class="fb" hidden></div>';
+  host.innerHTML=h;
+  speak(it.say);
+  if(it.kind==='type'){
+   const f=$('form',host),inp=$('input',f);
+   inp.focus();
+   f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const typed=inp.value.trim().toLowerCase();
+    if(!typed)return;
+    inp.disabled=true;$('button',f).disabled=true;
+    done(it.accept.indexOf(typed)>-1,typed);
+   });
+  }else{
+   host.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    host.querySelectorAll('.opt').forEach(x=>{
+     x.disabled=true;
+     if(x.dataset.id===it.answer)x.classList.add('right');
+     else if(x===b)x.classList.add('wrong');
+    });
+    done(b.dataset.id===it.answer,'');
+   }));
+  }
+ }
+ function done(good,typed){
+  const it=items[i];
+  if(good)ok++;else wrong.push(it);
+  const fb=$('.fb',host);
+  fb.className='fb '+(good?'okfb':'badfb');
+  fb.hidden=false;
+  fb.innerHTML='<p><strong>'+(good?T('Richtig.','Correct.','Correcto.'):T('Nicht ganz.','Not quite.','No del todo.'))+'</strong></p>'+it.info(good,typed)+'<button class="primary nx">'+(i+1<items.length?T('Weiter','Next','Siguiente'):T('Ergebnis','Result','Resultado'))+'</button>';
+  const nx=$('.nx',fb);
+  nx.addEventListener('click',()=>{i++;if(i<items.length)q();else end();});
+  nx.focus();
+ }
+ function end(){
+  let h='<h2>'+T('Ergebnis: '+ok+' von '+items.length,'Result: '+ok+' of '+items.length,'Resultado: '+ok+' de '+items.length)+'</h2>';
+  if(wrong.length){
+   h+='<p>'+T('Diese Aufgaben waren noch nicht sicher:','These tasks are not secure yet:','Estos ejercicios aún no están seguros:')+'</p><ul class="wl">'+wrong.map(it=>'<li>'+it.info(false,'')+'</li>').join('')+'</ul>';
+  }else{
+   h+='<p>'+T('Alles richtig.','All correct.','Todo correcto.')+'</p>';
+  }
+  h+='<div class="row">'+(wrong.length?'<button class="primary" id="rw">'+T('Fehler wiederholen','Repeat mistakes','Repetir los errores')+'</button>':'')+(o.end||[]).map((b,k)=>'<button class="'+(b[2]?'primary':'')+'" data-e="'+k+'">'+b[0]+'</button>').join('')+'</div>';
+  host.innerHTML=h;
+  const rw=$('#rw',host);
+  if(rw)rw.addEventListener('click',()=>runQuiz(host,shuffle(wrong),o));
+  host.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>o.end[+b.dataset.e][1]()));
+ }
+ q();
+}
+
+/* ---------- Teil 1 und Teil 2 ---------- */
+const AGAIN=T('Noch eine Runde','Another round','Otra ronda');
+const CHANGE=T('Auswahl ändern','Change selection','Cambiar selección');
+function startMC(){
+ $('#mcSetup').hidden=true;$('#mcHost').hidden=false;
+ runQuiz($('#mcHost'),mcItems(Object.keys(TYPES).filter(k=>sel.has(k)),10),{end:[
+  [AGAIN,startMC,true],
+  [CHANGE,()=>{$('#mcHost').hidden=true;$('#mcSetup').hidden=false;}]
+ ]});
+}
+function startType(){
+ $('#tySetup').hidden=true;$('#tyHost').hidden=false;
+ const m=new Map();
+ pool().forEach(p=>{if(LEAK.indexOf(p[1])<0)m.set(p[1],p[2]);if(LEAK.indexOf(p[3])<0)m.set(p[3],p[4]);});
+ const items=shuffle(Array.from(m)).slice(0,10).map(a=>typeQ(a[0],a[1]));
+ runQuiz($('#tyHost'),items,{end:[
+  [AGAIN,startType,true],
+  [CHANGE,()=>{$('#tyHost').hidden=true;$('#tySetup').hidden=false;}]
+ ]});
+}
+$('#mcStart').addEventListener('click',startMC);
+$('#tyStart').addEventListener('click',startType);
+
+/* ---------- Entdecken ---------- */
+const wordRow=(label,words,k)=>'<div class="wr"><div class="lab">'+label+(k?' '+tagHTML(k):'')+'</div>'+words.map(w=>'<button class="wbtn play" data-say="'+w+'">'+ICON+'<span>'+w+'</span></button>').join('')+'</div>';
+const mini=(w)=>'<button class="mini play" data-say="'+w+'">'+ICON+w+'</button>';
+const tabCell=(a)=>'<td>'+A(a)+'</td>';
+const STEPS=[
+ {title:['Das s: summt oder zischt','The s: buzzing or hissing','La s: vibra o sisea'],
+  hear:'<p>'+T('Hör die Wörter. Das s klingt nicht immer gleich.','Listen to the words. The s does not always sound the same.','Escucha las palabras. La s no siempre suena igual.')+'</p>'+
+   wordRow(T('s vor einem Vokal','s before a vowel','s ante una vocal'),['Sand','Sonne','Suppe','Reise'],'z')+
+   wordRow(T('s am Wortende, ss, ß','s at the end of a word, ss, ß','s al final de palabra, ss, ß'),['Bus','Haus','Fuß','Tasse'],'s'),
+  task:T('Leg zwei Finger an den Hals (Kehlkopf). Sprich „Sonne“ und „Bus“. Wo spürst du ein Summen?','Put two fingers on your throat (larynx). Say “Sonne” and “Bus”. Where do you feel a buzzing?','Pon dos dedos en el cuello (laringe). Di «Sonne» y «Bus». ¿Dónde sientes una vibración?'),
+  opts:[[T('Beim s in „Sonne“','At the s in “Sonne”','En la s de «Sonne»'),true],[T('Beim s in „Bus“','At the s in “Bus”','En la s de «Bus»'),false]],
+  explain:T('Beim s in „Sonne“ summt der Hals.','At the s in “Sonne” the throat buzzes.','En la s de «Sonne» la garganta vibra.'),
+  rule:'<p>'+T('<b>s vor Vokal</b> (Sonne, Reise): <b>stimmhaft</b>. Der Hals summt.','<b>s before a vowel</b> (Sonne, Reise): <b>voiced</b>. The throat buzzes.','<b>s ante vocal</b> (Sonne, Reise): <b>sonora</b>. La garganta vibra.')+'</p>'+
+   '<p>'+T('<b>s am Wortende, ss, ß</b> (Bus, Tasse, Fuß): <b>stimmlos</b>. Nur Luft, es zischt.','<b>s at the end of a word, ss, ß</b> (Bus, Tasse, Fuß): <b>voiceless</b>. Only air, it hisses.','<b>s al final de palabra, ss, ß</b> (Bus, Tasse, Fuß): <b>sorda</b>. Solo aire, sisea.')+'</p>',
+  chkIntro:T('Summt das s oder zischt es?','Does the s buzz or hiss?','¿La s vibra o sisea?'),
+  check:()=>shuffle(VOI).slice(0,6).map(voiceQ)},
+ {title:['Das sch: runde Lippen','The sch: round lips','La sch: labios redondos'],
+  hear:'<p>'+T('Hör die Wörter. Sprich nach.','Listen to the words. Repeat them.','Escucha las palabras. Repítelas.')+'</p>'+
+   wordRow('sch',['Schuh','Schiff','Tasche','Fisch'],'sch')+
+   wordRow(T('Minimalpaar: nur ein Laut ist anders','Minimal pair: only one sound is different','Par mínimo: solo cambia un sonido'),['Schal','Saal']),
+  task:T('Sprich abwechselnd „sss“ und „schsch“ vor dem Spiegel. Bei welchem Laut sind die Lippen rund?','Say “sss” and “schsch” in turn in front of a mirror. With which sound are the lips round?','Di alternando «sss» y «schsch» delante del espejo. ¿Con qué sonido los labios son redondos?'),
+  opts:[['sss',false],['schsch',true]],
+  explain:T('Bei sch sind die Lippen rund. Bei s sind sie breit.','With sch the lips are round. With s they are spread.','Con sch los labios son redondos. Con s están estirados.'),
+  rule:'<p>'+T('<b>sch:</b> Lippen rund, Zunge etwas zurück, kein Summen.','<b>sch:</b> lips round, tongue slightly back, no buzzing.','<b>sch:</b> labios redondos, lengua algo hacia atrás, sin vibración.')+'</p>'+
+   '<p>'+T('<b>s:</b> Lippen breit, Zungenspitze vorne bei den Zähnen.','<b>s:</b> lips spread, tongue tip near the front teeth.','<b>s:</b> labios estirados, punta de la lengua cerca de los dientes delanteros.')+'</p>',
+  chkIntro:T('Welches Wort hörst du: mit sch oder mit s?','Which word do you hear: with sch or with s?','¿Qué palabra oyes: con sch o con s?'),
+  check:()=>mcItems(['sch-z','sch-s'],6)},
+ {title:['Das ch (ich-Laut)','The ch (ich-sound)','La ch (sonido «ich»)'],
+  hear:'<p>'+T('Hör die Wörter. Hier ist ch ein weicher Laut.','Listen to the words. Here ch is a soft sound.','Escucha las palabras. Aquí la ch es un sonido suave.')+'</p>'+
+   wordRow(T('ch (ich-Laut)','ch (ich-sound)','ch (sonido «ich»)'),['ich','Milch','Küche','Mädchen'],'ch'),
+  task:T('Sprich „ich“ und „isch“ vor dem Spiegel. Bei welchem Wort sind die Lippen rund?','Say “ich” and “isch” in front of a mirror. In which word are the lips round?','Di «ich» e «isch» delante del espejo. ¿En qué palabra los labios son redondos?'),
+  opts:[['ich',false],['isch',true]],
+  explain:T('Bei sch sind die Lippen rund. Bei ch sind sie breit, wie beim Lächeln.','With sch the lips are round. With ch they are spread, like when smiling.','Con sch los labios son redondos. Con ch están estirados, como al sonreír.'),
+  rule:'<p>'+T('<b>ch (ich-Laut):</b> Lippen breit, Zungenrücken hoch am Gaumen, kein Summen.','<b>ch (ich-sound):</b> lips spread, back of the tongue high against the palate, no buzzing.','<b>ch (sonido «ich»):</b> labios estirados, dorso de la lengua alto contra el paladar, sin vibración.')+'</p>'+
+   '<p>'+T('<b>Tipp:</b> Flüstere ein langes „i“. Dann hörst du ch.','<b>Tip:</b> Whisper a long “i”. Then you hear ch.','<b>Consejo:</b> Susurra una «i» larga. Entonces oyes ch.')+'</p>'+
+   '<p>'+T('Du hörst ihn nach i, e, ä, ö, ü, ei, eu und nach l, n, r.','You hear it after i, e, ä, ö, ü, ei, eu and after l, n, r.','Se oye después de i, e, ä, ö, ü, ei, eu y después de l, n, r.')+'</p>',
+  chkIntro:T('Welches Wort hörst du: mit ch, mit s oder mit sch?','Which word do you hear: with ch, with s or with sch?','¿Qué palabra oyes: con ch, con s o con sch?'),
+  check:()=>mcItems(['ch-s','ch-z','sch-ch'],6)},
+ {title:['Alle drei im Vergleich','All three compared','Los tres sonidos comparados'],
+  hear:'<p>'+T('Drei Wörter, drei Laute.','Three words, three sounds.','Tres palabras, tres sonidos.')+'</p>'+
+   wordRow(T('Vergleiche','Compare','Compara'),['Tasche','Tasse','Küche']),
+  task:T('Wie erkennst du sch am schnellsten?','How do you recognise sch fastest?','¿Cómo reconoces sch más rápido?'),
+  opts:[[T('An den Lippen: Sie sind rund.','By the lips: they are round.','Por los labios: son redondos.'),true],[T('Am Hals: Er summt immer.','By the throat: it always buzzes.','Por la garganta: siempre vibra.'),false]],
+  explain:T('Nur bei sch sind die Lippen rund. Das sch summt nie.','Only with sch are the lips round. The sch never buzzes.','Solo con sch los labios son redondos. La sch nunca vibra.'),
+  rule:'<div class="scroll"><table><tr><th>'+T('Laut','Sound','Sonido')+'</th><th>'+T('Beispiel','Example','Ejemplo')+'</th><th>'+T('Lippen','Lips','Labios')+'</th><th>'+T('Zunge','Tongue','Lengua')+'</th><th>'+T('Hals','Throat','Garganta')+'</th></tr>'+
+   '<tr><td>'+tagHTML('sch')+'</td><td>'+mini('Tasche')+'</td>'+tabCell(['rund','round','redondos'])+tabCell(['zurück','back','atrás'])+tabCell(['still','quiet','quieta'])+'</tr>'+
+   '<tr><td>'+tagHTML('z')+'</td><td>'+mini('Sonne')+'</td>'+tabCell(['breit','spread','estirados'])+tabCell(['Spitze vorn','tip at front','punta delante'])+tabCell(['summt','buzzes','vibra'])+'</tr>'+
+   '<tr><td>'+tagHTML('s')+'</td><td>'+mini('Tasse')+'</td>'+tabCell(['breit','spread','estirados'])+tabCell(['Spitze vorn','tip at front','punta delante'])+tabCell(['still','quiet','quieta'])+'</tr>'+
+   '<tr><td>'+tagHTML('ch')+'</td><td>'+mini('Küche')+'</td>'+tabCell(['breit','spread','estirados'])+tabCell(['Rücken hoch','back raised','dorso alto'])+tabCell(['still','quiet','quieta'])+'</tr></table></div>',
+  chkIntro:T('Alle Laute gemischt.','All sounds mixed.','Todos los sonidos mezclados.'),
+  check:()=>mcItems(Object.keys(TYPES),8)}
+];
+let step=0;
+const disc=$('#discHost');
+function renderStep(){
+ const S=STEPS[step],n=STEPS.length;
+ disc.innerHTML=
+  '<div class="stepno">'+T('Schritt '+(step+1)+' von '+n,'Step '+(step+1)+' of '+n,'Paso '+(step+1)+' de '+n,true)+'</div><h2>'+A(S.title)+'</h2>'+
+  '<section class="blk"><h3>'+T('Hören','Listen','Escuchar',true)+'</h3>'+S.hear+'</section>'+
+  '<section class="blk"><h3>'+T('Entdecken','Discover','Descubrir',true)+'</h3><p>'+S.task+'</p><div class="opts">'+S.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o[0]+'</button>').join('')+'</div><div class="fb" id="dfb" hidden></div></section>'+
+  '<section class="blk" id="ruleBlk" hidden><h3>'+T('Merken','Remember','Recordar',true)+'</h3>'+S.rule+'</section>'+
+  '<section class="blk" id="chkBlk" hidden><h3>'+T('Üben','Practise','Practicar',true)+'</h3><div id="chkHost"><p>'+S.chkIntro+'</p><button class="primary" id="chkStart">'+T('Übung starten','Start exercise','Empezar ejercicio')+'</button></div></section>'+
+  (step?'<div class="row"><button id="prevBtn">'+T('Zurück','Back','Atrás')+'</button></div>':'');
+}
+disc.addEventListener('click',e=>{
+ const S=STEPS[step];
+ const b=e.target.closest('.opt[data-i]');
+ if(b&&!b.disabled){
+  const good=S.opts[+b.dataset.i][1];
+  disc.querySelectorAll('.opt[data-i]').forEach(x=>{
+   x.disabled=true;
+   if(S.opts[+x.dataset.i][1])x.classList.add('right');
+   else if(x===b)x.classList.add('wrong');
+  });
+  const fb=$('#dfb');
+  fb.className='fb '+(good?'okfb':'badfb');fb.hidden=false;
+  fb.innerHTML='<p><strong>'+(good?T('Genau.','Exactly.','Exacto.',true):T('Nicht ganz.','Not quite.','No del todo.',true))+'</strong></p><p>'+S.explain+'</p>';
+  $('#ruleBlk').hidden=false;$('#chkBlk').hidden=false;
+  return;
+ }
+ if(e.target.closest('#chkStart')){
+  const last=step===STEPS.length-1;
+  const nt=last?null:STEPS[step+1].title;
+  const end=last?[[T('Teil 1: Hören und wählen','Part 1: Listen and choose','Parte 1: Escuchar y elegir'),()=>tab('mc'),true],[T('Teil 2: Hören und tippen','Part 2: Listen and type','Parte 2: Escuchar y escribir'),()=>tab('type')]]
+   :[[T('Weiter: '+nt[0],'Next: '+nt[1],'Siguiente: '+nt[2]),()=>{step++;renderStep();window.scrollTo(0,0);},true]];
+  runQuiz($('#chkHost'),S.check(),{end:end});
+  return;
+ }
+ if(e.target.closest('#prevBtn')){step--;renderStep();window.scrollTo(0,0);}
+});
+renderStep();
+})();
+</script>
+</body>
+</html>
