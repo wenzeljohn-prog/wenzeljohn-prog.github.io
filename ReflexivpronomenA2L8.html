@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reflexivpronomen – Treffpunkt A2, Lektion 8</title>
+<style>
+*{box-sizing:border-box;border-radius:0}
+:root{--ink:#1d2b2a;--main:#0f6b6b;--soft:#e6f2f1;--line:#b9d3d1;--ok:#1c7c3a;--okbg:#dff3e4;--bad:#b3261e;--badbg:#fbe3e0;--warn:#fff4d6}
+html{font-size:clamp(16px,1.15vw,30px)}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,Helvetica,sans-serif;color:var(--ink);background:#f6f9f9;line-height:1.45}
+main{max-width:46rem;margin:0 auto;padding:1rem}
+h1{font-size:1.35rem;margin:.2rem 0 .1rem;color:var(--main)}
+h2{font-size:1.15rem;margin:0 0 .6rem;color:var(--main)}
+.sub{margin:0 0 1rem;color:#4d6361;font-size:.95rem}
+.card{background:#fff;border:2px solid var(--line);padding:1rem;margin-bottom:1rem}
+.hide{display:none!important}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--main);color:#fff;border:2px solid var(--main);padding:.6rem 1.1rem;font-weight:600}
+.btn:hover{background:#0b5555}
+.btn.alt{background:#fff;color:var(--main)}
+.btn.alt:hover{background:var(--soft)}
+table.f{border-collapse:collapse;width:100%;margin:.4rem 0 .8rem}
+table.f td{border:1px solid var(--line);padding:.4rem .6rem}
+table.f td:first-child{background:var(--soft);font-weight:600;width:28%}
+.p{background:#ffe9a8;font-weight:700;padding:0 .2rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.4rem 0 .8rem}
+.cols>div{border:1px solid var(--line);padding:.5rem .7rem}
+.cols h3{margin:0 0 .3rem;font-size:.95rem;color:var(--main)}
+.cols p{margin:.25rem 0}
+@media(max-width:520px){.cols{grid-template-columns:1fr}}
+.q{font-weight:600;margin:.6rem 0 .4rem}
+.opts{display:grid;gap:.5rem}
+.opt{text-align:left;background:#fff;border:2px solid var(--line);padding:.6rem .8rem}
+.opt:hover{border-color:var(--main)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt.yes{border-color:var(--ok);background:var(--okbg)}
+.rule{background:var(--soft);border-left:6px solid var(--main);padding:.7rem .9rem;margin:.8rem 0}
+.rule p{margin:.2rem 0}
+.msg{margin:.5rem 0;min-height:1.4em}
+.bar{height:.5rem;background:var(--soft);margin:.2rem 0 .8rem}
+.bar i{display:block;height:100%;background:var(--main);width:0}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:#4d6361}
+.sent{font-size:1.5rem;line-height:2.1;margin:.6rem 0 1rem}
+.gap{display:inline-block;min-width:4.6rem;text-align:center;border-bottom:4px solid var(--main);background:var(--soft);font-weight:700;padding:0 .4rem;vertical-align:baseline}
+.gap.ok{color:var(--ok);background:var(--okbg);border-color:var(--ok)}
+.gap.bad{color:var(--bad);background:var(--badbg);border-color:var(--bad)}
+.gap.rev{color:#7a5200;background:var(--warn);border-color:#c78a00}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+@media(max-width:420px){.choices{grid-template-columns:repeat(2,1fr)}}
+.ch{background:#fff;border:2px solid var(--main);color:var(--main);padding:.8rem .4rem;font-weight:700;font-size:1.1rem}
+.ch small{display:block;font-weight:400;font-size:.75rem}
+.ch:hover:not(:disabled){background:var(--soft)}
+.ch:disabled{opacity:.45;cursor:default}
+.ch.wrong{border-color:var(--bad);color:var(--bad);background:var(--badbg);opacity:1}
+.fb{padding:.6rem .8rem;margin:.8rem 0;border-left:6px solid var(--line);background:#f2f5f5}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}
+.fb.bad{border-color:var(--bad);background:var(--badbg)}
+.help{margin:.2rem 0 1rem}
+.help.small{font-size:.85rem;margin:0 0 .6rem}
+.help.small summary{font-weight:400;color:#4d6361}
+.help summary{cursor:pointer;color:var(--main);font-weight:600}
+.tr{display:block;font-weight:400;font-size:.88em;color:#4d6361;margin-top:.15em;text-align:start}
+.opt .tr,.btn .tr{color:inherit;opacity:.85}
+.btn.alt .tr{color:#4d6361}
+.langbar{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin-bottom:.4rem;font-size:.9rem;color:#4d6361}
+.langbar select{font:inherit;padding:.35rem .5rem;border:2px solid var(--main);background:#fff;color:var(--ink)}
+.verbs{font-size:.9rem;color:#4d6361;margin-top:.8rem}
+.score{font-size:2rem;font-weight:700;color:var(--main);margin:.2rem 0}
+ul.miss{padding-left:1.1rem}
+ul.miss li{margin:.35rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+</style>
+</head>
+<body>
+<main>
+<div class="langbar"><label for="lang">Meine Sprache · My language</label>
+<select id="lang">
+<option value="de">Deutsch</option><option value="en">English</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ar">العربية</option><option value="fa">فارسی</option>
+</select></div>
+<h1>Reflexivpronomen</h1>
+<p class="sub">Treffpunkt A2 · Lektion 8 · <span data-k="sub"></span></p>
+
+<!-- ENTDECKEN 1 -->
+<section class="card" id="e1">
+  <h2 data-k="h1"></h2>
+  <table class="f">
+    <tr><td>ich</td><td>entspanne <span class="p">mich</span></td></tr>
+    <tr><td>du</td><td>entspannst <span class="p">dich</span></td></tr>
+    <tr><td>er / sie / es</td><td>entspannt <span class="p">sich</span></td></tr>
+    <tr><td>wir</td><td>entspannen <span class="p">uns</span></td></tr>
+    <tr><td>ihr</td><td>entspannt <span class="p">euch</span></td></tr>
+    <tr><td>sie / Sie</td><td>entspannen <span class="p">sich</span></td></tr>
+  </table>
+  <p class="q" data-k="e1q"></p>
+  <div class="opts" id="e1o"></div>
+  <div class="msg" id="e1m"></div>
+  <div class="rule hide" id="e1r">
+    <p><b data-k="e1rt"></b></p>
+    <p>ich <b>mich</b> · du <b>dich</b> · er/sie/es <b>sich</b> · wir <b>uns</b> · ihr <b>euch</b> · sie/Sie <b>sich</b></p>
+    <p data-k="e1rp"></p>
+  </div>
+  <button class="btn hide" id="e1n" data-k="next"></button>
+</section>
+
+<!-- ENTDECKEN 2 -->
+<section class="card hide" id="e2">
+  <h2 data-k="h2"></h2>
+  <div class="cols">
+    <div><h3 data-k="colA"></h3>
+      <p>Ich ärgere <span class="p">mich</span>.</p>
+      <p>Wir freuen <span class="p">uns</span>.</p>
+      <p>Er beeilt <span class="p">sich</span>.</p>
+    </div>
+    <div><h3 data-k="colB"></h3>
+      <p>Ich mache eine Pause.</p>
+      <p>Wir hören Musik.</p>
+      <p>Er trinkt einen Kaffee.</p>
+    </div>
+  </div>
+  <p class="q" data-k="e2q"></p>
+  <div class="opts" id="e2o"></div>
+  <div class="msg" id="e2m"></div>
+  <div class="rule hide" id="e2r">
+    <p data-k="e2r1"></p>
+    <p><i>sich ärgern, sich freuen, sich beeilen</i></p>
+    <p data-k="e2r2"></p>
+    <p><i>eine Pause machen, Musik hören</i></p>
+  </div>
+  <button class="btn hide" id="e2n" data-k="go"></button>
+</section>
+
+<!-- ÜBUNG -->
+<section class="card hide" id="pr">
+  <div class="meta"><span id="cnt"></span><span id="sc"></span></div>
+  <div class="bar"><i id="barfill"></i></div>
+  <p class="q" style="margin-top:.2rem" data-k="prq"></p>
+  <div class="sent" id="sent"></div>
+  <div class="choices" id="choices"></div>
+  <div class="fb hide" id="fb"></div>
+  <div class="row"><button class="btn hide" id="next" data-k="next"></button></div>
+  <details class="help">
+    <summary data-k="help"></summary>
+    <p>ich <b>mich</b> · du <b>dich</b> · er/sie/es <b>sich</b> · wir <b>uns</b> · ihr <b>euch</b> · sie/Sie <b>sich</b></p>
+  </details>
+  <details class="help small">
+    <summary data-k="verbs"></summary>
+    <p>sich entspannen · sich beeilen · sich freuen · sich fühlen · sich bewegen · sich verabreden · sich langweilen · sich ärgern · sich wundern · sich ausruhen · sich kümmern (um)</p>
+  </details>
+</section>
+
+<!-- ERGEBNIS -->
+<section class="card hide" id="res">
+  <h2 data-k="res"></h2>
+  <div class="score" id="rs"></div>
+  <p id="rt"></p>
+  <ul class="miss" id="rm"></ul>
+  <div class="row">
+    <button class="btn" id="again" data-k="again"></button>
+    <button class="btn alt hide" id="redo" data-k="redo"></button>
+    <button class="btn alt" id="back" data-k="back"></button>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+var LANGS={en:'ltr',uk:'ltr',ru:'ltr',tr:'ltr',ar:'rtl',fa:'rtl'};
+var T={
+sub:{de:"Mit oder ohne Pronomen?",en:"With or without a pronoun?",uk:"З займенником чи без?",ru:"С местоимением или без?",tr:"Zamirli mi, zamirsiz mi?",ar:"بضمير أم بدونه؟",fa:"با ضمیر یا بدون ضمیر؟"},
+h1:{de:"1 · Beobachte",en:"1 · Observe",uk:"1 · Спостерігайте",ru:"1 · Наблюдайте",tr:"1 · Gözlemleyin",ar:"1 · لاحِظ",fa:"۱ · مشاهده کنید"},
+e1q:{de:"Was siehst du? Das Wort hinter dem Verb …",en:"What do you see? The word after the verb …",uk:"Що ви бачите? Слово після дієслова …",ru:"Что вы видите? Слово после глагола …",tr:"Ne görüyorsunuz? Fiilden sonraki sözcük …",ar:"ماذا ترى؟ الكلمة بعد الفعل …",fa:"چه می‌بینید؟ کلمهٔ بعد از فعل …"},
+e1o0:{de:"ist immer gleich.",en:"is always the same.",uk:"завжди однакове.",ru:"всегда одно и то же.",tr:"her zaman aynıdır.",ar:"هي نفسها دائمًا.",fa:"همیشه یکسان است."},
+e1o1:{de:"ändert sich mit der Person: ich – mich, du – dich …",en:"changes with the person: ich – mich, du – dich …",uk:"змінюється залежно від особи: ich – mich, du – dich …",ru:"меняется в зависимости от лица: ich – mich, du – dich …",tr:"kişiye göre değişir: ich – mich, du – dich …",ar:"تتغيّر حسب الشخص: ich – mich, du – dich …",fa:"با شخص تغییر می‌کند: ich – mich, du – dich …"},
+e1o2:{de:"ist ein Artikel (der, die, das).",en:"is an article (der, die, das).",uk:"є артиклем (der, die, das).",ru:"это артикль (der, die, das).",tr:"bir artikeldir (der, die, das).",ar:"أداة تعريف (der, die, das).",fa:"حرف تعریف است (der, die, das)."},
+e1w0:{de:"Nein. Vergleiche „mich“ und „dich“.",en:"No. Compare “mich” and “dich”.",uk:"Ні. Порівняйте «mich» і «dich».",ru:"Нет. Сравните «mich» и «dich».",tr:"Hayır. “mich” ile “dich” sözcüklerini karşılaştırın.",ar:"لا. قارن بين «mich» و«dich».",fa:"نه. «mich» و «dich» را مقایسه کنید."},
+e1w2:{de:"Nein. „mich, dich, sich …“ sind keine Artikel.",en:"No. “mich, dich, sich …” are not articles.",uk:"Ні. «mich, dich, sich …» — не артиклі.",ru:"Нет. «mich, dich, sich …» — не артикли.",tr:"Hayır. “mich, dich, sich …” artikel değildir.",ar:"لا. «mich, dich, sich …» ليست أدوات تعريف.",fa:"نه. «mich, dich, sich …» حرف تعریف نیستند."},
+ok:{de:"Richtig!",en:"Correct!",uk:"Правильно!",ru:"Правильно!",tr:"Doğru!",ar:"صحيح!",fa:"درست است!"},
+e1rt:{de:"Reflexivpronomen:",en:"Reflexive pronouns:",uk:"Зворотні займенники:",ru:"Возвратные местоимения:",tr:"Dönüşlü zamirler:",ar:"الضمائر الانعكاسية:",fa:"ضمیرهای انعکاسی:"},
+e1rp:{de:"Das Pronomen passt zur Person.",en:"The pronoun matches the person.",uk:"Займенник відповідає особі.",ru:"Местоимение соответствует лицу.",tr:"Zamir kişiye uyar.",ar:"يتوافق الضمير مع الشخص.",fa:"ضمیر با شخص مطابقت دارد."},
+next:{de:"Weiter",en:"Next",uk:"Далі",ru:"Дальше",tr:"İleri",ar:"التالي",fa:"بعدی"},
+h2:{de:"2 · Vergleiche",en:"2 · Compare",uk:"2 · Порівняйте",ru:"2 · Сравните",tr:"2 · Karşılaştırın",ar:"2 · قارِن",fa:"۲ · مقایسه کنید"},
+colA:{de:"mit Pronomen",en:"with pronoun",uk:"із займенником",ru:"с местоимением",tr:"zamirli",ar:"مع ضمير",fa:"با ضمیر"},
+colB:{de:"ohne Pronomen",en:"without pronoun",uk:"без займенника",ru:"без местоимения",tr:"zamirsiz",ar:"بدون ضمير",fa:"بدون ضمیر"},
+e2q:{de:"Wann steht ein Reflexivpronomen?",en:"When is there a reflexive pronoun?",uk:"Коли стоїть зворотний займенник?",ru:"Когда стоит возвратное местоимение?",tr:"Dönüşlü zamir ne zaman kullanılır?",ar:"متى يُستخدم الضمير الانعكاسي؟",fa:"ضمیر انعکاسی چه زمانی می‌آید؟"},
+e2o0:{de:"Bei jedem Verb.",en:"With every verb.",uk:"При кожному дієслові.",ru:"При каждом глаголе.",tr:"Her fiille.",ar:"مع كل فعل.",fa:"با هر فعل."},
+e2o1:{de:"Nur bei manchen Verben: im Wörterbuch steht „sich“.",en:"Only with some verbs: in the dictionary it says “sich”.",uk:"Лише при деяких дієсловах: у словнику стоїть «sich».",ru:"Только при некоторых глаголах: в словаре стоит «sich».",tr:"Yalnızca bazı fiillerle: sözlükte “sich” yazar.",ar:"مع بعض الأفعال فقط: في القاموس تُكتب «sich».",fa:"فقط با بعضی فعل‌ها: در فرهنگ لغت «sich» نوشته شده است."},
+e2o2:{de:"Nur in Fragen.",en:"Only in questions.",uk:"Лише в запитаннях.",ru:"Только в вопросах.",tr:"Yalnızca sorularda.",ar:"في الأسئلة فقط.",fa:"فقط در جمله‌های پرسشی."},
+e2w0:{de:"Nein. „Ich mache eine Pause“ hat kein Pronomen.",en:"No. “Ich mache eine Pause” has no pronoun.",uk:"Ні. У «Ich mache eine Pause» немає займенника.",ru:"Нет. В «Ich mache eine Pause» нет местоимения.",tr:"Hayır. “Ich mache eine Pause” cümlesinde zamir yok.",ar:"لا. الجملة «Ich mache eine Pause» ليس فيها ضمير.",fa:"نه. در «Ich mache eine Pause» ضمیر نیست."},
+e2w2:{de:"Nein. Auch in Aussagen steht ein Pronomen: „Ich ärgere mich.“",en:"No. Statements have a pronoun too: “Ich ärgere mich.”",uk:"Ні. У розповідних реченнях він теж є: «Ich ärgere mich.»",ru:"Нет. В утверждениях оно тоже есть: «Ich ärgere mich.»",tr:"Hayır. Olumlu cümlelerde de zamir vardır: “Ich ärgere mich.”",ar:"لا. توجد ضمائر في الجمل الخبرية أيضًا: «Ich ärgere mich.»",fa:"نه. در جمله‌های خبری هم ضمیر هست: «Ich ärgere mich.»"},
+e2r1:{de:"Reflexive Verben haben im Wörterbuch „sich“:",en:"Reflexive verbs have “sich” in the dictionary:",uk:"Зворотні дієслова мають у словнику «sich»:",ru:"У возвратных глаголов в словаре стоит «sich»:",tr:"Dönüşlü fiillerin yanında sözlükte “sich” yazar:",ar:"الأفعال الانعكاسية تُكتب في القاموس مع «sich»:",fa:"فعل‌های انعکاسی در فرهنگ لغت «sich» دارند:"},
+e2r2:{de:"Andere Verben haben kein Pronomen:",en:"Other verbs have no pronoun:",uk:"Інші дієслова не мають займенника:",ru:"У других глаголов нет местоимения:",tr:"Diğer fiillerde zamir yoktur:",ar:"الأفعال الأخرى بلا ضمير:",fa:"فعل‌های دیگر ضمیر ندارند:"},
+go:{de:"Jetzt üben",en:"Practise now",uk:"Тепер практика",ru:"Теперь практика",tr:"Şimdi alıştırma",ar:"لنتدرّب الآن",fa:"حالا تمرین"},
+prq:{de:"Brauchst du ein Pronomen? Welches?",en:"Do you need a pronoun? Which one?",uk:"Потрібен займенник? Який?",ru:"Нужно ли местоимение? Какое?",tr:"Zamir gerekli mi? Hangisi?",ar:"هل تحتاج إلى ضمير؟ أيّ ضمير؟",fa:"آیا به ضمیر نیاز دارید؟ کدام؟"},
+cnt:{de:"Satz {a} von {b}",en:"Sentence {a} of {b}",uk:"Речення {a} з {b}",ru:"Предложение {a} из {b}",tr:"Cümle {a} / {b}",ar:"الجملة {a} من {b}",fa:"جملهٔ {a} از {b}"},
+sc:{de:"richtig beim 1. Versuch: {n}",en:"correct on 1st try: {n}",uk:"правильно з 1-ї спроби: {n}",ru:"правильно с 1-й попытки: {n}",tr:"ilk denemede doğru: {n}",ar:"صحيح من المحاولة الأولى: {n}",fa:"درست در تلاش اول: {n}"},
+nopr:{de:"kein Pronomen",en:"no pronoun",uk:"без займенника",ru:"без местоимения",tr:"zamir yok",ar:"بدون ضمير",fa:"بدون ضمیر"},
+help:{de:"Hilfe: Pronomen",en:"Help: pronouns",uk:"Допомога: займенники",ru:"Помощь: местоимения",tr:"Yardım: zamirler",ar:"مساعدة: الضمائر",fa:"راهنما: ضمیرها"},
+verbs:{de:"Reflexive Verben aus Lektion 8",en:"Reflexive verbs from lesson 8",uk:"Зворотні дієслова з уроку 8",ru:"Возвратные глаголы из урока 8",tr:"8. üniteden dönüşlü fiiller",ar:"أفعال انعكاسية من الدرس 8",fa:"فعل‌های انعکاسی درس ۸"},
+res:{de:"Ergebnis",en:"Result",uk:"Результат",ru:"Результат",tr:"Sonuç",ar:"النتيجة",fa:"نتیجه"},
+rt1:{de:"Das war noch nicht richtig:",en:"These were not right yet:",uk:"Це ще було неправильно:",ru:"Это пока было неправильно:",tr:"Bunlar henüz doğru değildi:",ar:"هذه لم تكن صحيحة بعد:",fa:"این‌ها هنوز درست نبودند:"},
+rt0:{de:"Alles gleich richtig. Sehr gut!",en:"All correct first time. Very good!",uk:"Усе правильно з першого разу. Дуже добре!",ru:"Всё правильно с первого раза. Очень хорошо!",tr:"Hepsi ilk seferde doğru. Çok iyi!",ar:"كل شيء صحيح من أول مرة. ممتاز!",fa:"همه در تلاش اول درست بود. عالی!"},
+again:{de:"Neue Runde",en:"New round",uk:"Новий раунд",ru:"Новый раунд",tr:"Yeni tur",ar:"جولة جديدة",fa:"دور تازه"},
+redo:{de:"Fehler wiederholen",en:"Repeat mistakes",uk:"Повторити помилки",ru:"Повторить ошибки",tr:"Hataları tekrarla",ar:"كرّر الأخطاء",fa:"تکرار اشتباه‌ها"},
+back:{de:"Nochmal entdecken",en:"Discover again",uk:"Ще раз відкрити для себе",ru:"Исследовать ещё раз",tr:"Yeniden keşfet",ar:"اكتشف من جديد",fa:"دوباره کشف کنید"},
+resbtn:{de:"Ergebnis",en:"Result",uk:"Результат",ru:"Результат",tr:"Sonuç",ar:"النتيجة",fa:"نتیجه"},
+sol:{de:"Die Lösung:",en:"The solution:",uk:"Правильна відповідь:",ru:"Правильный ответ:",tr:"Doğru cevap:",ar:"الحل:",fa:"پاسخ درست:"},
+nich:{de:"Nicht ganz.",en:"Not quite.",uk:"Не зовсім.",ru:"Не совсем.",tr:"Pek değil.",ar:"ليس تمامًا.",fa:"کاملاً نه."},
+rN:{de:"{v} ist nicht reflexiv. Kein „sich“.",en:"{v} is not reflexive. No “sich”.",uk:"{v} — не зворотне дієслово. Без «sich».",ru:"{v} — не возвратный глагол. Без «sich».",tr:"{v} dönüşlü değildir. “sich” yok.",ar:"{v} ليس فعلًا انعكاسيًا. بدون «sich».",fa:"{v} فعل انعکاسی نیست. بدون «sich»."},
+tipN:{de:"Dieses Verb ist nicht reflexiv. Es braucht kein Pronomen.",en:"This verb is not reflexive. It needs no pronoun.",uk:"Це дієслово не зворотне. Йому не потрібен займенник.",ru:"Этот глагол не возвратный. Ему не нужно местоимение.",tr:"Bu fiil dönüşlü değildir. Zamir gerekmez.",ar:"هذا الفعل ليس انعكاسيًا. لا يحتاج إلى ضمير.",fa:"این فعل انعکاسی نیست. ضمیر لازم نیست."},
+tipR:{de:"Dieses Verb ist reflexiv: {v}. Es braucht ein Pronomen.",en:"This verb is reflexive: {v}. It needs a pronoun.",uk:"Це дієслово зворотне: {v}. Йому потрібен займенник.",ru:"Этот глагол возвратный: {v}. Ему нужно местоимение.",tr:"Bu fiil dönüşlüdür: {v}. Zamir gerekir.",ar:"هذا الفعل انعكاسي: {v}. يحتاج إلى ضمير.",fa:"این فعل انعکاسی است: {v}. ضمیر لازم دارد."},
+tipW:{de:"Wer macht etwas? {subj}. Welches Pronomen passt zu dieser Person?",en:"Who is doing something? {subj}. Which pronoun fits this person?",uk:"Хто виконує дію? {subj}. Який займенник підходить до цієї особи?",ru:"Кто что-то делает? {subj}. Какое местоимение подходит этому лицу?",tr:"Kim bir şey yapıyor? {subj}. Bu kişiye hangi zamir uyar?",ar:"مَن يفعل شيئًا؟ {subj}. أيّ ضمير يناسب هذا الشخص؟",fa:"چه کسی کاری انجام می‌دهد؟ {subj}. کدام ضمیر به این شخص می‌خورد؟"}
+};
+var lang='de';
+function R(key,p,bold){
+  var d=T[key],out=d.de,tr=lang!=='de'?d[lang]:'';
+  if(p)for(var k in p){out=out.split('{'+k+'}').join(p[k]);if(tr)tr=tr.split('{'+k+'}').join(p[k])}
+  if(bold!==undefined&&bold)out=out;
+  return out+(tr?'<span class="tr" lang="'+lang+'" dir="'+LANGS[lang]+'">'+tr+'</span>':'');
+}
+function refreshStatic(){
+  var el=document.querySelectorAll('[data-k]');
+  for(var i=0;i<el.length;i++)el[i].innerHTML=R(el[i].getAttribute('data-k'));
+}
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- Entdecken ---------- */
+var QS=[
+ {o:'e1o',m:'e1m',r:'e1r',n:'e1n',keys:['e1o0','e1o1','e1o2'],ok:1,w:{0:'e1w0',2:'e1w2'}},
+ {o:'e2o',m:'e2m',r:'e2r',n:'e2n',keys:['e2o0','e2o1','e2o2'],ok:1,w:{0:'e2w0',2:'e2w2'}}
+];
+function buildQuiz(q){
+  var box=$(q.o),done=false;box.innerHTML='';$(q.m).removeAttribute('data-k');$(q.m).innerHTML='';
+  q.keys.forEach(function(k,i){
+    var b=document.createElement('button');b.className='opt';b.setAttribute('data-k',k);b.innerHTML=R(k);
+    b.onclick=function(){
+      if(done)return;
+      var m=$(q.m);
+      if(i===q.ok){done=true;b.classList.add('yes');m.setAttribute('data-k','ok');m.innerHTML=R('ok');$(q.r).classList.remove('hide');$(q.n).classList.remove('hide')}
+      else{b.classList.add('no');b.disabled=true;m.setAttribute('data-k',q.w[i]);m.innerHTML=R(q.w[i])}
+    };
+    box.appendChild(b);
+  });
+}
+QS.forEach(buildQuiz);
+$('e1n').onclick=function(){$('e1').classList.add('hide');$('e2').classList.remove('hide')};
+$('e2n').onclick=function(){$('e2').classList.add('hide');startRound(makeRound())};
+
+/* ---------- Sätze ---------- */
+/* R = reflexives Verb (Pronomen nötig), N = nicht reflexiv (kein Pronomen) */
+var R_=[
+{subj:'ich',pre:'Ich entspanne',post:'auf dem Sofa.',ans:'mich',v:'sich entspannen'},
+{subj:'du',pre:'Du ärgerst',post:'oft über die Arbeit.',ans:'dich',v:'sich ärgern'},
+{subj:'der Kollege (= er)',pre:'Der Kollege beeilt',post:', denn der Bus kommt.',ans:'sich',v:'sich beeilen'},
+{subj:'wir',pre:'Wir freuen',post:'auf die Pause.',ans:'uns',v:'sich freuen'},
+{subj:'ihr',pre:'Ihr langweilt',post:'bei der Arbeit nicht.',ans:'euch',v:'sich langweilen'},
+{subj:'die Kollegen (= sie)',pre:'Die Kollegen verabreden',post:'zum Mittagessen.',ans:'sich',v:'sich verabreden'},
+{subj:'ich',pre:'Ich fühle',post:'heute nicht gut.',ans:'mich',v:'sich fühlen'},
+{subj:'Sie',pre:'Bewegen Sie',post:'in der Pause!',ans:'sich',v:'sich bewegen'},
+{subj:'Sie',pre:'Ärgern Sie',post:'nicht!',ans:'sich',v:'sich ärgern'},
+{subj:'du',pre:'Du solltest',post:'nicht ärgern.',ans:'dich',v:'sich ärgern'},
+{subj:'ich',pre:'Ich muss',post:'beeilen.',ans:'mich',v:'sich beeilen'},
+{subj:'ihr',pre:'Ihr müsst',post:'ausruhen.',ans:'euch',v:'sich ausruhen'},
+{subj:'wir',pre:'Wir wundern',post:'über das Ergebnis.',ans:'uns',v:'sich wundern'},
+{subj:'sie (Singular)',pre:'Sie wundert',post:'über die Nachricht.',ans:'sich',v:'sich wundern'},
+{subj:'ich',pre:'Ich muss',post:'um viele Dinge kümmern.',ans:'mich',v:'sich kümmern'},
+{subj:'ich',pre:'Ich habe',post:'gestern gut gefühlt.',ans:'mich',v:'sich fühlen'},
+{subj:'wir',pre:'Wir haben',post:'mit Kollegen verabredet.',ans:'uns',v:'sich verabreden'},
+{subj:'du',pre:'Hast du',post:'in der Pause entspannt?',ans:'dich',v:'sich entspannen'},
+{subj:'ihr',pre:'Habt ihr',post:'gelangweilt?',ans:'euch',v:'sich langweilen'},
+{subj:'er',pre:'Er hat',post:'nicht geärgert.',ans:'sich',v:'sich ärgern'},
+{subj:'Sie',pre:'Verabreden Sie',post:'mit Kolleginnen und Kollegen!',ans:'sich',v:'sich verabreden'},
+{subj:'du',pre:'Kannst du mehr Pausen machen und',post:'ausruhen?',ans:'dich',v:'sich ausruhen'}
+];
+var N_=[
+{pre:'Ich mache',post:'jetzt eine Pause.',ans:'–',v:'eine Pause machen'},
+{pre:'Du hörst',post:'gern Musik.',ans:'–',v:'Musik hören'},
+{pre:'Wir trinken',post:'einen Kaffee zusammen.',ans:'–',v:'einen Kaffee trinken'},
+{pre:'Er macht',post:'einen Spaziergang.',ans:'–',v:'einen Spaziergang machen'},
+{pre:'Ihr schaltet',post:'das Handy aus.',ans:'–',v:'das Handy ausschalten'},
+{pre:'Die Kollegen arbeiten',post:'den ganzen Tag.',ans:'–',v:'arbeiten'},
+{pre:'Wir essen',post:'gemeinsam.',ans:'–',v:'essen'},
+{pre:'Pausen reduzieren',post:'Stress.',ans:'–',v:'Stress reduzieren'},
+{pre:'Sie verlassen',post:'den Arbeitsplatz.',ans:'–',v:'den Arbeitsplatz verlassen'},
+{pre:'Machen Sie',post:'lieber eine Pause.',ans:'–',v:'eine Pause machen'},
+{pre:'Hören Sie',post:'Musik!',ans:'–',v:'Musik hören'},
+{pre:'Ich kann',post:'nach der Pause besser arbeiten.',ans:'–',v:'arbeiten'}
+];
+var CH=['mich','dich','sich','uns','euch','–'];
+function makeRound(){return shuffle(shuffle(R_).slice(0,13).concat(shuffle(N_).slice(0,7)))}
+
+/* ---------- Übung ---------- */
+var items=[],idx=0,wrong=0,firstTry=0,missed=[],locked=false,fbState=null,resShown=false;
+function startRound(list){
+  items=list;idx=0;firstTry=0;missed=[];resShown=false;
+  $('res').classList.add('hide');$('pr').classList.remove('hide');
+  show();
+}
+function sentHTML(it,gapHTML){
+  var post=it.post,sp=/^[,.!?]/.test(post)?'':' ';
+  return it.pre+' '+gapHTML+sp+post;
+}
+function meta(){
+  $('cnt').innerHTML=R('cnt',{a:idx+1,b:items.length});
+  $('sc').innerHTML=R('sc',{n:firstTry});
+  $('barfill').style.width=(idx/items.length*100)+'%';
+}
+function reason(it){
+  if(it.ans==='–')return R('rN',{v:'<b>'+it.v+'</b>'});
+  return '<b>'+it.v+'</b>: '+it.subj+' … <b>'+it.ans+'</b>';
+}
+function renderFb(){
+  var fb=$('fb');
+  if(!fbState){fb.className='fb hide';fb.innerHTML='';return}
+  var it=items[idx],st=fbState;
+  if(st.t==='ok'){fb.className='fb ok';fb.innerHTML='<b>'+R('ok')+'</b> '+reason(it)}
+  else if(st.t==='sol'){fb.className='fb bad';fb.innerHTML='<b>'+R('sol')+'</b> '+reason(it)}
+  else{
+    var tip;
+    if(it.ans==='–')tip=R('tipN');
+    else if(st.c==='–')tip=R('tipR',{v:'<b>'+it.v+'</b>'});
+    else tip=R('tipW',{subj:'<b>'+it.subj+'</b>'});
+    fb.className='fb bad';fb.innerHTML='<b>'+R('nich')+'</b> '+tip;
+  }
+}
+function renderChoices(){
+  var bs=$('choices').querySelectorAll('button');
+  for(var i=0;i<bs.length;i++){
+    var p=CH[i];
+    bs[i].innerHTML=p==='–'?'–<small>'+R('nopr')+'</small>':p;
+  }
+}
+function renderNext(){
+  var k=(idx===items.length-1)?'resbtn':'next';
+  $('next').setAttribute('data-k',k);$('next').innerHTML=R(k);
+}
+function show(){
+  var it=items[idx];wrong=0;locked=false;fbState=null;
+  $('sent').innerHTML=sentHTML(it,'<span class="gap" id="gap">&nbsp;</span>');
+  var c=$('choices');c.innerHTML='';
+  CH.forEach(function(p){
+    var b=document.createElement('button');b.className='ch';
+    b.onclick=function(){pick(p,b)};
+    c.appendChild(b);
+  });
+  renderChoices();meta();renderFb();$('next').classList.add('hide');
+}
+function finish(){
+  locked=true;
+  var all=$('choices').querySelectorAll('button');
+  for(var i=0;i<all.length;i++)all[i].disabled=true;
+  renderNext();$('next').classList.remove('hide');$('next').focus();
+}
+function pick(p,btn){
+  if(locked)return;
+  var it=items[idx],gap=$('gap');
+  if(p===it.ans){
+    gap.textContent=p;gap.className='gap ok';fbState={t:'ok'};
+    if(wrong===0)firstTry++;
+    finish();
+  }else{
+    wrong++;
+    if(wrong===1)missed.push(it);
+    btn.classList.add('wrong');btn.disabled=true;
+    if(wrong>=2){gap.textContent=it.ans;gap.className='gap rev';fbState={t:'sol'};finish()}
+    else{gap.textContent=p;gap.className='gap bad';fbState={t:'tip',c:p}}
+  }
+  renderFb();meta();
+}
+$('next').onclick=function(){
+  if(idx<items.length-1){idx++;show()}else result();
+};
+function renderResult(){
+  $('rs').textContent=firstTry+' / '+items.length;
+  var k=missed.length?'rt1':'rt0';
+  $('rt').setAttribute('data-k',k);$('rt').innerHTML=R(k);
+}
+function result(){
+  resShown=true;
+  $('pr').classList.add('hide');$('res').classList.remove('hide');
+  renderResult();
+  var ul=$('rm');ul.innerHTML='';
+  missed.forEach(function(it){
+    var li=document.createElement('li');
+    li.innerHTML=sentHTML(it,'<b>'+it.ans+'</b>')+' <span style="color:#4d6361">('+it.v+')</span>';
+    ul.appendChild(li);
+  });
+  $('redo').classList[missed.length?'remove':'add']('hide');
+}
+$('again').onclick=function(){startRound(makeRound())};
+$('redo').onclick=function(){startRound(shuffle(missed))};
+$('back').onclick=function(){
+  $('res').classList.add('hide');$('e1').classList.remove('hide');
+  ['e1r','e2r','e1n','e2n'].forEach(function(id){$(id).classList.add('hide')});
+  QS.forEach(buildQuiz);
+};
+
+/* ---------- Sprache ---------- */
+function setLang(l){
+  lang=l;
+  document.documentElement.setAttribute('lang','de');
+  /* statische Texte und Quiz-Optionen/-Meldungen */
+  refreshStatic();
+  if(!$('pr').classList.contains('hide')){renderChoices();meta();renderFb();if(!$('next').classList.contains('hide'))renderNext()}
+  if(resShown)renderResult();
+}
+$('lang').onchange=function(){setLang(this.value)};
+refreshStatic();
+})();
+</script>
+</body>
+</html>
