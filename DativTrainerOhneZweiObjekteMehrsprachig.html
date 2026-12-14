@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dativ – Trainer (ein Objekt)</title>
+<meta name="claude:search" content="Ein Lerntrainer zum Dativ in einfachem Deutsch mit animierten Bildern, Übungen und Abschlusstest. Hilfen und Sprachvergleich gibt es auf Russisch, Ukrainisch, Englisch, Türkisch, Arabisch oder Rumänisch.">
+<style>
+*{box-sizing:border-box;border-radius:0}
+body{margin:0;background:#eef1f4;color:#17202a;font:18px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:12px}
+h1,h2,h3{font-family:inherit;line-height:1.25;margin:.2em 0 .5em}
+h1{font-size:1.5em}h2{font-size:1.3em}h3{font-size:1.05em}
+.box{background:#fff;border:2px solid #cfd6de;padding:14px;margin-bottom:12px}
+button{font:inherit;cursor:pointer;background:#fff;color:#17202a;border:2px solid #56626f;padding:10px 14px;margin:4px 6px 4px 0;min-height:48px}
+button.main{background:#17202a;border-color:#17202a;color:#fff}
+button:disabled{cursor:default}
+button.ok{background:#1d7a3a;border-color:#1d7a3a;color:#fff}
+button.no{background:#fff;border-color:#b3261e;color:#b3261e;text-decoration:line-through}
+.N{color:#0b5cad;font-weight:bold}.A{color:#b84a00;font-weight:bold}
+.bN{background:#dcebfb;border-bottom:3px solid #0b5cad;padding:0 4px}
+.bA{background:#ffe6d1;border-bottom:3px dashed #b84a00;padding:0 4px}
+.V{background:#e4e4e4;border-bottom:6px double #17202a;padding:0 4px;font-weight:bold}
+button.mN,button.mA{text-decoration-line:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+button.mN{text-decoration-style:solid}button.mA{text-decoration-style:dashed}
+.satz{font-size:1.25em;margin:8px 0;line-height:2}
+.big{font-size:1.4em}
+svg{display:block;width:100%;height:auto;max-height:230px}
+.fb{margin-top:8px;padding:10px;border-left:8px solid}
+.fb.g{background:#e3f4e8;border-color:#1d7a3a}.fb.f{background:#fdecea;border-color:#b3261e}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+td,th{border:1px solid #aab4be;padding:6px 4px;text-align:center}
+th{background:#f0f2f5}
+td.ch{background:#ffe6d1;animation:blink 1.6s ease-in-out 3}
+.bar{height:10px;background:#cfd6de;margin:6px 0 12px}.bar div{height:10px;background:#1d7a3a;transition:width .4s}
+.menu button{display:block;width:100%;text-align:left;margin:6px 0}
+.pics button{display:block;width:100%;padding:4px;margin:8px 0}
+.pics button.ok{background:#d5efdc;color:#17202a}.pics button.no{background:#fdecea;text-decoration:none}
+.anim{opacity:0;animation:auf .6s forwards}
+.d1{animation-delay:.3s}.d2{animation-delay:1.3s}.d3{animation-delay:2.4s}.d4{animation-delay:3.4s}
+.zug{stroke-dasharray:200;stroke-dashoffset:200;animation:zug 1s 1.2s forwards}
+.spitze{opacity:0;animation:auf .3s 2.1s forwards}
+.wipp{animation:wipp 1s ease-in-out 3}
+.flieg{display:inline-block;animation:flieg 1.2s 1s both}
+.tausch1{display:inline-block;animation:t1 5s ease-in-out infinite}
+@media (max-width:480px){body{font-size:17px}main{padding:6px}.box{padding:10px}table{font-size:13px}td,th{padding:5px 1px}}
+.sprung{animation:sprung 1.2s ease-in-out infinite}
+.trop{animation:trop 1.2s ease-in infinite}
+@keyframes sprung{0%,100%{transform:translateY(22px)}50%{transform:translateY(-12px)}}
+@keyframes trop{from{transform:translateY(0);opacity:1}to{transform:translateY(26px);opacity:0}}
+.ms{display:block;background:#f4f1e6;border-inline-start:4px solid #8a7f55;padding:4px 10px;margin:6px 0;font-weight:normal;font-size:16px;text-align:start;text-decoration:none}
+h2 .ms,h1 .ms{font-size:.75em}
+.ms p{margin:.4em 0}
+button .ms{background:none;border:0;padding:0;margin:2px 0 0;opacity:.85}
+button.vgl{border-style:dashed}
+.paar{border-top:2px solid #cfd6de;margin-top:10px;padding-top:4px}
+.satz.fremd{font-size:1.15em}
+.mark{color:#a3006b;font-weight:bold;animation:puls 1.4s ease-in-out 3}
+@keyframes puls{50%{opacity:.25}}
+.D{color:#16733a;font-weight:bold}
+.bD{background:#e0f2e5;border-bottom:4px dotted #16733a;padding:0 4px}
+button.mD{text-decoration-style:dotted}button.mD,button.mN{text-decoration-line:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.flieg.D{display:inline-block}
+.reise{animation:reise 2.6s 1s ease-in-out both}@keyframes reise{from{transform:translateX(-85px)}to{transform:translateX(70px)}}
+.fahr{animation:fahr 3s ease-out both}@keyframes fahr{from{transform:translateX(-90px)}to{transform:none}}
+.lauf{animation:lauf 3s ease-in-out both}@keyframes lauf{from{transform:none}to{transform:translateX(140px)}}
+.hilf{animation:hilf 2s 1s ease-in-out both}@keyframes hilf{from{transform:none}to{transform:translate(-140px,40px)}}
+.zitter{animation:zitter .18s linear infinite}@keyframes zitter{50%{transform:translateX(4px)}}
+@keyframes auf{from{opacity:0}to{opacity:1}}
+@keyframes zug{to{stroke-dashoffset:0}}
+@keyframes wipp{50%{transform:translateY(-8px)}}
+@keyframes flieg{from{opacity:0;transform:translate(60px,-30px) scale(2)}to{opacity:1;transform:none}}
+@keyframes blink{50%{background:#ffb070}}
+@keyframes t1{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript>Bitte JavaScript einschalten.</noscript>
+<script>
+"use strict";
+/* ---------- Bilder ---------- */
+var K='stroke="#17202a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+function mensch(f,haar){return '<g '+K+'>'+(haar?'<path d="M-20 -30 Q-22 -62 0 -60 Q22 -62 20 -30 Z" fill="#7a4a24"/>':'')+'<circle cx="0" cy="-40" r="15" fill="#f1c7a0"/><path d="M-18 -22 L18 -22 L'+(haar?'26 22 L-26 22':'15 20 L-15 20')+' Z" fill="'+f+'"/><path d="M-9 22 L-11 46 M9 22 L11 46" fill="none"/><path d="M-5 -42 h1 M5 -42 h1 M-5 -34 q5 4 10 0" fill="none"/></g>';}
+var B={
+mann:function(){return mensch('#5b8c5a',false);},
+frau:function(){return mensch('#8a5bb0',true);},
+koch:function(){return '<g transform="translate(0 8) scale(.82)" '+K+'><path d="M-9 22 L-11 46 M9 22 L11 46" fill="none"/><path d="M-18 -22 H18 L17 24 H-17 Z" fill="#fff"/><path d="M-6 -12 h.5 M6 -12 h.5 M-6 0 h.5 M6 0 h.5 M-6 12 h.5 M6 12 h.5" stroke-width="5"/><circle cx="0" cy="-40" r="15" fill="#f1c7a0"/><path d="M-5 -42 h1 M5 -42 h1 M-5 -34 q5 4 10 0" fill="none"/><path d="M-13 -50 V-62 C-30 -64 -24 -86 -9 -79 C-6 -92 8 -92 10 -79 C25 -86 30 -64 13 -62 V-50 Z" fill="#fff"/><path d="M18 -14 L34 -4" fill="none"/><path d="M34 -4 L42 -26" stroke="#8a5a2b" stroke-width="5"/><ellipse cx="45" cy="-33" rx="7" ry="10" fill="#c08a50"/><path d="M-18 -14 L-30 6" fill="none"/><path d="M-60 8 H-28 V26 Q-28 32 -34 32 H-54 Q-60 32 -60 26 Z M-64 8 H-24" fill="#9aa4ae"/></g>';},
+kind:function(){return '<g transform="translate(0 12) scale(.72)">'+mensch('#e0b02e',false)+'</g>';},
+hund:function(){return '<g '+K+' fill="#b9824f"><path d="M-30 6 Q-44 -6 -38 -18" fill="none"/><rect x="-32" y="0" width="46" height="24"/><path d="M-26 24 v18 M6 24 v18" fill="none"/><circle cx="24" cy="-6" r="17"/><path d="M13 -18 l-7 18 l12 -6 Z" fill="#7a4a24"/><circle cx="29" cy="-10" r="2" fill="#17202a"/><circle cx="40" cy="-2" r="4" fill="#17202a"/></g>';},
+katze:function(){return '<g '+K+' fill="#9aa4ae"><path d="M-22 30 Q-44 26 -34 2" fill="none"/><ellipse cx="0" cy="24" rx="23" ry="18"/><circle cx="10" cy="-4" r="17"/><path d="M-4 -14 l-1 -18 l13 11 Z M14 -21 l13 -11 l-1 19 Z"/><path d="M4 -6 h2 M16 -6 h2 M8 3 q3 3 6 0 M24 0 l13 -3 M24 4 l13 3" fill="none"/></g>';},
+apfel:function(){return '<g '+K+'><path d="M0 4 C-34 -18 -40 44 -8 40 Q0 36 8 40 C40 44 34 -18 0 4 Z" fill="#d93a30"/><path d="M0 4 q0 -14 8 -20" fill="none"/><path d="M4 -6 q14 -14 22 -3 q-12 9 -22 3" fill="#4d9b3a"/></g>';},
+ball:function(){return '<g '+K+' fill="#fff"><circle cx="0" cy="18" r="25"/><path d="M0 6 l12 9 l-5 14 h-14 l-5 -14 Z" fill="#17202a"/><path d="M0 6 v-13 M12 15 l12 -5 M7 29 l8 11 M-7 29 l-8 11 M-12 15 l-12 -5" fill="none"/></g>';},
+buch:function(){return '<g '+K+' fill="#fff"><path d="M0 -4 Q-18 -16 -36 -6 V36 Q-18 26 0 38 Q18 26 36 36 V-6 Q18 -16 0 -4 Z"/><path d="M0 -4 V38 M-27 4 q9 -4 18 2 M-27 16 q9 -4 18 2 M9 6 q9 -6 18 -2 M9 18 q9 -6 18 -2" fill="none"/></g>';},
+auto:function(){return '<g '+K+'><path d="M-40 28 V6 H-24 L-12 -14 H20 L32 6 H40 V28 Z" fill="#2f7fd0"/><path d="M-10 -8 H3 V6 H-18 Z M9 -8 H17 L25 6 H9 Z" fill="#fff"/><circle cx="-22" cy="30" r="10" fill="#444"/><circle cx="22" cy="30" r="10" fill="#444"/></g>';},
+kaffee:function(){return '<g '+K+' fill="#fff"><path d="M-22 4 H18 V30 Q18 42 6 42 H-10 Q-22 42 -22 30 Z"/><path d="M18 12 q18 0 12 14 q-4 8 -12 6" fill="none"/><path d="M-12 -4 q-8 -9 0 -18 M4 -4 q-8 -9 0 -18" fill="none"/></g>';}
+};
+function fig(n,x,cls){return '<g transform="translate('+x+' 80)"><g class="'+(cls||'')+'">'+B[n]()+'</g></g>';}
+function txt(x,y,t,c,cls,mk){return '<g class="'+(cls||'')+'"><text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="17" font-weight="bold" fill="'+c+'"'+(mk?' data-m="'+mk+'"':'')+'>'+t+'</text></g>';}
+/* N = einfach, A = gestrichelt, D = gepunktet, V = doppelt unterstrichen */
+function unter(){
+ var l=document.querySelectorAll('text[data-m]');
+ for(var i=0;i<l.length;i++){
+  var t=l[i],m=t.getAttribute('data-m'),b=t.getBBox(),y=(+t.getAttribute('y'))+4;
+  var strich=function(yy){var e=document.createElementNS('http://www.w3.org/2000/svg','line');e.setAttribute('x1',b.x);e.setAttribute('x2',b.x+b.width);e.setAttribute('y1',yy);e.setAttribute('y2',yy);e.setAttribute('stroke',t.getAttribute('fill'));e.setAttribute('stroke-width',m==='V'?1.5:2.5);if(m==='A')e.setAttribute('stroke-dasharray','6 4');if(m==='D'){e.setAttribute('stroke-dasharray','0.1 6');e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-width',3.5);}t.parentNode.appendChild(e);};
+  if(m==='V'){strich(y-1);strich(y+3);}else strich(y);
+  t.removeAttribute('data-m');
+ }
+}
+function springt(){return '<svg viewBox="0 0 360 190" role="img" aria-label="Das Kind springt"><path d="M110 148 H250" '+K+'/><g class="sprung"><g '+K+'><path d="M168 62 L146 36 M192 62 L214 36" fill="none"/><path d="M168 56 H192 L196 92 H164 Z" fill="#e0b02e"/><path d="M171 92 L154 106 L166 119 M189 92 L206 106 L194 119" fill="none"/><circle cx="180" cy="39" r="15" fill="#f1c7a0"/><path d="M175 36 h1 M185 36 h1 M173 43 q7 8 14 0" fill="none"/></g></g><path d="M150 130 v12 M180 130 v13 M210 130 v12" stroke="#56626f" stroke-width="3" stroke-linecap="round"/>'+txt(180,174,'das Kind','#17202a')+'</svg>';}
+function weint(){
+ var t=function(x,y){return '<path d="M'+x+' '+y+' q-9 13 0 16 q9 -3 0 -16 Z" fill="#4aa3f0" stroke="#0b5cad" stroke-width="1.5"/>';};
+ return '<svg viewBox="0 0 360 180" role="img" aria-label="Ein Kind weint"><g '+K+'><path d="M164 82 H196 L200 122 H160 Z" fill="#e0b02e"/><path d="M171 122 L169 144 M189 122 L191 144" fill="none"/><circle cx="180" cy="48" r="32" fill="#f1c7a0"/><path d="M162 33 l12 -6 M198 33 l-12 -6" fill="none"/><path d="M161 43 q7 -7 14 0 M185 43 q7 -7 14 0" fill="none"/><path d="M168 70 Q180 50 192 70 Q180 64 168 70 Z" fill="#7a2a2a"/></g>'+t(165,47)+t(195,47)+'<g class="trop">'+t(153,62)+t(207,62)+'</g>'+txt(180,170,'?','#17202a')+'</svg>';}
+function schlaeft(){return einzel('katze','Katze').replace('</svg>','<g stroke="#9aa4ae" stroke-width="7"><path d="M184 76 h12 M196 76 h12"/></g><g '+K+' stroke-width="2" fill="none"><path d="M183 75 q5 5 10 0 M197 75 q5 5 10 0"/></g>'+txt(222,58,'z','#17202a','anim d1')+txt(238,42,'Z','#17202a','anim d2')+txt(258,24,'Z','#17202a','anim d3')+'</svg>');}
+function morgen(){return einzel('kaffee','jeden Morgen').replace('fill="#17202a">jeden','fill="#b84a00" data-m="A">jeden').replace('</svg>','<path d="M236 112 H324" '+K+'/><path d="M256 112 a24 24 0 0 1 48 0 Z" fill="#f5c518" '+K+'/><path d="M280 76 V64 M250 88 l-9 -9 M310 88 l9 -9 M240 104 l-11 -3 M320 104 l11 -3" '+K+'/></svg>');}
+function bellt(){return einzel('hund','?').replace('</svg>',txt(288,50,'Wau! Wau!','#17202a','anim d1')+'</svg>');}
+/* a = wer handelt, o = was/wen; rechtsHandelt = Handelnder steht rechts */
+function szene(a,o,verb,la,lo,rechtsHandelt){
+ var xa=rechtsHandelt?290:70,xo=rechtsHandelt?70:290,v=rechtsHandelt?-1:1;
+ var s='<svg viewBox="0 0 360 190" role="img" aria-label="'+(la||a)+' '+verb+' '+(lo||o)+'">';
+ s+=fig(a,xa,'wipp')+fig(o,xo);
+ s+='<line class="zug" x1="'+(180-55*v)+'" y1="85" x2="'+(180+45*v)+'" y2="85" stroke="#17202a" stroke-width="5"/>';
+ s+='<polygon class="spitze" points="'+(180+60*v)+',85 '+(180+42*v)+',74 '+(180+42*v)+',96" fill="#17202a"/>';
+ s+=txt(180,70,verb,'#17202a','anim d2','V');
+ if(la){s+=txt(xa,150,la,'#0b5cad','anim d1','N')+txt(xa,172,'Wer?','#0b5cad','anim d1');}
+ if(lo){s+=txt(xo,150,lo,'#b84a00','anim d3','A')+txt(xo,172,'Wen? / Was?','#b84a00','anim d3');}
+ return s+'</svg>';
+}
+function einzel(n,l){return '<svg viewBox="0 0 360 180" role="img" aria-label="'+l+'">'+fig(n,180,'wipp')+txt(180,155,l,'#17202a','anim d2')+'</svg>';}
+function gleich(a,b,l,r,m){return '<svg viewBox="0 0 360 180" role="img" aria-label="'+l+' '+m+' '+r+'">'+fig(a,70)+fig(b,290,'wipp')+txt(180,80,m,'#17202a','anim d2','V')+txt(180,108,'=','#17202a','anim d2 big')+txt(70,160,l,'#0b5cad','anim d1','N')+txt(290,160,r,'#0b5cad','anim d3','N')+'</svg>';}
+/* ---------- Dativ: Bilder ---------- */
+var N=function(t){return '<span class="bN">'+t+'</span>';},A=function(t){return '<span class="bA">'+t+'</span>';},V=function(t){return '<span class="V">'+t+'</span>';},Dt=function(t){return '<span class="bD">'+t+'</span>';};
+function satz(t,d){return '<div class="satz anim '+(d||'')+'">'+t+'</div>';}
+function m(q,o,why,pic){return {t:'mc',q:q,o:o,why:why,pic:pic};}
+function tp(q,parts,a,why){return {t:'tap',q:q,o:parts,a:a,why:why};}
+function bd(q,p1,p2,why){return {t:'bild',q:q,o:[p1,p2],why:why};}
+var WER='Tippe an: <b>Wer</b> macht etwas?',WEM='Tippe an: <b>Wem?</b> (Dativ)';
+function svg(label,i){return '<svg viewBox="0 0 360 190" role="img" aria-label="'+label+'">'+i+'</svg>';}
+function at(x,y,i,sc,cls){return '<g transform="translate('+x+' '+y+')'+(sc?' scale('+sc+')':'')+'"><g class="'+(cls||'')+'">'+i+'</g></g>';}
+var DING={
+ball:function(){return '<g transform="translate(0 -18)">'+B.ball()+'</g>';},
+buch:function(){return '<g transform="translate(0 -18)">'+B.buch()+'</g>';},
+blume:function(){return '<g '+K+'><path d="M0 0 V34 M0 20 q14 -12 16 0 q-10 8 -16 0" fill="#4d9b3a"/><g fill="#e8588a"><circle cx="0" cy="-22" r="9"/><circle cx="14" cy="-10" r="9"/><circle cx="9" cy="6" r="9"/><circle cx="-9" cy="6" r="9"/><circle cx="-14" cy="-10" r="9"/></g><circle cx="0" cy="-6" r="9" fill="#f5c518"/></g>';},
+brief:function(){return '<g '+K+' fill="#fff"><path d="M-30 -18 H30 V20 H-30 Z"/><path d="M-30 -18 L0 4 L30 -18" fill="none"/></g>';},
+geschenk:function(){return '<g '+K+'><path d="M-24 -10 H24 V28 H-24 Z" fill="#d93a30"/><path d="M-28 -18 H28 V-8 H-28 Z" fill="#d93a30"/><path d="M-5 -18 H5 V28 H-5 Z" fill="#f5c518"/><path d="M0 -18 q-22 -22 -18 -4 q4 8 18 4 q22 -22 18 -4 q-4 8 -18 4" fill="#f5c518"/></g>';}
+};
+/* Geben: die Sache wandert von der Person links zur Person rechts */
+function gabe(a,ding,e,verb,la,le,lo){
+ var s=fig(a,50)+fig(e,310)+'<g transform="translate(180 82)"><g class="reise">'+DING[ding]()+'</g></g>';
+ s+='<line class="zug" x1="105" y1="120" x2="245" y2="120" stroke="#17202a" stroke-width="4"/><polygon class="spitze" points="258,120 241,111 241,129" fill="#17202a"/>';
+ s+=txt(180,35,verb,'#17202a','anim d2','V');
+ if(la)s+=txt(50,150,la,'#0b5cad','anim d1','N')+txt(50,172,'Wer?','#0b5cad','anim d1');
+ if(le)s+=txt(310,150,le,'#16733a','anim d3','D')+txt(310,172,'Wem?','#16733a','anim d3');
+ if(lo)s+=txt(180,150,lo,'#b84a00','anim d4','A')+txt(180,172,'Was?','#b84a00','anim d4');
+ return svg(verb,s);
+}
+function herz(x,y){return '<g transform="translate('+x+' '+y+')"><path class="wipp" d="M0 8 C-18 -6 -12 -20 0 -9 C12 -20 18 -6 0 8 Z" fill="#d93a30" '+K+'/></g>';}
+function blase(x,y,t,px){var w=t.length*9+22;return '<g class="anim d1"><path d="M'+(x-w/2)+' '+y+' H'+(x+w/2)+' v34 H'+(x-w/2)+' Z'+(px?' M'+x+' '+(y+34)+' L'+px+' '+(y+50):'')+'" fill="#fff" '+K+'/>'+txt(x,y+23,t,'#17202a')+'</g>';}
+var tisch='<g '+K+' fill="#c9995f"><path d="M110 92 H250 V104 H110 Z"/><path d="M122 104 V160 M238 104 V160" fill="none" stroke-width="7"/></g>';
+var TXT={auf:[180,48],unter:[180,120],neben:[285,115],ueber:[180,18]};
+function ort(p){var q=TXT[p];return svg('Der Ball ist '+p+' dem Tisch',tisch+'<g transform="translate('+q[0]+' '+q[1]+')"><g class="wipp">'+B.ball()+'</g></g>'+'<path d="M60 162 H320" '+K+'/>');}
+function kiste(){return svg('Der Ball ist in der Kiste','<g '+K+'><path d="M125 92 H235 L225 70 H135 Z" fill="#8a5a2b"/></g><g transform="translate(180 62) scale(1)"><g class="wipp">'+B.ball()+'</g></g><g '+K+' fill="#c9995f"><path d="M125 92 H235 V160 H125 Z"/><path d="M125 92 L100 76 L112 66 L136 72 M235 92 L260 76 L248 66 L224 72" fill="#e0b57e"/></g><path d="M60 162 H300" '+K+'/>');}
+function mitBus(){return svg('Die Frau fährt mit dem Bus','<g class="fahr"><g '+K+'><path d="M90 50 H270 V140 H90 Z" fill="#f5c518"/><path d="M104 64 H150 V104 H104 Z M160 64 H206 V104 H160 Z M216 64 H258 V104 H216 Z" fill="#fff"/><circle cx="125" cy="142" r="16" fill="#444"/><circle cx="235" cy="142" r="16" fill="#444"/></g><g transform="translate(183 104) scale(.62)">'+B.frau()+'</g><path d="M160 104 H206 V139 H160 Z" fill="#f5c518"/></g><path d="M40 160 H330" '+K+'/>');}
+var haus='<g '+K+'><path d="M230 80 L280 40 L330 80 Z" fill="#d93a30"/><path d="M240 80 H320 V160 H240 Z" fill="#fff"/><path d="M265 160 V115 H295 V160" fill="#8a5a2b"/></g>';
+function zumArzt(){return svg('Der Mann geht zum Arzt',haus+'<path d="M272 88 h16 v8 h8 v10 h-8 v8 h-16 v-8 h-8 v-10 h8 Z" fill="#d93a30"/>'+'<g class="lauf">'+fig('mann',60)+'</g><path d="M40 162 H340" '+K+'/>');}
+function helfen(){var k=function(x,y){return '<path d="M'+x+' '+y+' h34 v30 h-34 Z" fill="#c9995f" '+K+'/>';};
+ return svg('Die Frau hilft dem Mann',fig('frau',80)+fig('mann',290)+k(238,88)+k(238,58)+'<g class="hilf">'+k(238,28)+'</g>'+txt(80,170,'die Frau','#0b5cad','anim d1','N')+txt(280,170,'dem Mann','#16733a','anim d2','D')+txt(175,30,'hilft','#17202a','anim d1','V'));}
+function gefaellt(){return svg('Die Blume gefällt der Frau',fig('frau',100)+at(260,84,DING.blume(),1.3)+herz(100,14)+txt(260,170,'die Blume','#0b5cad','anim d1','N')+txt(100,170,'der Frau','#16733a','anim d2','D')+txt(180,40,'gefällt','#17202a','anim d1','V'));}
+function danke(){return svg('Das Kind dankt dem Mann',fig('kind',90)+fig('mann',270)+at(135,100,DING.geschenk(),.7)+blase(120,2,'Danke!',98)+txt(90,160,'das Kind','#0b5cad','anim d1','N')+txt(270,160,'dem Mann','#16733a','anim d2','D')+txt(200,70,'dankt','#17202a','anim d1','V'));}
+function kalt(){var f=function(x,y){return '<path d="M'+x+' '+(y-10)+' v20 M'+(x-9)+' '+(y-5)+' l18 10 M'+(x-9)+' '+(y+5)+' l18 -10" stroke="#2f7fd0" stroke-width="3"/>';};
+ return svg('Mir ist kalt','<g class="zitter"><g transform="translate(180 92)"><g '+K+'><path d="M-9 22 L-11 46 M9 22 L11 46" fill="none"/><path d="M-18 -22 H18 L15 20 H-15 Z" fill="#8fc3ea"/><path d="M-18 -12 L8 6 M18 -12 L-8 6" fill="none" stroke-width="6"/><circle cx="0" cy="-42" r="18" fill="#cfe3f5"/><path d="M-9 -47 h4 M5 -47 h4 M-9 -34 l4 -3 l4 3 l4 -3 l4 3" fill="none"/></g></g></g>'+f(80,50)+f(280,70)+f(110,120)+f(250,30)+blase(268,100,'Brrr!'));}
+function kopfweh(){return svg('Dem Mann tut der Kopf weh','<g transform="translate(180 92)"><g '+K+'><path d="M-9 22 L-11 46 M9 22 L11 46" fill="none"/><path d="M-18 -22 H18 L15 20 H-15 Z" fill="#5b8c5a"/><path d="M-18 -14 L-30 -30 L-18 -46 M18 -14 L30 -30 L18 -46" fill="none"/><circle cx="0" cy="-42" r="18" fill="#f1c7a0"/><path d="M-10 -50 l7 4 M10 -50 l-7 4 M-9 -43 l5 1 M9 -43 l-5 1 M-7 -32 q7 -7 14 0" fill="none"/></g></g><g class="wipp" stroke="#d93a30" stroke-width="4" fill="none"><path d="M146 30 l-14 -8 M214 30 l14 -8 M180 22 v-14"/></g>'+blase(285,30,'Aua!'));}
+/* ---------- Lernschritte ---------- */
+var S=[
+{id:'wem',titel:'Wem? – der Dativ',info:function(){return '<p>Nach manchen Verben steht die Person im <span class="D">Dativ</span>. Die Frage ist: <b>Wem?</b></p>'+helfen()+satz(N('Die Frau')+' '+V('hilft')+' '+Dt('dem Mann')+'.','d2')+'<p>1. <b>Wer</b> hilft? → '+N('die Frau')+'<br>2. <b>Wem</b> hilft sie? → '+Dt('dem Mann')+'</p>';},
+ex:[tp(WEM,['Die Frau','hilft','dem Mann','.'],2,'Wem hilft sie? Dem Mann.'),
+ tp(WEM,['Das Kind','dankt','der Frau','.'],2,'Wem dankt das Kind? Der Frau.'),
+ tp(WER,['Dem Kind','hilft','der Vater','.'],2,'Wer hilft? Der Vater.'),
+ tp(WEM,['Dem Mann','gehört','das Auto','.'],0,'Wem gehört das Auto? Dem Mann. Der Dativ kann am Anfang stehen.'),
+ m('„Der Sohn hilft der Mutter.“ Wem hilft er?',['der Mutter','der Sohn'],'Wem? → der Mutter.')]},
+{id:'artikel',titel:'Die Artikel im Dativ',info:function(){return '<p>Im <span class="D">Dativ</span> ändern sich <b>alle</b> Artikel.</p><p class="satz big">der → de<span class="flieg D">m</span><br>das → de<span class="flieg D">m</span><br>die → de<span class="flieg D">r</span><br>die (Plural) → de<span class="flieg D">n</span> + <span class="flieg D">-n</span></p><table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr><tr><th><span class="N">Nom.</span></th><td>der / ein</td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr><tr><th><span class="D">Dat.</span></th><td class="ch">dem / einem</td><td class="ch">der / einer</td><td class="ch">dem / einem</td><td class="ch">den / – + n</td></tr></table><p>Auch so: kein<b>em</b>, kein<b>er</b>, mein<b>em</b>, mein<b>er</b>.</p><p>Plural: die Kinder → mit '+Dt('den Kindern')+'.</p>';},
+ex:[m('Ich helfe ___ Mann.',['dem','der','den'],'der Mann → dem Mann.'),
+ m('Er dankt ___ Frau.',['der','die','dem'],'die Frau → der Frau.'),
+ m('Das Spielzeug gehört ___ Kind.',['dem','das','der'],'das Kind → dem Kind.'),
+ m('Sie gratuliert ___ Freunden.',['den','die','dem'],'Plural: den Freunden.'),
+ m('Er hilft ___ Schwester.',['seiner','seinem','seine'],'die Schwester → seiner Schwester.'),
+ m('Ich spiele mit den ___.',['Kindern','Kinder'],'Dativ Plural: Nomen + n.')]},
+{id:'pron',titel:'Pronomen: ich – mir',info:function(){return '<table><tr><th><span class="N">Nom.</span></th><th><span class="D">Dat.</span></th></tr><tr><td>ich</td><td class="ch">mir</td></tr><tr><td>du</td><td class="ch">dir</td></tr><tr><td>er</td><td class="ch">ihm</td></tr><tr><td>sie</td><td class="ch">ihr</td></tr><tr><td>es</td><td class="ch">ihm</td></tr><tr><td>wir</td><td class="ch">uns</td></tr><tr><td>ihr</td><td class="ch">euch</td></tr><tr><td>sie / Sie</td><td class="ch">ihnen / Ihnen</td></tr></table>'+gefaellt().replace('der Frau','ihr')+satz(N('Die Blume')+' '+V('gefällt')+' '+Dt('ihr')+'.','d2');},
+ex:[m('Meine Tasche ist schwer. Hilf ___ bitte.',['mir','mich','ich'],'Wem? mir.'),
+ m('Peter hat Geburtstag. Ich gratuliere ___.',['ihm','ihn','ihr'],'Peter → ihm.'),
+ m('Anna hat eine Frage. Ich antworte ___.',['ihr','sie','ihm'],'Anna → ihr.'),
+ m('Die Musik ist schön. Sie gefällt ___.',['uns','wir'],'wir → uns.'),
+ m('Frau Weber, ich danke ___.',['Ihnen','Sie','Ihr'],'Sie → Ihnen.')]},
+{id:'verben',titel:'Verben nur mit Dativ',info:function(){return '<p>Nach diesen Verben steht der <span class="D">Dativ</span>:</p><p class="satz"><b>helfen · danken · gefallen · gehören · passen · schmecken · antworten · gratulieren</b></p>'+helfen()+satz(N('Die Frau')+' '+V('hilft')+' '+Dt('dem Mann')+'.')+gefaellt()+satz(N('Die Blume')+' '+V('gefällt')+' '+Dt('der Frau')+'.')+danke()+satz(N('Das Kind')+' '+V('dankt')+' '+Dt('dem Mann')+'.');},
+ex:[m('Ich helfe ___.',['dir','dich','du'],'helfen + Dativ.'),
+ m('Das Auto gehört ___ Vater.',['meinem','meinen','mein'],'gehören + Dativ.'),
+ m('Die Jacke passt ___ nicht.',['mir','mich'],'passen + Dativ.'),
+ m('Der Kuchen schmeckt ___ Kindern.',['den','die'],'schmecken + Dativ.'),
+ m('Wir gratulieren ___ Kollegin.',['der','die'],'gratulieren + Dativ.'),
+ m('Antworte ___ Lehrer, bitte!',['dem','den'],'antworten + Dativ.'),
+ m('Die Schuhe gefallen ___.',['ihm','ihn'],'gefallen + Dativ. „Die Schuhe“ ist das Subjekt.')]},
+{id:'mit',titel:'Dativ nach Präpositionen',info:function(){return '<p>Nach diesen Wörtern steht <b>immer</b> der <span class="D">Dativ</span>:</p><p class="satz"><b>aus · bei · mit · nach · seit · von · zu</b></p>'+mitBus()+satz(N('Die Frau')+' '+V('fährt')+' '+Dt('mit dem Bus')+'.')+zumArzt()+satz(N('Der Mann')+' '+V('geht')+' '+Dt('zum Arzt')+'.')+'<p>Kurz:<br>bei dem → <b>beim</b><br>von dem → <b>vom</b><br>zu dem → <b>zum</b><br>zu der → <b>zur</b></p>';},
+ex:[m('Ich fahre mit ___ Zug.',['dem','den','der'],'mit + Dativ.'),
+ m('Sie kommt aus ___ Schule.',['der','die','dem'],'aus + Dativ: die Schule → der Schule.'),
+ m('Er wohnt bei ___ Eltern.',['seinen','seine','seiner'],'bei + Dativ Plural.'),
+ m('Wir gehen ___ Bahnhof.',['zum','zur','zu'],'zu dem Bahnhof → zum.'),
+ m('Seit ___ Jahr lerne ich Deutsch.',['einem','ein','einen'],'seit + Dativ.'),
+ m('Ich komme gerade von ___ Arbeit.',['der','die','dem'],'von + Dativ.')]},
+{id:'wo',titel:'Wo? → Dativ',info:function(){return '<p><b>Wo</b> ist etwas? Dann steht nach <b>in, an, auf, unter, über, vor, hinter, neben, zwischen</b> der <span class="D">Dativ</span>.</p>'+ort('auf')+satz(N('Der Ball')+' '+V('ist')+' '+Dt('auf dem Tisch')+'.')+ort('unter')+satz(N('Der Ball')+' '+V('liegt')+' '+Dt('unter dem Tisch')+'.')+kiste()+satz(N('Der Ball')+' '+V('ist')+' '+Dt('in der Kiste')+'.')+'<p>in dem → <b>im</b> · an dem → <b>am</b></p><p><b>Wohin?</b> (Bewegung zu einem Ziel) → Akkusativ: '+N('Ich')+' '+V('lege')+' '+A('den Ball')+' '+A('auf den Tisch')+'.</p>';},
+ex:[bd('Der Ball ist unter dem Tisch.',ort('unter'),ort('auf'),'unter = unten.'),
+ bd('Der Ball liegt neben dem Tisch.',ort('neben'),ort('unter'),'neben = an der Seite.'),
+ m('Der Ball ist ___ dem Tisch.',['auf','unter','neben'],'Der Ball ist oben auf dem Tisch.',ort('auf')),
+ m('Das Buch liegt auf ___ Tisch.',['dem','den'],'Wo? → Dativ.'),
+ m('Die Kinder sind in ___ Schule.',['der','die'],'Wo? → Dativ: in der Schule.'),
+ m('Ich bin ___ Kino.',['im','in die','ins'],'Wo? in dem → im.')]},
+{id:'zeit',titel:'Dativ bei der Zeit',info:function(){return '<p>Nach <b>an, in, vor, nach, seit</b> steht bei der Zeit der <span class="D">Dativ</span>. Frage: <b>Wann? Seit wann?</b></p><table><tr><td>'+Dt('am Montag')+'</td><td>Tag</td></tr><tr><td>'+Dt('im Juli')+'</td><td>Monat</td></tr><tr><td>'+Dt('vor einer Woche')+'</td><td>früher</td></tr><tr><td>'+Dt('nach dem Essen')+'</td><td>später</td></tr><tr><td>'+Dt('seit einem Jahr')+'</td><td>bis jetzt</td></tr></table>';},
+ex:[m('___ Freitag habe ich frei.',['Am','Im','Um'],'Tag → am.'),
+ m('___ August fahren wir weg.',['Im','Am','Um'],'Monat → im.'),
+ m('Vor ___ Woche war ich krank.',['einer','eine','einem'],'die Woche → einer Woche.'),
+ m('Nach ___ Kurs gehe ich nach Hause.',['dem','den','der'],'der Kurs → dem Kurs.'),
+ m('Seit ___ Monat wohne ich hier.',['einem','einen','einer'],'der Monat → einem Monat.')]},
+{id:'gefuehl',titel:'Mir ist kalt',info:function(){return '<p>Bei Gefühlen im Körper steht die Person oft im <span class="D">Dativ</span>.</p>'+kalt()+satz(Dt('Mir')+' '+V('ist')+' kalt.')+kopfweh()+satz(Dt('Dem Mann')+' '+V('tut')+' '+N('der Kopf')+' weh.')+'<p>Auch so: '+Dt('Mir')+' '+V('ist')+' warm. · Wie '+V('geht')+' es '+Dt('dir')+'?</p>';},
+ex:[m('___ ist kalt.',['Mir','Ich','Mich'],'Mir ist kalt.',kalt()),
+ m('Wie geht es ___?',['Ihnen','Sie'],'Wie geht es Ihnen?'),
+ m('___ tut der Kopf weh.',['Ihm','Er','Ihn'],'Wem tut der Kopf weh? Ihm.',kopfweh()),
+ m('Ist ___ warm?',['dir','du','dich'],'Ist dir warm?')]},
+{id:'blick',titel:'Alles auf einen Blick',info:function(){return '<table><tr><th><span class="D">Dativ</span></th></tr><tr><td>Wem?</td></tr><tr><td>helfen, danken, gefallen, gehören …</td></tr><tr><td>aus, bei, mit, nach, seit, von, zu</td></tr><tr><td>Wo? in, an, auf, unter …</td></tr><tr><td>Zeit: am, im, vor, nach, seit</td></tr><tr><td>Mir ist kalt.</td></tr><tr><td class="ch">dem, der, dem, den + n</td></tr></table><p>Jetzt kommt der <b>Abschlusstest</b>.</p>';},ex:[]}
+];
+var TEST=[
+[tp(WEM,['Die Schülerin','antwortet','dem Lehrer','.'],2,'Wem antwortet sie? Dem Lehrer.'),'wem'],
+[m('Ich danke ___ Frau.',['der','die','dem'],'die Frau → der Frau.'),'artikel'],
+[m('Er spricht mit den ___.',['Nachbarn','Nachbar'],'Dativ Plural: -n.'),'artikel'],
+[m('Kannst du ___ helfen? Ich bin allein.',['mir','mich'],'helfen + Dativ.'),'pron'],
+[m('Sie gratuliert ___ Vater.',['ihrem','ihren','ihr'],'Wem? ihrem Vater.'),'verben'],
+[m('Das Fahrrad gehört ___ Jungen.',['dem','den'],'gehören + Dativ.'),'verben'],
+[m('Ich fahre ___ dem Bus.',['mit','für','ohne'],'mit + Dativ. für und ohne brauchen den Akkusativ.'),'mit'],
+[m('Sie geht ___ Ärztin.',['zur','zum'],'zu der → zur.'),'mit'],
+[bd('Der Ball ist über dem Tisch.',ort('ueber'),ort('unter'),'über = oben, ohne Kontakt.'),'wo'],
+[m('Die Lampe hängt über ___ Tisch.',['dem','den'],'Wo? → Dativ.'),'wo'],
+[m('___ Mittwoch beginnt der Kurs.',['Am','Im'],'Tag → am.'),'zeit'],
+[m('___ ist heute nicht gut.',['Mir','Ich'],'Mir ist nicht gut.'),'gefuehl']
+];
+var L={};
+var D=function(t){return "<bdi>"+t+"</bdi>";};
+L.ru={name:"Русский",ui:{intro:'Учись шаг за шагом: смотри, понимай, тренируйся.',menu:'Содержание',test:'Итоговый тест',ueben:'Тренироваться',nochmalA:'Повторить анимацию',geschafft:'Готово!',ersten:'Столько ответов верны с первой попытки.',tipp:'Совет: прочитай объяснение ещё раз.',naechster:'Следующий шаг',erklaerung:'Посмотреть объяснение',ergebnis:'Результат',wiederhole:'Повтори эти шаги:',super:'Отлично! Всё верно.',nochmalT:'Пройти тест ещё раз',nochmal:'Ещё раз',richtig:'Правильно!',falsch:'Пока нет.',weiter:'Дальше',
+luecke:'Выбери правильное слово.',wer:'Нажми: <b>кто или что</b> это делает или является таким? (номинатив)',was:'Нажми: <b>кого или что?</b> (аккузатив)',bild:'Какая картинка подходит?',verbnom:'После какого глагола нужен номинатив?',fall:'Какой это падеж?',handelt:'Кто здесь действует?'},
+titel:{"wem": "Кому? – датив", "artikel": "Артикли в дативе", "pron": "Местоимения: ich – mir", "verben": "Глаголы только с дативом", "mit": "Датив после предлогов", "wo": "Где? → датив", "zeit": "Датив и время", "gefuehl": "Мне холодно", "blick": "Всё коротко"},
+info:{"wem": "<p>После некоторых глаголов человек стоит в <b>дативе</b> (дательный падеж). Вопрос: <b>кому?</b></p>", "artikel": "<p>В дативе меняются <b>все</b> артикли: dem, der, dem, den. Во мн. числе ещё <b>-n</b> у слова.</p>", "pron": "<p>У местоимений есть свои формы: мне = mir, тебе = dir, ему = ihm, ей = ihr.</p>", "verben": "<p>После этих глаголов стоит только датив.</p>", "mit": "<p>После aus, bei, mit, nach, seit, von, zu <b>всегда</b> датив.</p>", "wo": "<p>На вопрос <b>где?</b> – датив. На вопрос <b>куда?</b> – аккузатив.</p>", "zeit": "<p>Время с an, in, vor, nach, seit: датив.</p>", "gefuehl": "<p>Когда речь о самочувствии, человек часто стоит в дативе.</p>", "blick": "<p>Коротко всё о дативе.</p>"},
+r:{"wem": "Кому? → датив.", "artikel": "Датив: dem (м., ср.), der (ж.), den + n (мн.).", "pron": "mir, dir, ihm, ihr, uns, euch, ihnen.", "verben": "Этот глагол требует датив.", "mit": "aus, bei, mit, nach, seit, von, zu + датив.", "wo": "Где? → датив.", "zeit": "Время с предлогом an, in, vor, nach, seit → датив.", "gefuehl": "Самочувствие: mir, dir, ihm …"},
+k:[{"id": "form", "nach": "artikel", "de": "Deine Sprache: Wo sieht man den Dativ?", "t": "Где видно дательный падеж?", "x": "<p>По-русски датив виден по окончанию слова: брат → брат<b>у</b>. По-немецки – по <b>артиклю</b>.</p>", "b": [["{N:Я} {V:помогаю} {D:брат[у]}.", "{N:Ich} {V:helfe} {D:[dem] Bruder}."]], "e": [["Выбери слово (помогаю брату).", "Ich helfe ___ Bruder.", ["dem", "den"], "Датив виден в артикле: dem."]]}, {"id": "vb", "nach": "verben", "de": "Deine Sprache: andere Fälle bei Verben", "t": "Другие падежи у глаголов", "x": "<p>Не переводи падеж! благодарить, поздравлять + <b>винительный</b>, но danken, gratulieren + <b>датив</b>.</p><p>звонить кому (дательный), спрашивать у кого, но anrufen, fragen + <b>аккузатив</b>.</p><p>Подлежащее нужно всегда, даже если человек уже назван.</p>", "b": [["{N:Я} {V:благодарю} [тебя].", "{N:Ich} {V:danke} {D:[dir]}."], ["{N:Я} {V:звоню} {D:[тебе]}.", "{N:Ich} {V:rufe} {A:[dich]} {V:an}."], ["{N:Это} {N:Пётр}. {V:Помогает} {D:мне}.", "{N:Das} {V:ist} {N:Peter}. {N:[Er]} {V:hilft} {D:mir}."]], "e": [["«Поздравляю тебя.»", "Ich gratuliere ___.", ["dir", "dich"], "gratulieren + датив."], ["«Я позвоню тебе.»", "Ich rufe ___ an.", ["dich", "dir"], "anrufen + аккузатив."], ["«Спроси учителя.»", "Frag ___ Lehrer!", ["den", "dem"], "fragen + аккузатив."], ["Какой вариант правильный?", "", ["Das ist Paul. Er hilft mir.", "Das ist Paul. Hilft mir."], "Подлежащее нужно всегда, даже если человек уже назван."]]}, {"id": "pr", "nach": "mit", "de": "Deine Sprache: Präpositionen", "t": "Предлоги и падежи", "x": "<p>Падеж после предлога <b>нельзя переводить</b>. с + творительный, из и от + родительный, но mit, aus, von + <b>датив</b>.</p>", "b": [["с брат[ом]", "{D:mit [dem] Bruder}"], ["из школ[ы]", "{D:aus [der] Schule}"], ["от врач[а]", "{D:von [dem] Arzt}"]], "e": [["«с другом»", "mit ___ Freund", ["dem", "den"], "mit + датив."], ["«из дома»", "aus ___ Haus", ["dem", "des"], "aus + датив, не родительный."]]}, {"id": "gf", "nach": "gefuehl", "de": "Deine Sprache: Gefühle und Besitz", "t": "«Мне холодно»", "x": "<p>Похоже: «Мне холодно» = <b>Mir ist kalt</b>. Но: «У меня болит голова» = <b>Mir</b> tut der Kopf weh.</p>", "b": [["{D:Мне} холодно.", "{D:Mir} {V:ist} kalt."], ["[У меня] болит голова.", "{D:[Mir]} {V:tut} {N:der Kopf} weh."]], "e": [["«Ей холодно.»", "___ ist kalt.", ["Ihr", "Sie"], "Датив: ihr."], ["«У него болит нога.»", "___ tut das Bein weh.", ["Ihm", "Bei ihm"], "Без предлога: ihm."]]}]};
+L.ru.ui.wem="Нажми: <b>кому?</b> (датив)";L.ru.ui.welcher="Какое предложение правильное?";L.ru.ui.wemfrage="Выбери ответ: кому?";
+L.uk={name:"Українська",ui:{intro:'Вчися крок за кроком: дивись, розумій, тренуйся.',menu:'Зміст',test:'Підсумковий тест',ueben:'Тренуватися',nochmalA:'Повторити анімацію',geschafft:'Готово!',ersten:'Стільки відповідей правильні з першої спроби.',tipp:'Порада: прочитай пояснення ще раз.',naechster:'Наступний крок',erklaerung:'Переглянути пояснення',ergebnis:'Результат',wiederhole:'Повтори ці кроки:',super:'Чудово! Усе правильно.',nochmalT:'Пройти тест ще раз',nochmal:'Ще раз',richtig:'Правильно!',falsch:'Поки ні.',weiter:'Далі',
+luecke:'Вибери правильне слово.',wer:'Натисни: <b>хто або що</b> це робить чи є таким? (номінатив)',was:'Натисни: <b>кого або що?</b> (акузатив)',bild:'Яка картинка підходить?',verbnom:'Після якого дієслова потрібен номінатив?',fall:'Який це відмінок?',handelt:'Хто тут діє?'},
+titel:{"wem": "Кому? – датив", "artikel": "Артиклі в дативі", "pron": "Займенники: ich – mir", "verben": "Дієслова лише з дативом", "mit": "Датив після прийменників", "wo": "Де? → датив", "zeit": "Датив і час", "gefuehl": "Мені холодно", "blick": "Усе коротко"},
+info:{"wem": "<p>Після деяких дієслів людина стоїть у <b>дативі</b> (давальний відмінок). Питання: <b>кому?</b></p>", "artikel": "<p>У дативі змінюються <b>всі</b> артиклі: dem, der, dem, den. У множині ще <b>-n</b> у слові.</p>", "pron": "<p>Займенники мають свої форми: мені = mir, тобі = dir, йому = ihm, їй = ihr.</p>", "verben": "<p>Після цих дієслів стоїть лише датив.</p>", "mit": "<p>Після aus, bei, mit, nach, seit, von, zu <b>завжди</b> датив.</p>", "wo": "<p>На питання <b>де?</b> – датив. На питання <b>куди?</b> – акузатив.</p>", "zeit": "<p>Час із an, in, vor, nach, seit: датив.</p>", "gefuehl": "<p>Коли йдеться про самопочуття, людина часто стоїть у дативі.</p>", "blick": "<p>Коротко все про датив.</p>"},
+r:{"wem": "Кому? → датив.", "artikel": "Датив: dem (ч., с.), der (ж.), den + n (мн.).", "pron": "mir, dir, ihm, ihr, uns, euch, ihnen.", "verben": "Це дієслово потребує датив.", "mit": "aus, bei, mit, nach, seit, von, zu + датив.", "wo": "Де? → датив.", "zeit": "Час із an, in, vor, nach, seit → датив.", "gefuehl": "Самопочуття: mir, dir, ihm …"},
+k:[{"id": "form", "nach": "artikel", "de": "Deine Sprache: Wo sieht man den Dativ?", "t": "Де видно давальний відмінок?", "x": "<p>В українській датив видно за закінченням: брат → брат<b>ові</b>. У німецькій – за <b>артиклем</b>.</p>", "b": [["{N:Я} {V:допомагаю} {D:брат[ові]}.", "{N:Ich} {V:helfe} {D:[dem] Bruder}."]], "e": [["Вибери слово (допомагаю братові).", "Ich helfe ___ Bruder.", ["dem", "den"], "Датив видно в артиклі: dem."]]}, {"id": "vb", "nach": "verben", "de": "Deine Sprache: andere Fälle bei Verben", "t": "Інші відмінки в дієслів", "x": "<p>Не перекладай відмінок! вітати + <b>знахідний</b>, але gratulieren + <b>датив</b>.</p><p>дзвонити кому (давальний), але anrufen + <b>акузатив</b>.</p><p>Підмет потрібен завжди, навіть якщо людину вже названо.</p>", "b": [["{N:Я} {V:вітаю} [тебе].", "{N:Ich} {V:gratuliere} {D:[dir]}."], ["{N:Я} {V:дзвоню} {D:[тобі]}.", "{N:Ich} {V:rufe} {A:[dich]} {V:an}."], ["{N:Це} {N:Петро}. {V:Допомагає} {D:мені}.", "{N:Das} {V:ist} {N:Peter}. {N:[Er]} {V:hilft} {D:mir}."]], "e": [["«Вітаю вас (пані Вебер).»", "Ich gratuliere ___.", ["Ihnen", "Sie"], "gratulieren + датив."], ["«Я подзвоню тобі.»", "Ich rufe ___ an.", ["dich", "dir"], "anrufen + акузатив."], ["Який варіант правильний?", "", ["Das ist Paul. Er hilft mir.", "Das ist Paul. Hilft mir."], "Підмет потрібен завжди, навіть якщо людину вже названо."]]}, {"id": "pr", "nach": "mit", "de": "Deine Sprache: Präpositionen", "t": "Прийменники та відмінки", "x": "<p>Відмінок після прийменника <b>не можна перекладати</b>. з + орудний, з і від + родовий, але mit, aus, von + <b>датив</b>.</p>", "b": [["з брат[ом]", "{D:mit [dem] Bruder}"], ["зі школ[и]", "{D:aus [der] Schule}"], ["від лікар[я]", "{D:von [dem] Arzt}"]], "e": [["«з другом»", "mit ___ Freund", ["dem", "den"], "mit + датив."], ["«з дому»", "aus ___ Haus", ["dem", "des"], "aus + датив, не родовий."]]}, {"id": "gf", "nach": "gefuehl", "de": "Deine Sprache: Gefühle und Besitz", "t": "«Мені холодно»", "x": "<p>Схоже: «Мені холодно» = <b>Mir ist kalt</b>. Але: «У мене болить голова» = <b>Mir</b> tut der Kopf weh.</p>", "b": [["{D:Мені} холодно.", "{D:Mir} {V:ist} kalt."], ["[У мене] болить голова.", "{D:[Mir]} {V:tut} {N:der Kopf} weh."]], "e": [["«Їй холодно.»", "___ ist kalt.", ["Ihr", "Sie"], "Датив: ihr."], ["«У нього болить нога.»", "___ tut das Bein weh.", ["Ihm", "Bei ihm"], "Без прийменника: ihm."]]}]};
+L.uk.ui.wem="Натисни: <b>кому?</b> (датив)";L.uk.ui.welcher="Яке речення правильне?";L.uk.ui.wemfrage="Вибери відповідь: кому?";
+L.en={name:"English",ui:{intro:'Learn step by step: look, understand, practise.',menu:'Overview',test:'Final test',ueben:'Practise',nochmalA:'Play animation again',geschafft:'Done!',ersten:'This many answers were right on the first try.',tipp:'Tip: read the explanation again.',naechster:'Next step',erklaerung:'See the explanation',ergebnis:'Result',wiederhole:'Repeat these steps:',super:'Great! All correct.',nochmalT:'Take the test again',nochmal:'Once more',richtig:'Correct!',falsch:'Not yet.',weiter:'Continue',
+luecke:'Choose the right word.',wer:'Tap: <b>who or what</b> does it or is like that? (nominative)',was:'Tap: <b>whom or what?</b> (accusative)',bild:'Which picture fits?',verbnom:'Which verb needs the nominative?',fall:'Which case is it?',handelt:'Who is doing the action?'},
+titel:{"wem": "To whom? – the dative", "artikel": "Articles in the dative", "pron": "Pronouns: ich – mir", "verben": "Verbs with dative only", "mit": "Dative after prepositions", "wo": "Where? → dative", "zeit": "Dative and time", "gefuehl": "Feeling cold", "blick": "All at a glance"},
+info:{"wem": "<p>After some verbs the person is in the <b>dative</b>. The question is: <b>to whom?</b></p>", "artikel": "<p>In the dative <b>all</b> articles change: dem, der, dem, den. In the plural the noun also gets <b>-n</b>.</p>", "pron": "<p>Pronouns have their own forms: mir, dir, ihm, ihr.</p>", "verben": "<p>These verbs take only the dative.</p>", "mit": "<p>After aus, bei, mit, nach, seit, von, zu we <b>always</b> use the dative.</p>", "wo": "<p><b>Where?</b> → dative. <b>Where to?</b> → accusative.</p>", "zeit": "<p>Time with an, in, vor, nach, seit: dative.</p>", "gefuehl": "<p>For body feelings the person is often in the dative.</p>", "blick": "<p>All about the dative in short.</p>"},
+r:{"wem": "To whom? → dative.", "artikel": "Dative: dem (m, n), der (f), den + n (plural).", "pron": "mir, dir, ihm, ihr, uns, euch, ihnen.", "verben": "This verb takes the dative.", "mit": "aus, bei, mit, nach, seit, von, zu + dative.", "wo": "Where? → dative.", "zeit": "an, in, vor, nach, seit (time) → dative.", "gefuehl": "Body feelings: mir, dir, ihm …"},
+k:[{"id": "form", "nach": "artikel", "de": "Deine Sprache: Wo sieht man den Dativ?", "t": "Where can you see the dative?", "x": "<p>English has no dative form: him stays him. German shows it on the <b>article</b> or pronoun.</p>", "b": [["{N:I} {V:help} [the man].", "{N:Ich} {V:helfe} {D:[dem] Mann}."]], "e": [["“I help the woman.”", "Ich helfe ___ Frau.", ["der", "die"], "Dative feminine: der."]]}, {"id": "vb", "nach": "verben", "de": "Deine Sprache: andere Fälle bei Verben", "t": "“I like it” is turned around", "x": "<p>“I like the shoes” = Die Schuhe gefallen <b>mir</b>. The thing is the subject, the person is dative.</p><p>Also: phone <b>you</b> = anrufen + accusative (dich).</p>", "b": [["{N:I} like {A:the shoes}.", "{N:Die Schuhe} {V:gefallen} {D:[mir]}."]], "e": [["“He likes the car.”", "Das Auto gefällt ___.", ["ihm", "er"], "The person is dative: ihm."], ["“I call you.”", "Ich rufe ___ an.", ["dich", "dir"], "anrufen + accusative."]]}, {"id": "pr", "nach": "mit", "de": "Deine Sprache: Präpositionen", "t": "Prepositions and cases", "x": "<p>In English every preposition takes the same form: with <b>him</b>, for <b>him</b>. In German each preposition has its own case: mit <b>ihm</b>, für <b>ihn</b>.</p>", "b": [["with [him]", "{D:mit [ihm]}"], ["for [him]", "{A:für [ihn]}"]], "e": [["“with me”", "mit ___", ["mir", "mich"], "mit + dative."], ["“without me”", "ohne ___", ["mich", "mir"], "ohne + accusative."]]}, {"id": "gf", "nach": "gefuehl", "de": "Deine Sprache: Gefühle und Besitz", "t": "“I am cold”", "x": "<p>Do not say “Ich bin kalt” (that means: not friendly). Say <b>Mir ist kalt</b>.</p>", "b": [["{N:I} {V:am} cold.", "{D:[Mir]} {V:ist} kalt."]], "e": [["“I am cold.”", "", ["Mir ist kalt.", "Ich bin kalt."], "Body feeling: dative."]]}]};
+L.en.ui.wem="Tap: <b>to whom?</b> (dative)";L.en.ui.welcher="Which sentence is correct?";L.en.ui.wemfrage="Choose the answer: to whom?";
+L.tr={name:"Türkçe",ui:{intro:'Adım adım öğren: bak, anla, alıştırma yap.',menu:'İçindekiler',test:'Bitirme testi',ueben:'Alıştırma yap',nochmalA:'Animasyonu tekrar oynat',geschafft:'Bitti!',ersten:'İlk denemede bu kadar cevap doğruydu.',tipp:'İpucu: Açıklamayı tekrar oku.',naechster:'Sonraki adım',erklaerung:'Açıklamaya bak',ergebnis:'Sonuç',wiederhole:'Bu adımları tekrar et:',super:'Harika! Hepsi doğru.',nochmalT:'Testi tekrar yap',nochmal:'Bir daha',richtig:'Doğru!',falsch:'Henüz değil.',weiter:'Devam',
+luecke:'Doğru kelimeyi seç.',wer:'Dokun: İşi <b>kim veya ne</b> yapıyor ya da öyle olan ne? (Nominativ)',was:'Dokun: <b>Kimi veya neyi?</b> (Akkusativ)',bild:'Hangi resim uyuyor?',verbnom:'Hangi fiilden sonra Nominativ gelir?',fall:'Bu hangi hâl?',handelt:'Burada işi kim yapıyor?'},
+titel:{"wem": "Kime? – Dativ", "artikel": "Dativ’de artikeller", "pron": "Zamirler: ich – mir", "verben": "Sadece Dativ alan fiiller", "mit": "Edatlardan sonra Dativ", "wo": "Nerede? → Dativ", "zeit": "Zaman ve Dativ", "gefuehl": "Üşüyorum", "blick": "Kısa özet"},
+info:{"wem": "<p>Bazı fiillerden sonra kişi <b>Dativ</b> hâlindedir. Soru: <b>kime?</b></p>", "artikel": "<p>Dativ’de <b>bütün</b> artikeller değişir: dem, der, dem, den. Çoğulda isim ayrıca <b>-n</b> alır.</p>", "pron": "<p>Zamirler: bana = mir, sana = dir, ona = ihm (er/es) / ihr (sie).</p>", "verben": "<p>Bu fiillerden sonra sadece Dativ gelir.</p>", "mit": "<p>aus, bei, mit, nach, seit, von, zu’dan sonra <b>her zaman</b> Dativ.</p>", "wo": "<p><b>Nerede?</b> → Dativ. <b>Nereye?</b> → Akkusativ.</p>", "zeit": "<p>an, in, vor, nach, seit ile zaman: Dativ.</p>", "gefuehl": "<p>Bedensel hislerde kişi çoğu zaman Dativ’dir.</p>", "blick": "<p>Dativ’in kısa özeti.</p>"},
+r:{"wem": "Kime? → Dativ.", "artikel": "Dativ: dem (eril, nötr), der (dişil), den + n (çoğul).", "pron": "mir, dir, ihm, ihr, uns, euch, ihnen.", "verben": "Bu fiil Dativ ister.", "mit": "aus, bei, mit, nach, seit, von, zu + Dativ.", "wo": "Nerede? → Dativ.", "zeit": "Zaman: an, in, vor, nach, seit → Dativ.", "gefuehl": "Bedensel his: mir, dir, ihm …"},
+k:[{"id": "form", "nach": "artikel", "de": "Deine Sprache: Wo sieht man den Dativ?", "t": "Dativ nerede görünür?", "x": "<p>Türkçede -e hâli ismin sonunda görünür: kardeş<b>ime</b>. Almancada <b>artikelde</b> görünür.</p>", "b": [["{D:Kardeş[ime]} {V:yardım ediyorum}.", "{N:Ich} {V:helfe} {D:[meinem] Bruder}."]], "e": [["“Adama yardım ediyorum.”", "Ich helfe ___ Mann.", ["dem", "den"], "Dativ eril: dem."]]}, {"id": "vb", "nach": "verben", "de": "Deine Sprache: andere Fälle bei Verben", "t": "Fiillerde farklı hâller", "x": "<p>Bazen aynı: yardım etmek, teşekkür etmek (-e) = helfen, danken + Dativ.</p><p>Bazen farklı: “öğretmene sormak” (-e), ama <b>fragen</b> + Akkusativ. “Bu kitap benim” = Das Buch gehört <b>mir</b>.</p><p>Özne her zaman gerekir, daha önce söylenmiş olsa bile.</p>", "b": [["{D:Öğretmen[e]} {V:soruyorum}.", "{N:Ich} {V:frage} {A:[den] Lehrer}."], ["Bu kitap [benim].", "{N:Das Buch} {V:gehört} {D:[mir]}."], ["{N:Bu} {N:Ali}. {D:Bana} {V:yardım ediyor}.", "{N:Das} {V:ist} {N:Ali}. {N:[Er]} {V:hilft} {D:mir}."]], "e": [["“Babama soruyorum.”", "Ich frage ___ Vater.", ["meinen", "meinem"], "fragen + Akkusativ."], ["“Bu araba benim.”", "Das Auto gehört ___.", ["mir", "mein"], "gehören + Dativ."], ["Hangisi doğru?", "", ["Das ist Paul. Er hilft mir.", "Das ist Paul. Hilft mir."], "Özne her zaman gerekir, daha önce söylenmiş olsa bile."]]}, {"id": "pr", "nach": "mit", "de": "Deine Sprache: Präpositionen", "t": "Edatlar ve hâller", "x": "<p>Hâli <b>çevirme</b>! Türkçede “-le, -den” kullanırsın, Almancada mit, aus, von + <b>Dativ</b>.</p>", "b": [["arkadaş[la]", "{D:mit [dem] Freund}"], ["okul[dan]", "{D:aus [der] Schule}"], ["doktor[a]", "{D:zum Arzt}"]], "e": [["“arkadaşla”", "mit ___ Freund", ["dem", "den"], "mit + Dativ."], ["“evden”", "aus ___ Haus", ["dem", "das"], "aus + Dativ."]]}, {"id": "gf", "nach": "gefuehl", "de": "Deine Sprache: Gefühle und Besitz", "t": "“Üşüyorum”", "x": "<p>“Üşüyorum” = <b>Mir ist kalt</b>. “Başım ağrıyor” = <b>Mir</b> tut der Kopf weh. “Hoşuma gidiyor” = Es gefällt <b>mir</b>.</p>", "b": [["{V:Üşüyor[um]}.", "{D:[Mir]} {V:ist} kalt."], ["{N:Baş[ım]} {V:ağrıyor}.", "{D:[Mir]} {V:tut} {N:der Kopf} weh."]], "e": [["“Üşüyorum.”", "___ ist kalt.", ["Mir", "Ich"], "Dativ: mir."], ["“Başı ağrıyor (erkek).”", "___ tut der Kopf weh.", ["Ihm", "Er"], "Dativ: ihm."]]}]};
+L.tr.ui.wem="Dokun: <b>Kime?</b> (Dativ)";L.tr.ui.welcher="Hangi cümle doğru?";L.tr.ui.wemfrage="Cevabı seç: kime?";
+L.ar={name:"العربية",dir:'rtl',ui:{intro:'تعلّم خطوة بخطوة: انظر، افهم، تمرّن.',menu:'الفهرس',test:'الاختبار النهائي',ueben:'تمرّن',nochmalA:'أعد الحركة',geschafft:'أحسنت!',ersten:'هذا عدد الإجابات الصحيحة من المحاولة الأولى.',tipp:'نصيحة: اقرأ الشرح مرة أخرى.',naechster:'الخطوة التالية',erklaerung:'انظر إلى الشرح',ergebnis:'النتيجة',wiederhole:'كرّر هذه الخطوات:',super:'ممتاز! كل شيء صحيح.',nochmalT:'أعد الاختبار',nochmal:'مرة أخرى',richtig:'صحيح!',falsch:'ليس بعد.',weiter:'تابع',
+luecke:'اختر الكلمة الصحيحة.',wer:'اضغط: <b>مَن أو ما</b> الذي يفعل أو يوصف؟ (Nominativ)',was:'اضغط: <b>مَن أو ماذا</b> يقع عليه الفعل؟ (Akkusativ)',bild:'أي صورة تناسب الجملة؟',verbnom:'أي فعل يأتي بعده Nominativ؟',fall:'ما هي الحالة الإعرابية؟',handelt:'من الذي يقوم بالفعل؟'},
+titel:{"wem": "لِمَن؟ – Dativ", "artikel": "أدوات التعريف في Dativ", "pron": "الضمائر: <bdi>ich – mir</bdi>", "verben": "أفعال مع Dativ فقط", "mit": "Dativ بعد حروف الجر", "wo": "أين؟ ← Dativ", "zeit": "الزمن و Dativ", "gefuehl": "أشعر بالبرد", "blick": "الملخّص"},
+info:{"wem": "<p>بعد بعض الأفعال يكون الشخص في حالة <b>Dativ</b>. السؤال: <b>لِمَن؟</b></p>", "artikel": "<p>في Dativ تتغيّر <b>كل</b> الأدوات: <bdi>dem, der, dem, den</bdi>. وفي الجمع يأخذ الاسم <b><bdi>-n</bdi></b>.</p>", "pron": "<p>الضمائر: <bdi>mir</bdi> (لي)، <bdi>dir</bdi> (لك)، <bdi>ihm</bdi> (له)، <bdi>ihr</bdi> (لها).</p>", "verben": "<p>بعد هذه الأفعال يأتي Dativ فقط.</p>", "mit": "<p>بعد <bdi>aus, bei, mit, nach, seit, von, zu</bdi> يأتي Dativ <b>دائمًا</b>.</p>", "wo": "<p><b>أين؟</b> ← Dativ. <b>إلى أين؟</b> ← Akkusativ.</p>", "zeit": "<p>الزمن مع <bdi>an, in, vor, nach, seit</bdi>: ‏Dativ.</p>", "gefuehl": "<p>في الإحساس الجسدي يكون الشخص غالبًا في Dativ.</p>", "blick": "<p>ملخّص Dativ.</p>"},
+r:{"wem": "لِمَن؟ ← Dativ.", "artikel": "Dativ: <bdi>dem, der, den + n</bdi>.", "pron": "<bdi>mir, dir, ihm, ihr, uns, euch, ihnen</bdi>.", "verben": "هذا الفعل يحتاج إلى Dativ.", "mit": "<bdi>aus, bei, mit, nach, seit, von, zu</bdi> + Dativ.", "wo": "أين؟ ← Dativ.", "zeit": "الزمن مع <bdi>an, in, vor, nach, seit</bdi> ← Dativ.", "gefuehl": "الإحساس: <bdi>mir, dir, ihm</bdi>."},
+k:[{"id": "form", "nach": "artikel", "de": "Deine Sprache: Wo sieht man den Dativ?", "t": "أين يظهر Dativ؟", "x": "<p>في العربية: «ساعدتُ الرجلَ»: مفعول به منصوب. في الألمانية الشخص بعد <bdi>helfen</bdi> في <b>Dativ</b> ويظهر على <b>الأداة</b>.</p>", "b": [["{V:ساعدتُ} {A:[الرجلَ]}.", "{N:Ich} {V:helfe} {D:[dem] Mann}."]], "e": [["«ساعدتُ الولدَ.»", "Ich helfe ___ Jungen.", ["dem", "den"], "الشخص: <bdi>dem</bdi>."]]}, {"id": "vb", "nach": "verben", "de": "Deine Sprache: andere Fälle bei Verben", "t": "حالات مختلفة مع الأفعال", "x": "<p>لا تترجم الإعراب! «ساعدتُ أمّي» مفعول به، لكن <bdi>helfen</bdi> + <b>Dativ</b>. وكذلك «هنّأتُ» و <bdi>gratulieren</bdi>.</p><p>«سألتُ» = <bdi>fragen</bdi> + Akkusativ (مثل العربية).</p><p>الفاعل ضروري دائمًا، حتى إذا ذُكر من قبل.</p>", "b": [["{V:ساعدتُ} {A:[أمّي]}.", "{N:Ich} {V:helfe} {D:[meiner] Mutter}."], ["{V:هنّأتُ}{A:[كَ]}.", "{N:Ich} {V:gratuliere} {D:[dir]}."], ["{N:هذا} {N:علي}. {V:يساعد}[ني].", "{N:Das} {V:ist} {N:Ali}. {N:[Er]} {V:hilft} {D:mir}."]], "e": [["«أساعدك.»", "Ich helfe ___.", ["dir", "dich"], "<bdi>helfen</bdi> + Dativ."], ["«أسأل المعلّم.»", "Ich frage ___ Lehrer.", ["den", "dem"], "<bdi>fragen</bdi> + Akkusativ."], ["أيّ الخيارين صحيح؟", "", ["Das ist Paul. Er hilft mir.", "Das ist Paul. Hilft mir."], "الفاعل ضروري دائمًا، حتى إذا ذُكر من قبل."]]}, {"id": "pr", "nach": "mit", "de": "Deine Sprache: Präpositionen", "t": "حروف الجر والإعراب", "x": "<p>في العربية الاسم بعد حرف الجر مجرور. لا <b>تترجم</b> ذلك: بعد <bdi>mit, aus, von</bdi> يأتي <b>Dativ</b>.</p>", "b": [["مع [الصديقِ]", "{D:mit [dem] Freund}"], ["من [المدرسةِ]", "{D:aus [der] Schule}"]], "e": [["«مع الصديق»", "mit ___ Freund", ["dem", "den"], "<bdi>mit</bdi> + Dativ."], ["«من البيت»", "aus ___ Haus", ["dem", "das"], "<bdi>aus</bdi> + Dativ."]]}, {"id": "gf", "nach": "gefuehl", "de": "Deine Sprache: Gefühle und Besitz", "t": "«أشعر بالبرد»", "x": "<p>«أشعر بالبرد» = <b><bdi>Mir ist kalt</bdi></b>. «يعجبني» = <bdi>Es gefällt mir</bdi>.</p>", "b": [["{V:أشعرُ} بالبردِ.", "{D:[Mir]} {V:ist} kalt."], ["{V:يعجبُ}[ني] {N:البيتُ}.", "{N:Das Haus} {V:gefällt} {D:[mir]}."]], "e": [["«أشعر بالبرد.»", "___ ist kalt.", ["Mir", "Ich"], "Dativ: <bdi>mir</bdi>."], ["«يعجبه البيت.»", "Das Haus gefällt ___.", ["ihm", "er"], "Dativ: <bdi>ihm</bdi>."]]}]};
+L.ar.ui.wem="اضغط: <b>لِمَن؟</b> (Dativ)";L.ar.ui.welcher="أيّ جملة صحيحة؟";L.ar.ui.wemfrage="اختر الجواب: لِمَن؟";
+L.ro={name:"Română",ui:{intro:'Învață pas cu pas: privește, înțelege, exersează.',menu:'Cuprins',test:'Testul final',ueben:'Exersează',nochmalA:'Repetă animația',geschafft:'Gata!',ersten:'Atâtea răspunsuri au fost corecte din prima.',tipp:'Sfat: citește încă o dată explicația.',naechster:'Pasul următor',erklaerung:'Vezi explicația',ergebnis:'Rezultat',wiederhole:'Repetă acești pași:',super:'Foarte bine! Totul este corect.',nochmalT:'Fă testul din nou',nochmal:'Încă o dată',richtig:'Corect!',falsch:'Încă nu.',weiter:'Mai departe',
+luecke:'Alege cuvântul corect.',wer:'Apasă: <b>cine sau ce</b> face acțiunea sau este așa? (Nominativ)',was:'Apasă: <b>pe cine sau ce?</b> (Akkusativ)',bild:'Care imagine se potrivește?',verbnom:'După care verb urmează Nominativ?',fall:'Ce caz este?',handelt:'Cine face acțiunea?'},
+titel:{"wem": "Cui? – dativul", "artikel": "Articolele la dativ", "pron": "Pronume: ich – mir", "verben": "Verbe numai cu dativ", "mit": "Dativ după prepoziții", "wo": "Unde? → dativ", "zeit": "Dativ și timp", "gefuehl": "Mi-e frig", "blick": "Pe scurt"},
+info:{"wem": "<p>După unele verbe persoana stă la <b>dativ</b>. Întrebarea: <b>cui?</b></p>", "artikel": "<p>La dativ se schimbă <b>toate</b> articolele: dem, der, dem, den. La plural substantivul primește și <b>-n</b>.</p>", "pron": "<p>Pronumele: îmi = mir, îți = dir, îi = ihm (er/es) / ihr (sie).</p>", "verben": "<p>După aceste verbe urmează numai dativul.</p>", "mit": "<p>După aus, bei, mit, nach, seit, von, zu <b>mereu</b> dativ.</p>", "wo": "<p><b>Unde?</b> → dativ. <b>Încotro?</b> → acuzativ.</p>", "zeit": "<p>Timp cu an, in, vor, nach, seit: dativ.</p>", "gefuehl": "<p>La senzații, persoana stă des la dativ.</p>", "blick": "<p>Dativul pe scurt.</p>"},
+r:{"wem": "Cui? → dativ.", "artikel": "Dativ: dem (m, n), der (f), den + n (plural).", "pron": "mir, dir, ihm, ihr, uns, euch, ihnen.", "verben": "Acest verb cere dativul.", "mit": "aus, bei, mit, nach, seit, von, zu + dativ.", "wo": "Unde? → dativ.", "zeit": "Timp: an, in, vor, nach, seit → dativ.", "gefuehl": "Senzații: mir, dir, ihm …"},
+k:[{"id": "form", "nach": "artikel", "de": "Deine Sprache: Wo sieht man den Dativ?", "t": "Unde se vede dativul?", "x": "<p>În română dativul se vede la sfârșit: copil<b>ului</b>. În germană se vede la <b>articolul din față</b>.</p>", "b": [["{N:Eu} îi {V:mulțumesc} {D:copil[ului]}.", "{N:Ich} {V:danke} {D:[dem] Kind}."]], "e": [["„Îi mulțumesc bărbatului.”", "Ich danke ___ Mann.", ["dem", "den"], "Dativ masculin: dem."]]}, {"id": "vb", "nach": "verben", "de": "Deine Sprache: andere Fälle bei Verben", "t": "Alte cazuri la verbe", "x": "<p>Nu traduce cazul! a ajuta, a felicita + <b>acuzativ</b> (îl ajut), dar helfen, gratulieren + <b>dativ</b>.</p><p>Subiectul este necesar mereu, chiar dacă a fost numit deja.</p>", "b": [["{N:Eu} [îl] {V:ajut}.", "{N:Ich} {V:helfe} {D:[ihm]}."], ["{N:Eu} [te] {V:felicit}.", "{N:Ich} {V:gratuliere} {D:[dir]}."], ["{N:Acesta} {V:este} {N:Ali}. Îmi {V:mulțumește}.", "{N:Das} {V:ist} {N:Ali}. {N:[Er]} {V:dankt} {D:mir}."]], "e": [["„Te ajut.”", "Ich helfe ___.", ["dir", "dich"], "helfen + dativ."], ["„Îl întreb.”", "Ich frage ___.", ["ihn", "ihm"], "fragen + acuzativ."], ["Care variantă este corectă?", "", ["Das ist Paul. Er hilft mir.", "Das ist Paul. Hilft mir."], "Subiectul este necesar mereu, chiar dacă a fost numit deja."]]}, {"id": "pr", "nach": "mit", "de": "Deine Sprache: Präpositionen", "t": "Prepoziții și cazuri", "x": "<p>Nu traduce cazul! cu, din, de la + acuzativ în română, dar mit, aus, von + <b>dativ</b>.</p>", "b": [["cu {A:fratele}", "{D:mit [dem] Bruder}"], ["din {A:școală}", "{D:aus [der] Schule}"]], "e": [["„cu prietenul”", "mit ___ Freund", ["dem", "den"], "mit + dativ."], ["„din casă”", "aus ___ Haus", ["dem", "das"], "aus + dativ."]]}, {"id": "gf", "nach": "gefuehl", "de": "Deine Sprache: Gefühle und Besitz", "t": "„Mi-e frig”", "x": "<p>Asemănător: „Mi-e frig” = <b>Mir ist kalt</b>. „Îmi place” = Es gefällt <b>mir</b>.</p>", "b": [["{D:Mi}-{V:e} frig.", "{D:Mir} {V:ist} kalt."], ["{D:Îmi} {V:place} {N:casa}.", "{N:Das Haus} {V:gefällt} {D:mir}."]], "e": [["„Îi e frig (ei).”", "___ ist kalt.", ["Ihr", "Sie"], "Dativ: ihr."], ["„Îi place casa (lui).”", "Das Haus gefällt ___.", ["ihm", "ihn"], "Dativ: ihm."]]}]};
+L.ro.ui.wem="Apasă: <b>cui?</b> (Dativ)";L.ro.ui.welcher="Care propoziție este corectă?";L.ro.ui.wemfrage="Alege răspunsul: cui?";
+/* ---------- Sprachen und Ablauf ---------- */
+S.forEach(function(s){s.ex.forEach(function(x){x.r=s.id;});});
+TEST.forEach(function(t){t[0].r=t[1];});
+
+var app=document.getElementById('app'),KEY='dativ_eins_v1',SKEY='nomakk_sprache',fertig={},sp=null;
+try{fertig=JSON.parse(localStorage.getItem(KEY))||{};sp=localStorage.getItem(SKEY);}catch(e){}
+if(sp&&sp!=='de'&&!L[sp])sp=null;
+function speichere(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function merke(i){fertig[i]=1;speichere(KEY,JSON.stringify(fertig));}
+function lg(){return L[sp]||null;}
+/* Block in der Muttersprache */
+function ms(h,tag){var l=lg();if(!l||!h)return '';tag=tag||'div';return '<'+tag+' class="ms" lang="'+sp+'" dir="'+(l.dir||'ltr')+'">'+h+'</'+tag+'>';}
+function u(k){var l=lg();return l?ms(l.ui[k],'span'):'';}
+function el(h){app.innerHTML=h;unter();window.scrollTo(0,0);}
+function on(id,f){document.getElementById(id).onclick=f;}
+function misch(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function knopf(id,de,k,cls){return '<button id="'+id+'"'+(cls?' class="'+cls+'"':'')+'>'+de+u(k)+'</button>';}
+
+function wahl(){
+ var h='<div class="box"><h1><span class="D">Dativ</span></h1><p>Deine Sprache:</p><div class="menu">';
+ Object.keys(L).forEach(function(k){h+='<button data-s="'+k+'" lang="'+k+'" dir="'+(L[k].dir||'ltr')+'">'+L[k].name+'</button>';});
+ el(h+'<button data-s="de">Nur Deutsch</button></div></div>');
+ var bs=app.querySelectorAll('[data-s]');for(var i=0;i<bs.length;i++)bs[i].onclick=function(){sp=this.getAttribute('data-s');speichere(SKEY,sp);menu();};
+}
+/* Lernweg: deutsche Schritte und Vergleichsschritte der gewählten Sprache */
+function weg(){
+ var l=lg(),w=[];
+ S.forEach(function(s){w.push(s);if(l)l.k.forEach(function(k){if(k.nach===s.id)w.push(vergleich(k));});});
+ return w;
+}
+function zeile(t,nativ){
+ var cls=nativ?'fremd':'deutsch';
+ t=t.replace(/\[([^\]]*)\]/g,'<span class="mark">$1</span>').replace(/\{(N|A|V|D):([^}]*)\}/g,function(x,a,b){return '<span class="'+({N:'bN',A:'bA',V:'V',D:'bD'})[a]+'">'+b+'</span>';});
+ return '<div class="satz '+cls+'"'+(nativ?' lang="'+sp+'" dir="'+(lg().dir||'ltr')+'"':' lang="de" dir="ltr"')+'>'+t+'</div>';
+}
+function vergleich(k){
+ return {id:sp+'_'+k.id,titel:k.de,nativ:k.t,vgl:true,
+  info:function(){
+   var h=ms(k.x)+(k.p?k.p():'');
+   k.b.forEach(function(b,i){h+='<div class="paar">'+zeile(b[0],true)+'<div class="anim d'+Math.min(4,i+1)+'">'+zeile(b[1],false)+'</div></div>';});
+   return h;
+  },
+  ex:k.e.map(function(e){return {t:'mc',q:e[1],o:e[2],why:'',frage:e[0],eigen:e[3]};})};
+}
+function nativTitel(s){var l=lg();return s.vgl?s.nativ:(l?l.titel[s.id]:'');}
+function menu(){
+ var w=weg(),h='<div class="box"><h1><span class="D">Dativ</span></h1>'+ms(lg()&&lg().ui.intro)+'<p>Lerne Schritt für Schritt: ansehen, verstehen, üben.</p><div class="menu">';
+ w.forEach(function(s,i){h+='<button data-i="'+i+'"'+(s.vgl?' class="vgl"':'')+'>'+(fertig[s.id]?'✓ ':'')+(i+1)+'. '+s.titel+ms(nativTitel(s),'span')+'</button>';});
+ h+=knopf('test',(fertig.test?'✓ ':'')+'Abschlusstest','test','main')+'</div></div><button id="spr">🌐 Sprache wechseln</button>';
+ el(h);
+ var bs=app.querySelectorAll('[data-i]');for(var k=0;k<bs.length;k++)bs[k].onclick=function(){erkl(+this.getAttribute('data-i'));};
+ on('test',test);on('spr',wahl);
+}
+function erkl(i){
+ var w=weg(),s=w[i],letzte=!s.ex.length;
+ var kopf=function(){return (s.vgl?'':ms(lg()&&lg().info[s.id]))+s.info();};
+ el(knopf('z','← Übersicht','menu')+'<div class="box"><h2>'+(i+1)+'. '+s.titel+ms(nativTitel(s),'span')+'</h2><div id="info">'+kopf()+'</div></div>'+knopf('r','↻ Animation noch einmal','nochmalA')+knopf('w',letzte?'Zum Abschlusstest →':'Jetzt üben →',letzte?'test':'ueben','main'));
+ on('z',menu);
+ on('r',function(){document.getElementById('info').innerHTML=kopf();unter();});
+ on('w',function(){if(letzte){test();return;}uebe(s.ex.map(function(x){return [x,s.id];}),false,function(erg){
+   merke(s.id);
+   el('<div class="box"><h2>Geschafft!'+u('geschafft')+'</h2><p class="big">'+erg.richtig+' von '+erg.n+' beim ersten Versuch richtig.</p>'+u('ersten')+(erg.richtig<erg.n*0.8?'<p>Tipp: Lies die Erklärung noch einmal.</p>'+u('tipp'):'')+'</div>'+knopf('n','Nächster Schritt →','naechster','main')+knopf('a','Erklärung ansehen','erklaerung')+knopf('z','Übersicht','menu'));
+   on('n',function(){erkl(i+1);});on('a',function(){erkl(i);});on('z',menu);
+  });});
+}
+function test(){
+ uebe(TEST,true,function(erg){
+  merke('test');
+  var w=weg(),h='<div class="box"><h2>Ergebnis'+u('ergebnis')+'</h2><p class="big">'+erg.richtig+' von '+erg.n+' richtig</p>',l=Object.keys(erg.fehler);
+  if(l.length){h+='<p>Wiederhole diese Schritte:</p>'+u('wiederhole')+'<div class="menu">';w.forEach(function(s,i){if(erg.fehler[s.id])h+='<button data-i="'+i+'">'+(i+1)+'. '+s.titel+ms(nativTitel(s),'span')+'</button>';});h+='</div>';}else h+='<p>Super! Alles richtig.</p>'+u('super');
+  el(h+'</div>'+knopf('t','Test noch einmal','nochmalT')+knopf('z','Übersicht','menu','main'));
+  var bs=app.querySelectorAll('[data-i]');for(var k=0;k<bs.length;k++)bs[k].onclick=function(){erkl(+this.getAttribute('data-i'));};
+  on('t',test);on('z',menu);
+ });
+}
+/* Arbeitsauftrag in der Muttersprache */
+function auftrag(a){
+ var l=lg();if(!l)return '';
+ if(a.frage)return ms(a.frage);
+ var k=a.t==='bild'?'bild':a.t==='tap'?(a.q===WEM?'wem':'wer'):a.q.indexOf('___')>=0?'luecke':a.q.indexOf('Welcher Satz')===0?'welcher':'wemfrage';
+ return ms(l.ui[k]);
+}
+/* Im Training kommen falsche Aufgaben am Ende wieder, im Test nicht. */
+function uebe(liste,istTest,ende){
+ var q=liste.slice(),n=liste.length,richtig=0,gel=0,fehler={},wdh=[];
+ function frage(){
+  if(!q.length){ende({richtig:richtig,n:n,fehler:fehler});return;}
+  var p=q.shift(),a=p[0],neu=wdh.indexOf(a)<0,korr=a.t==='tap'?a.a:0,idx=a.o.map(function(x,i){return i;});
+  if(a.t!=='tap')idx=misch(idx);
+  var h=knopf('z','← Übersicht','menu')+'<div class="bar"><div style="width:'+(100*gel/n)+'%"></div></div><div class="box">';
+  if(!neu)h+='<p><b>Noch einmal:</b></p>'+u('nochmal');
+  h+=auftrag(a);
+  if(a.pic)h+=a.pic;
+  if(a.t==='tap')h+='<p>'+a.q+'</p>';
+  else if(a.t==='bild')h+='<p>Welches Bild passt?</p><p class="satz"><b>'+a.q+'</b></p>';
+  else if(a.q)h+='<p class="satz" dir="ltr">'+a.q+'</p>';
+  h+='<div class="'+(a.t==='bild'?'pics':'')+'" dir="ltr">';
+  idx.forEach(function(i){if(a.t==='tap'&&a.o[i]==='.')h+='. ';else h+='<button class="o" data-i="'+i+'">'+a.o[i]+'</button>';});
+  h+='</div><div id="fb" aria-live="polite"></div></div>';
+  el(h);on('z',menu);
+  var bs=app.querySelectorAll('.o');
+  for(var k=0;k<bs.length;k++)bs[k].onclick=function(){
+   var w=+this.getAttribute('data-i'),ok=w===korr;
+   for(var j=0;j<bs.length;j++){bs[j].disabled=true;if(+bs[j].getAttribute('data-i')===korr)bs[j].className='o ok';}
+   if(!ok)this.className='o no';
+   if(a.t==='tap')for(var j2=0;j2<bs.length;j2++)if(+bs[j2].getAttribute('data-i')===korr)bs[j2].className+=a.q===WEM?' mD':' mN';
+   if(ok){gel++;if(neu)richtig++;}else{fehler[p[1]]=1;if(istTest)gel++;else{wdh.push(a);q.push(p);}}
+   var erkl=a.eigen?ms(a.eigen):a.why+ms(lg()&&lg().r[a.r]);
+   document.getElementById('fb').innerHTML='<div class="fb '+(ok?'g':'f')+'"><b>'+(ok?'✓ Richtig!':'✗ Noch nicht.')+'</b>'+u(ok?'richtig':'falsch')+'<br>'+erkl+'</div>'+knopf('w','Weiter →','weiter','main');
+   on('w',frage);
+   document.getElementById('w').scrollIntoView({block:'nearest'});
+  };
+ }
+ frage();
+}
+if(sp)menu();else wahl();
+</script>
+</body>
+</html>
