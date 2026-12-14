@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nominativ und Akkusativ – Trainer</title>
+<meta name="claude:search" content="Ein Lerntrainer zu Nominativ und Akkusativ in einfachem Deutsch, mit Hilfen und Sprachvergleich auf Russisch, Ukrainisch, Englisch, Türkisch, Arabisch oder Rumänisch. Lernende sehen animierte Bilder, lesen kurze Erklärungen und lösen Übungen und einen Abschlusstest.">
+<style>
+*{box-sizing:border-box;border-radius:0}
+body{margin:0;background:#eef1f4;color:#17202a;font:18px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:12px}
+h1,h2,h3{font-family:inherit;line-height:1.25;margin:.2em 0 .5em}
+h1{font-size:1.5em}h2{font-size:1.3em}h3{font-size:1.05em}
+.box{background:#fff;border:2px solid #cfd6de;padding:14px;margin-bottom:12px}
+button{font:inherit;cursor:pointer;background:#fff;color:#17202a;border:2px solid #56626f;padding:10px 14px;margin:4px 6px 4px 0;min-height:48px}
+button.main{background:#17202a;border-color:#17202a;color:#fff}
+button:disabled{cursor:default}
+button.ok{background:#1d7a3a;border-color:#1d7a3a;color:#fff}
+button.no{background:#fff;border-color:#b3261e;color:#b3261e;text-decoration:line-through}
+.N{color:#0b5cad;font-weight:bold}.A{color:#b84a00;font-weight:bold}
+.bN{background:#dcebfb;border-bottom:3px solid #0b5cad;padding:0 4px}
+.bA{background:#ffe6d1;border-bottom:3px dashed #b84a00;padding:0 4px}
+.V{background:#e4e4e4;border-bottom:6px double #17202a;padding:0 4px;font-weight:bold}
+button.mN,button.mA{text-decoration-line:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+button.mN{text-decoration-style:solid}button.mA{text-decoration-style:dashed}
+.satz{font-size:1.25em;margin:8px 0;line-height:2}
+.big{font-size:1.4em}
+svg{display:block;width:100%;height:auto;max-height:230px}
+.fb{margin-top:8px;padding:10px;border-left:8px solid}
+.fb.g{background:#e3f4e8;border-color:#1d7a3a}.fb.f{background:#fdecea;border-color:#b3261e}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+td,th{border:1px solid #aab4be;padding:6px 4px;text-align:center}
+th{background:#f0f2f5}
+td.ch{background:#ffe6d1;animation:blink 1.6s ease-in-out 3}
+.bar{height:10px;background:#cfd6de;margin:6px 0 12px}.bar div{height:10px;background:#1d7a3a;transition:width .4s}
+.menu button{display:block;width:100%;text-align:left;margin:6px 0}
+.pics button{display:block;width:100%;padding:4px;margin:8px 0}
+.pics button.ok{background:#d5efdc;color:#17202a}.pics button.no{background:#fdecea;text-decoration:none}
+.anim{opacity:0;animation:auf .6s forwards}
+.d1{animation-delay:.3s}.d2{animation-delay:1.3s}.d3{animation-delay:2.4s}.d4{animation-delay:3.4s}
+.zug{stroke-dasharray:200;stroke-dashoffset:200;animation:zug 1s 1.2s forwards}
+.spitze{opacity:0;animation:auf .3s 2.1s forwards}
+.wipp{animation:wipp 1s ease-in-out 3}
+.flieg{display:inline-block;animation:flieg 1.2s 1s both}
+.tausch1{display:inline-block;animation:t1 5s ease-in-out infinite}
+@media (max-width:480px){body{font-size:17px}main{padding:6px}.box{padding:10px}table{font-size:13px}td,th{padding:5px 1px}}
+.sprung{animation:sprung 1.2s ease-in-out infinite}
+.trop{animation:trop 1.2s ease-in infinite}
+@keyframes sprung{0%,100%{transform:translateY(22px)}50%{transform:translateY(-12px)}}
+@keyframes trop{from{transform:translateY(0);opacity:1}to{transform:translateY(26px);opacity:0}}
+.ms{display:block;background:#f4f1e6;border-inline-start:4px solid #8a7f55;padding:4px 10px;margin:6px 0;font-weight:normal;font-size:16px;text-align:start;text-decoration:none}
+h2 .ms,h1 .ms{font-size:.75em}
+.ms p{margin:.4em 0}
+button .ms{background:none;border:0;padding:0;margin:2px 0 0;opacity:.85}
+button.vgl{border-style:dashed}
+.paar{border-top:2px solid #cfd6de;margin-top:10px;padding-top:4px}
+.satz.fremd{font-size:1.15em}
+.mark{color:#a3006b;font-weight:bold;animation:puls 1.4s ease-in-out 3}
+@keyframes puls{50%{opacity:.25}}
+@keyframes auf{from{opacity:0}to{opacity:1}}
+@keyframes zug{to{stroke-dashoffset:0}}
+@keyframes wipp{50%{transform:translateY(-8px)}}
+@keyframes flieg{from{opacity:0;transform:translate(60px,-30px) scale(2)}to{opacity:1;transform:none}}
+@keyframes blink{50%{background:#ffb070}}
+@keyframes t1{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript>Bitte JavaScript einschalten.</noscript>
+<script>
+"use strict";
+/* ---------- Bilder ---------- */
+var K='stroke="#17202a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+function mensch(f,haar){return '<g '+K+'>'+(haar?'<path d="M-20 -30 Q-22 -62 0 -60 Q22 -62 20 -30 Z" fill="#7a4a24"/>':'')+'<circle cx="0" cy="-40" r="15" fill="#f1c7a0"/><path d="M-18 -22 L18 -22 L'+(haar?'26 22 L-26 22':'15 20 L-15 20')+' Z" fill="'+f+'"/><path d="M-9 22 L-11 46 M9 22 L11 46" fill="none"/><path d="M-5 -42 h1 M5 -42 h1 M-5 -34 q5 4 10 0" fill="none"/></g>';}
+var B={
+mann:function(){return mensch('#5b8c5a',false);},
+frau:function(){return mensch('#8a5bb0',true);},
+koch:function(){return '<g transform="translate(0 8) scale(.82)" '+K+'><path d="M-9 22 L-11 46 M9 22 L11 46" fill="none"/><path d="M-18 -22 H18 L17 24 H-17 Z" fill="#fff"/><path d="M-6 -12 h.5 M6 -12 h.5 M-6 0 h.5 M6 0 h.5 M-6 12 h.5 M6 12 h.5" stroke-width="5"/><circle cx="0" cy="-40" r="15" fill="#f1c7a0"/><path d="M-5 -42 h1 M5 -42 h1 M-5 -34 q5 4 10 0" fill="none"/><path d="M-13 -50 V-62 C-30 -64 -24 -86 -9 -79 C-6 -92 8 -92 10 -79 C25 -86 30 -64 13 -62 V-50 Z" fill="#fff"/><path d="M18 -14 L34 -4" fill="none"/><path d="M34 -4 L42 -26" stroke="#8a5a2b" stroke-width="5"/><ellipse cx="45" cy="-33" rx="7" ry="10" fill="#c08a50"/><path d="M-18 -14 L-30 6" fill="none"/><path d="M-60 8 H-28 V26 Q-28 32 -34 32 H-54 Q-60 32 -60 26 Z M-64 8 H-24" fill="#9aa4ae"/></g>';},
+kind:function(){return '<g transform="translate(0 12) scale(.72)">'+mensch('#e0b02e',false)+'</g>';},
+hund:function(){return '<g '+K+' fill="#b9824f"><path d="M-30 6 Q-44 -6 -38 -18" fill="none"/><rect x="-32" y="0" width="46" height="24"/><path d="M-26 24 v18 M6 24 v18" fill="none"/><circle cx="24" cy="-6" r="17"/><path d="M13 -18 l-7 18 l12 -6 Z" fill="#7a4a24"/><circle cx="29" cy="-10" r="2" fill="#17202a"/><circle cx="40" cy="-2" r="4" fill="#17202a"/></g>';},
+katze:function(){return '<g '+K+' fill="#9aa4ae"><path d="M-22 30 Q-44 26 -34 2" fill="none"/><ellipse cx="0" cy="24" rx="23" ry="18"/><circle cx="10" cy="-4" r="17"/><path d="M-4 -14 l-1 -18 l13 11 Z M14 -21 l13 -11 l-1 19 Z"/><path d="M4 -6 h2 M16 -6 h2 M8 3 q3 3 6 0 M24 0 l13 -3 M24 4 l13 3" fill="none"/></g>';},
+apfel:function(){return '<g '+K+'><path d="M0 4 C-34 -18 -40 44 -8 40 Q0 36 8 40 C40 44 34 -18 0 4 Z" fill="#d93a30"/><path d="M0 4 q0 -14 8 -20" fill="none"/><path d="M4 -6 q14 -14 22 -3 q-12 9 -22 3" fill="#4d9b3a"/></g>';},
+ball:function(){return '<g '+K+' fill="#fff"><circle cx="0" cy="18" r="25"/><path d="M0 6 l12 9 l-5 14 h-14 l-5 -14 Z" fill="#17202a"/><path d="M0 6 v-13 M12 15 l12 -5 M7 29 l8 11 M-7 29 l-8 11 M-12 15 l-12 -5" fill="none"/></g>';},
+buch:function(){return '<g '+K+' fill="#fff"><path d="M0 -4 Q-18 -16 -36 -6 V36 Q-18 26 0 38 Q18 26 36 36 V-6 Q18 -16 0 -4 Z"/><path d="M0 -4 V38 M-27 4 q9 -4 18 2 M-27 16 q9 -4 18 2 M9 6 q9 -6 18 -2 M9 18 q9 -6 18 -2" fill="none"/></g>';},
+auto:function(){return '<g '+K+'><path d="M-40 28 V6 H-24 L-12 -14 H20 L32 6 H40 V28 Z" fill="#2f7fd0"/><path d="M-10 -8 H3 V6 H-18 Z M9 -8 H17 L25 6 H9 Z" fill="#fff"/><circle cx="-22" cy="30" r="10" fill="#444"/><circle cx="22" cy="30" r="10" fill="#444"/></g>';},
+kaffee:function(){return '<g '+K+' fill="#fff"><path d="M-22 4 H18 V30 Q18 42 6 42 H-10 Q-22 42 -22 30 Z"/><path d="M18 12 q18 0 12 14 q-4 8 -12 6" fill="none"/><path d="M-12 -4 q-8 -9 0 -18 M4 -4 q-8 -9 0 -18" fill="none"/></g>';}
+};
+function fig(n,x,cls){return '<g transform="translate('+x+' 80)"><g class="'+(cls||'')+'">'+B[n]()+'</g></g>';}
+function txt(x,y,t,c,cls,mk){return '<g class="'+(cls||'')+'"><text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="17" font-weight="bold" fill="'+c+'"'+(mk?' data-m="'+mk+'"':'')+'>'+t+'</text></g>';}
+/* N = einfach, A = gestrichelt, V = doppelt unterstrichen */
+function unter(){
+ var l=document.querySelectorAll('text[data-m]');
+ for(var i=0;i<l.length;i++){
+  var t=l[i],m=t.getAttribute('data-m'),b=t.getBBox(),y=(+t.getAttribute('y'))+4;
+  var strich=function(yy){var e=document.createElementNS('http://www.w3.org/2000/svg','line');e.setAttribute('x1',b.x);e.setAttribute('x2',b.x+b.width);e.setAttribute('y1',yy);e.setAttribute('y2',yy);e.setAttribute('stroke',t.getAttribute('fill'));e.setAttribute('stroke-width',m==='V'?1.5:2.5);if(m==='A')e.setAttribute('stroke-dasharray','6 4');t.parentNode.appendChild(e);};
+  if(m==='V'){strich(y-1);strich(y+3);}else strich(y);
+  t.removeAttribute('data-m');
+ }
+}
+function springt(){return '<svg viewBox="0 0 360 190" role="img" aria-label="Das Kind springt"><path d="M110 148 H250" '+K+'/><g class="sprung"><g '+K+'><path d="M168 62 L146 36 M192 62 L214 36" fill="none"/><path d="M168 56 H192 L196 92 H164 Z" fill="#e0b02e"/><path d="M171 92 L154 106 L166 119 M189 92 L206 106 L194 119" fill="none"/><circle cx="180" cy="39" r="15" fill="#f1c7a0"/><path d="M175 36 h1 M185 36 h1 M173 43 q7 8 14 0" fill="none"/></g></g><path d="M150 130 v12 M180 130 v13 M210 130 v12" stroke="#56626f" stroke-width="3" stroke-linecap="round"/>'+txt(180,174,'das Kind','#17202a')+'</svg>';}
+function weint(){
+ var t=function(x,y){return '<path d="M'+x+' '+y+' q-9 13 0 16 q9 -3 0 -16 Z" fill="#4aa3f0" stroke="#0b5cad" stroke-width="1.5"/>';};
+ return '<svg viewBox="0 0 360 180" role="img" aria-label="Ein Kind weint"><g '+K+'><path d="M164 82 H196 L200 122 H160 Z" fill="#e0b02e"/><path d="M171 122 L169 144 M189 122 L191 144" fill="none"/><circle cx="180" cy="48" r="32" fill="#f1c7a0"/><path d="M162 33 l12 -6 M198 33 l-12 -6" fill="none"/><path d="M161 43 q7 -7 14 0 M185 43 q7 -7 14 0" fill="none"/><path d="M168 70 Q180 50 192 70 Q180 64 168 70 Z" fill="#7a2a2a"/></g>'+t(165,47)+t(195,47)+'<g class="trop">'+t(153,62)+t(207,62)+'</g>'+txt(180,170,'?','#17202a')+'</svg>';}
+function schlaeft(){return einzel('katze','Katze').replace('</svg>','<g stroke="#9aa4ae" stroke-width="7"><path d="M184 76 h12 M196 76 h12"/></g><g '+K+' stroke-width="2" fill="none"><path d="M183 75 q5 5 10 0 M197 75 q5 5 10 0"/></g>'+txt(222,58,'z','#17202a','anim d1')+txt(238,42,'Z','#17202a','anim d2')+txt(258,24,'Z','#17202a','anim d3')+'</svg>');}
+function morgen(){return einzel('kaffee','jeden Morgen').replace('fill="#17202a">jeden','fill="#b84a00" data-m="A">jeden').replace('</svg>','<path d="M236 112 H324" '+K+'/><path d="M256 112 a24 24 0 0 1 48 0 Z" fill="#f5c518" '+K+'/><path d="M280 76 V64 M250 88 l-9 -9 M310 88 l9 -9 M240 104 l-11 -3 M320 104 l11 -3" '+K+'/></svg>');}
+function bellt(){return einzel('hund','?').replace('</svg>',txt(288,50,'Wau! Wau!','#17202a','anim d1')+'</svg>');}
+/* a = wer handelt, o = was/wen; rechtsHandelt = Handelnder steht rechts */
+function szene(a,o,verb,la,lo,rechtsHandelt){
+ var xa=rechtsHandelt?290:70,xo=rechtsHandelt?70:290,v=rechtsHandelt?-1:1;
+ var s='<svg viewBox="0 0 360 190" role="img" aria-label="'+(la||a)+' '+verb+' '+(lo||o)+'">';
+ s+=fig(a,xa,'wipp')+fig(o,xo);
+ s+='<line class="zug" x1="'+(180-55*v)+'" y1="85" x2="'+(180+45*v)+'" y2="85" stroke="#17202a" stroke-width="5"/>';
+ s+='<polygon class="spitze" points="'+(180+60*v)+',85 '+(180+42*v)+',74 '+(180+42*v)+',96" fill="#17202a"/>';
+ s+=txt(180,70,verb,'#17202a','anim d2','V');
+ if(la){s+=txt(xa,150,la,'#0b5cad','anim d1','N')+txt(xa,172,'Wer?','#0b5cad','anim d1');}
+ if(lo){s+=txt(xo,150,lo,'#b84a00','anim d3','A')+txt(xo,172,'Wen? / Was?','#b84a00','anim d3');}
+ return s+'</svg>';
+}
+function einzel(n,l){return '<svg viewBox="0 0 360 180" role="img" aria-label="'+l+'">'+fig(n,180,'wipp')+txt(180,155,l,'#17202a','anim d2')+'</svg>';}
+function gleich(a,b,l,r,m){return '<svg viewBox="0 0 360 180" role="img" aria-label="'+l+' '+m+' '+r+'">'+fig(a,70)+fig(b,290,'wipp')+txt(180,80,m,'#17202a','anim d2','V')+txt(180,108,'=','#17202a','anim d2 big')+txt(70,160,l,'#0b5cad','anim d1','N')+txt(290,160,r,'#0b5cad','anim d3','N')+'</svg>';}
+var N=function(t){return '<span class="bN">'+t+'</span>';},A=function(t){return '<span class="bA">'+t+'</span>';},V=function(t){return '<span class="V">'+t+'</span>';};
+function satz(t,d){return '<div class="satz anim '+(d||'')+'">'+t+'</div>';}
+
+/* ---------- Aufgaben ---------- */
+function m(q,o,why,pic){return {t:'mc',q:q,o:o,why:why,pic:pic};} /* o[0] ist richtig */
+function tp(q,parts,a,why){return {t:'tap',q:q,o:parts,a:a,why:why};}
+function bd(q,p1,p2,why){return {t:'bild',q:q,o:[p1,p2],why:why};} /* p1 richtig */
+var WER='Tippe an: <b>Wer</b> macht etwas?',WAS='Tippe an: <b>Wen oder was?</b> (Akkusativ)';
+
+/* ---------- Lernschritte ---------- */
+var S=[
+{titel:'Wer macht etwas?',info:function(){return '<p>Der <span class="N">Nominativ</span> sagt: <b>Wer macht etwas?</b></p>'+springt()+satz(N('Das Kind')+' '+V('springt')+'.','d1')+'<p><b>Wer</b> springt? → '+N('Das Kind')+'.</p><p>Bei Sachen fragen wir <b>Was?</b><br>'+N('Das Auto')+' '+V('fährt')+'. <b>Was</b> fährt? → Das Auto.</p><p>Das nennt man auch <b>Subjekt</b>. Fast jeder Satz hat ein Subjekt.</p>';},
+ex:[tp(WER,['Der Mann','schläft','.'],0,'Wer schläft? Der Mann.'),
+ tp(WER,['Heute','kocht','die Frau','.'],2,'Wer kocht? Die Frau. Das Subjekt steht nicht immer am Anfang.'),
+ tp('Tippe an: <b>Was</b> ist neu?',['Das Buch','ist','neu','.'],0,'Was ist neu? Das Buch.'),
+ m('___ weint.',['Das Kind','Den Kind'],'Wer weint? → Nominativ: das Kind.',weint()),
+ m('___ bellt.',['Der Hund','Den Hund'],'Wer bellt? → Nominativ: der Hund.',bellt())]},
+
+{titel:'Die Artikel im Nominativ',info:function(){return '<p>So sehen die Artikel im <span class="N">Nominativ</span> aus:</p><table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr><tr><th>bestimmt</th><td>der</td><td>die</td><td>das</td><td>die</td></tr><tr><th>unbestimmt</th><td>ein</td><td>eine</td><td>ein</td><td>–</td></tr><tr><th>negativ</th><td>kein</td><td>keine</td><td>kein</td><td>keine</td></tr></table>'+bellt().replace('>?<','>der Hund<')+satz(N('Ein Hund')+' '+V('bellt')+'. '+N('Der Hund')+' '+V('ist')+' klein.','d3');},
+ex:[m('___ Katze schläft.',['Die','Der','Das'],'die Katze (feminin)',schlaeft()),
+ m('___ Ball ist rund.',['Der','Die','Das'],'der Ball (maskulin)',einzel('ball','Ball')),
+ m('___ Auto ist blau.',['Das','Der','Die'],'das Auto (neutral)',einzel('auto','Auto')),
+ m('Hier liegt ___ Apfel.',['ein','eine','einen'],'der Apfel → ein Apfel (Nominativ: Was liegt hier?)'),
+ m('Da kommt ___ Frau.',['eine','ein','einen'],'die Frau → eine Frau')]},
+
+{titel:'Nach sein und werden',info:function(){return '<p>Nach <b>sein</b> und <b>werden</b> steht auch der <span class="N">Nominativ</span>.</p>'+gleich('mann','koch','Er','ein Koch','ist')+satz(N('Er')+' '+V('ist')+' '+N('ein Koch')+'.','d4')+'<p>Beide Teile sind <b>eine</b> Person oder Sache. Darum: zweimal Nominativ.</p><p class="satz">'+N('Das')+' '+V('ist')+' '+N('ein Ball')+'.<br>'+N('Paul')+' '+V('wird')+' '+N('ein guter Lehrer')+'.</p>';},
+ex:[m('Das ist ___ Hund.',['ein','einen'],'Nach „ist“ steht der Nominativ.',einzel('hund','Das ist …')),
+ m('Herr Kaya ist ___ Nachbar.',['mein','meinen'],'sein → Nominativ: mein Nachbar.'),
+ m('Er wird ___ Arzt.',['ein','einen'],'werden → Nominativ.'),
+ m('Der Mann da ist ___ Bruder.',['mein','meinen'],'sein → Nominativ: mein Bruder.'),
+ m('Das ist ___ Ball.',['kein','keinen'],'sein → Nominativ.')]},
+
+{titel:'Akkusativ: Wen oder was?',info:function(){return '<p>Jemand macht etwas <b>mit</b> einer Sache oder Person. Diese Sache oder Person steht im <span class="A">Akkusativ</span>.</p>'+szene('frau','apfel','isst','die Frau','den Apfel')+satz(N('Die Frau')+' '+V('isst')+' '+A('den Apfel')+'.','d4')+'<p>1. <b>Wer</b> isst? → '+N('die Frau')+' (Nominativ)<br>2. <b>Was</b> isst die Frau? → '+A('den Apfel')+' (Akkusativ)</p><p>Bei Personen fragen wir <b>Wen?</b> Bei Sachen fragen wir <b>Was?</b></p><p>Das nennt man auch <b>Akkusativ-Objekt</b>.</p>';},
+ex:[tp(WAS,['Der Mann','trinkt','den Kaffee','.'],2,'Was trinkt der Mann? Den Kaffee.'),
+ tp(WAS,['Das Kind','sucht','die Katze','.'],2,'Wen sucht das Kind? Die Katze.'),
+ tp(WER,['Die Frau','kauft','das Auto','.'],0,'Wer kauft? Die Frau (Nominativ).'),
+ tp(WAS,['Ein Buch','liest','der Mann','.'],0,'Was liest der Mann? Ein Buch. Das Objekt kann am Anfang stehen.'),
+ m('Der Hund sieht den Ball. „den Ball“ ist …',['Akkusativ','Nominativ'],'Was sieht der Hund? Den Ball.',szene('hund','ball','sieht'))]},
+
+{titel:'Nur maskulin ändert sich',info:function(){return '<p>Gute Nachricht: Im Akkusativ ändert sich <b>nur maskulin</b>.</p><p class="satz big">der → de<span class="flieg A">n</span><br>ein → eine<span class="flieg A">n</span><br>kein → keine<span class="flieg A">n</span><br>mein → meine<span class="flieg A">n</span></p><table><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr><tr><th><span class="N">Nom.</span></th><td>der / ein</td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr><tr><th><span class="A">Akk.</span></th><td class="ch">den / einen</td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr></table>'+szene('mann','ball','hat','der Mann','einen Ball');},
+ex:[m('Ich kaufe ___ Apfel.',['einen','ein','eine'],'der Apfel → Akkusativ: einen Apfel.',einzel('apfel','der Apfel')),
+ m('Ich kaufe ___ Buch.',['ein','einen','eine'],'das Buch: keine Änderung.',einzel('buch','das Buch')),
+ m('Sie hat ___ Katze.',['eine','einen','ein'],'die Katze: keine Änderung.',einzel('katze','die Katze')),
+ m('Er sieht ___ Hund.',['den','der','dem'],'der Hund → den Hund.',szene('mann','hund','sieht')),
+ m('Wir haben ___ Auto.',['kein','keinen','keine'],'das Auto → kein Auto.'),
+ m('Ich trinke ___ Kaffee.',['keinen','kein','keine'],'der Kaffee → keinen Kaffee.',einzel('kaffee','der Kaffee')),
+ m('Du suchst ___ Ball.',['deinen','dein','deine'],'der Ball → deinen Ball.'),
+ m('Die Kinder lesen ___ Bücher.',['die','den','der'],'Plural: keine Änderung.')]},
+
+{titel:'Wer macht was mit wem?',info:function(){return '<p>Der Platz im Satz entscheidet <b>nicht</b>. Der <b>Artikel</b> zeigt, wer etwas macht.</p>'+szene('hund','mann','sucht','der Hund','den Mann')+'<p class="satz">'+N('Der Hund')+' '+V('sucht')+' '+A('den Mann')+'.<br><span class="tausch1">'+A('Den Mann')+' '+V('sucht')+' '+N('der Hund')+'.</span></p><p>Beide Sätze: <b>Der Hund sucht.</b></p><p><span class="N">der</span> = Er macht etwas.<br><span class="A">den</span> = Nicht er sucht. Jemand sucht <b>ihn</b>.</p><p>Achtung: <b>die</b> und <b>das</b> sehen in beiden Fällen gleich aus. Dann hilft der andere Artikel oder der Sinn.</p>';},
+ex:[bd('Der Mann sucht den Hund.',szene('mann','hund','sucht'),szene('hund','mann','sucht'),'„Der Mann“ sucht. Der Pfeil geht vom Mann zum Hund.'),
+ bd('Den Mann sucht der Hund.',szene('hund','mann','sucht',0,0,true),szene('mann','hund','sucht',0,0,false),'„der Hund“ ist Nominativ: Der Hund sucht.'),
+ bd('Den Hund ruft das Kind.',szene('kind','hund','ruft',0,0,true),szene('hund','kind','ruft'),'„den Hund“ ist Akkusativ: Das Kind ruft.'),
+ m('Den Vater besucht der Sohn. Wer kommt zu Besuch?',['der Sohn','der Vater'],'„der Sohn“ = Nominativ.'),
+ m('Den Chef fragt der Kollege. Wer fragt?',['der Kollege','der Chef'],'„der Kollege“ = Nominativ.')]},
+
+{titel:'Pronomen: ich – mich',info:function(){return '<p>Auch Pronomen haben Nominativ und Akkusativ.</p><table><tr><th><span class="N">Nom.</span></th><th><span class="A">Akk.</span></th></tr><tr><td>ich</td><td>mich</td></tr><tr><td>du</td><td>dich</td></tr><tr><td>er</td><td class="ch">ihn</td></tr><tr><td>sie</td><td>sie</td></tr><tr><td>es</td><td>es</td></tr><tr><td>wir</td><td>uns</td></tr><tr><td>ihr</td><td>euch</td></tr><tr><td>sie / Sie</td><td>sie / Sie</td></tr></table>'+szene('frau','mann','sieht','sie','ihn')+satz(N('Sie')+' '+V('sieht')+' '+A('ihn')+'.','d4');},
+ex:[m('Wo ist der Ball? Ich finde ___ nicht.',['ihn','er','es'],'der Ball → Akkusativ: ihn.'),
+ m('Das Buch ist gut. Ich lese ___.',['es','ihn','sie'],'das Buch → es.'),
+ m('Ich bin hier. Siehst du ___?',['mich','ich','mir'],'Wen siehst du? mich.'),
+ m('___ liebt die Katze.',['Er','Ihn'],'Wer liebt? → Nominativ: er.',szene('mann','katze','liebt')),
+ m('Wir warten hier. Holst du ___ ab?',['uns','wir','euch'],'wir → uns.'),
+ m('Die Frau ist nett. Ich kenne ___.',['sie','ihn','es'],'die Frau → sie.')]},
+
+{titel:'Welche Verben?',info:function(){return '<p>Viele Verben brauchen den <span class="A">Akkusativ</span>:</p><p class="satz">'+'<b>haben</b>'+' '+'<b>brauchen</b>'+' '+'<b>kaufen</b>'+' '+'<b>essen</b>'+' '+'<b>trinken</b>'+' '+'<b>sehen</b>'+' '+'<b>suchen</b>'+' '+'<b>lesen</b>'+' '+'<b>es gibt</b>'+'</p>'+szene('kind','buch','braucht','das Kind','ein Buch')+'<p class="satz">Es '+V('gibt')+' '+A('einen Park')+'.</p><p><b>Aber:</b> '+'<b>sein</b>'+' und '+'<b>werden</b>'+' → <span class="N">Nominativ</span>.</p><p class="satz">Da '+V('ist')+' '+N('ein Park')+'.</p>';},
+ex:[m('Ich brauche ___ Stift.',['einen','ein'],'brauchen + Akkusativ.'),
+ m('Hier gibt es ___ Supermarkt.',['einen','ein'],'es gibt + Akkusativ.'),
+ m('Hier ist ___ Supermarkt.',['ein','einen'],'sein + Nominativ.'),
+ m('Er hat ___ Termin.',['einen','ein'],'haben + Akkusativ.'),
+ m('Das ist ___ Termin.',['ein','einen'],'sein + Nominativ.'),
+ m('Welches Verb braucht den Nominativ?',['werden','kaufen','suchen'],'werden → Nominativ.')]},
+
+{titel:'Akkusativ nach Präpositionen',info:function(){return '<p>Nach diesen Wörtern steht <b>immer</b> der <span class="A">Akkusativ</span>:</p><p class="satz">'+'<b>für</b>'+' '+'<b>ohne</b>'+' '+'<b>durch</b>'+' '+'<b>gegen</b>'+' '+'<b>um</b>'+'</p>'+szene('apfel','kind','ist',0,'für das Kind')+'<p class="satz">Der Ball '+V('ist')+' '+A('für den Hund')+'.<br>Sie '+V('geht')+' '+A('ohne ihren Hund')+'.<br>Wir '+V('gehen')+' '+A('durch den Park')+'.<br>Das Auto '+V('fährt')+' '+A('gegen den Baum')+'.<br>Er '+V('läuft')+' '+A('um den Tisch')+'.</p>';},
+ex:[m('Das Geschenk ist für ___ Vater.',['den','der','dem'],'für + Akkusativ.'),
+ m('Er geht ohne ___ Hund.',['seinen','sein','seinem'],'ohne + Akkusativ.'),
+ m('Wir laufen durch ___ Wald.',['den','der','dem'],'durch + Akkusativ.'),
+ m('Die Blumen sind für ___.',['dich','du','dir'],'für + Akkusativ: dich.'),
+ m('Sie sitzen um ___ Tisch.',['den','der','dem'],'um + Akkusativ.')]},
+
+{titel:'Akkusativ bei der Zeit',info:function(){return '<p>Auch Zeit-Wörter <b>ohne Präposition</b> stehen oft im <span class="A">Akkusativ</span>.</p><p>Frage: <b>Wann? Wie oft? Wie lange?</b></p>'+morgen()+'<p class="satz">Ich '+V('trinke')+' '+A('jeden Morgen')+' Kaffee.<br>'+A('Nächsten Monat')+' '+V('habe')+' ich Urlaub.<br>Er '+V('bleibt')+' '+A('einen Tag')+'.</p><p>der Tag → <b>jeden</b> Tag<br>die Woche → <b>jede</b> Woche<br>das Jahr → <b>jedes</b> Jahr</p>';},
+ex:[m('Ich lerne ___ Tag Deutsch.',['jeden','jeder','jedes'],'der Tag → jeden Tag.'),
+ m('Sie arbeitet ___ Samstag.',['jeden','jeder','jede'],'der Samstag → jeden Samstag.'),
+ m('Wir fahren ___ Jahr nach Hause.',['jedes','jeden','jede'],'das Jahr → jedes Jahr.'),
+ m('___ Woche habe ich Prüfung.',['Nächste','Nächsten','Nächster'],'die Woche → nächste Woche.'),
+ m('Der Kurs dauert ___ Monat.',['einen','ein','eine'],'Wie lange? der Monat → einen Monat.')]},
+
+{titel:'Alles auf einen Blick',info:function(){return '<table><tr><th><span class="N">Nominativ</span></th><th><span class="A">Akkusativ</span></th></tr><tr><td>Wer macht etwas?</td><td>Wen? Was?</td></tr><tr><td>nach sein, werden</td><td>nach haben, brauchen, sehen, es gibt …</td></tr><tr><td></td><td>nach für, ohne, durch, gegen, um</td></tr><tr><td></td><td>Zeit: jeden Tag</td></tr><tr><td>der, ein</td><td class="ch">den, einen</td></tr></table>'+szene('frau','hund','ruft','die Frau','den Hund')+'<p>Jetzt kommt der <b>Abschlusstest</b>.</p>';},ex:[]}
+];
+var TEST=[ /* [Frage, Lernschritt] */
+[m('___ Mann arbeitet.',['Der','Den'],'Wer arbeitet? → Nominativ.'),0],
+[tp(WER,['Morgen','besucht','uns','der Onkel','.'],3,'Wer besucht uns? Der Onkel.'),0],
+[m('___ Lampe ist neu.',['Die','Der','Das'],'die Lampe.'),1],
+[m('Mein Bruder ist ___ Student.',['ein','einen'],'sein → Nominativ.'),2],
+[tp(WAS,['Den Schlüssel','sucht','die Frau','.'],0,'Was sucht die Frau? Den Schlüssel.'),3],
+[m('Ich nehme ___ Salat.',['einen','ein','eine'],'der Salat → einen.'),4],
+[m('Sie öffnet ___ Fenster.',['das','den','die'],'das Fenster: keine Änderung.'),4],
+[bd('Den Mann ruft die Frau.',szene('frau','mann','ruft',0,0,true),szene('mann','frau','ruft'),'„die Frau“ ruft, „den Mann“ ist Akkusativ.'),5],
+[m('Der Tisch ist schön. Ich kaufe ___.',['ihn','er','es'],'der Tisch → ihn.'),6],
+[m('In der Stadt gibt es ___ Bahnhof.',['einen','ein'],'es gibt + Akkusativ.'),7],
+[m('Der Brief ist für ___ Lehrer.',['den','der'],'für + Akkusativ.'),8],
+[m('Ich gehe ___ Freitag schwimmen.',['jeden','jeder'],'Zeit → Akkusativ.'),9]
+];
+
+var L={};
+L.ru={name:'Русский',
+ui:{intro:'Учись шаг за шагом: смотри, понимай, тренируйся.',menu:'Содержание',test:'Итоговый тест',ueben:'Тренироваться',nochmalA:'Повторить анимацию',geschafft:'Готово!',ersten:'Столько ответов верны с первой попытки.',tipp:'Совет: прочитай объяснение ещё раз.',naechster:'Следующий шаг',erklaerung:'Посмотреть объяснение',ergebnis:'Результат',wiederhole:'Повтори эти шаги:',super:'Отлично! Всё верно.',nochmalT:'Пройти тест ещё раз',nochmal:'Ещё раз',richtig:'Правильно!',falsch:'Пока нет.',weiter:'Дальше',
+luecke:'Выбери правильное слово.',wer:'Нажми: <b>кто или что</b> это делает или является таким? (номинатив)',was:'Нажми: <b>кого или что?</b> (аккузатив)',bild:'Какая картинка подходит?',verbnom:'После какого глагола нужен номинатив?',fall:'Какой это падеж?',handelt:'Кто здесь действует?'},
+titel:{wer:'Кто что-то делает?',artnom:'Артикли в номинативе',sein:'После sein и werden',akk:'Аккузатив: кого или что?',mask:'Меняется только мужской род',ordnung:'Кто что делает с кем?',pron:'Местоимения: ich – mich',verben:'Какие глаголы?',prep:'Аккузатив после предлогов',zeit:'Аккузатив и время',blick:'Всё коротко'},
+info:{wer:'<p><b>Номинатив</b> отвечает на вопрос: <b>кто что-то делает?</b> О вещах спрашиваем: <b>что?</b></p><p>Это подлежащее. Оно есть почти в каждом немецком предложении.</p>',
+artnom:'<p>В немецком перед существительным обычно стоит артикль. Он показывает род и падеж.</p><p>Учи слово всегда с артиклем: <b>der</b> Hund, <b>die</b> Katze, <b>das</b> Auto. Род часто не такой, как в русском.</p>',
+sein:'<p>После <b>sein</b> (быть) и <b>werden</b> (становиться) тоже стоит <b>номинатив</b>.</p>',
+akk:'<p>Кто-то делает что-то с предметом или человеком. Этот предмет или человек стоит в <b>аккузативе</b> (как винительный падеж).</p>',
+mask:'<p>В аккузативе меняется <b>только мужской род</b>: der → <b>den</b>, ein → <b>einen</b>. Это и для вещей, и для людей.</p>',
+ordnung:'<p>Кто действует, показывает <b>артикль</b>, а не только место в предложении. <b>der</b> = он действует. <b>den</b> = действие направлено на него.</p><p>У <b>die</b> и <b>das</b> обе формы одинаковы.</p>',
+pron:'<p>У местоимений тоже есть номинатив и аккузатив: я – меня = ich – mich.</p><p>Род берётся от немецкого слова: <b>der</b> Ball → <b>ihn</b>.</p>',
+verben:'<p>Многие глаголы требуют <b>аккузатив</b>. После <b>sein</b> и <b>werden</b> – номинатив.</p>',
+prep:'<p>После <b>für</b> (для), <b>ohne</b> (без), <b>durch</b> (через), <b>gegen</b> (против, о), <b>um</b> (вокруг) <b>всегда</b> аккузатив.</p>',
+zeit:'<p>Слова о времени <b>без предлога</b> часто стоят в аккузативе: jeden Tag = каждый день.</p>',
+blick:'<p>Номинатив: кто действует, после sein/werden.</p><p>Аккузатив: кого/что, после für, ohne, durch, gegen, um, время.</p>'},
+r:{nom:'Кто или что делает это? → номинатив.',art:'Номинатив: der (м.), die (ж.), das (ср.), die (мн. ч.).',sein:'После sein и werden – номинатив.',akk:'Кого? Что? → аккузатив.',mask:'Мужской род: den, einen, keinen, meinen.',gleich:'Женский, средний род и мн. число не меняются.',artikel:'Артикль показывает, кто действует: der = действует.',pron:'Аккузатив: mich, dich, ihn, sie, es, uns, euch.',pronnom:'Кто действует? → номинатив: er.',verb:'После этого глагола – аккузатив.',prep:'После für, ohne, durch, gegen, um – всегда аккузатив.',zeit:'Время без предлога → аккузатив.'},
+k:[
+{id:'subj',nach:'wer',de:'Deine Sprache: Das Subjekt',t:'Русский и немецкий: подлежащее',
+x:'<p>По-русски часто можно не говорить «я» или «ты»: «Читаю».</p><p>По-немецки подлежащее <b>почти всегда нужно</b>.</p><p>Это нужно и тогда, когда подлежащее уже названо в предыдущем предложении.</p>',
+b:[['{V:Читаю}.','{N:[Ich]} {V:lese}.'],['Холодно.','{N:[Es]} {V:ist} kalt.'],['{N:Это} {N:Анна}. {V:Читает}.','{N:Das} {V:ist} {N:Anna}. {N:[Sie]} {V:liest}.']],
+e:[['Какое предложение правильное?','',['Ich komme aus Kyjiw.','Komme aus Kyjiw.'],'Нужно ich.'],['Какое предложение правильное?','',['Heute ist es kalt.','Heute ist kalt.'],'В немецком нужно es.'],['Какой вариант правильный?','',['Das ist Paul. Er wohnt in Jena.','Das ist Paul. Wohnt in Jena.'],'Анна уже названа, но sie всё равно нужно.']]},
+{id:'ist',nach:'sein',de:'Deine Sprache: „ist“ nicht vergessen',t:'Не забывай «ist»',
+x:'<p>По-русски: «Он повар» – без глагола. А ещё: «Он станет поваром» (творительный падеж).</p><p>По-немецки глагол <b>нужен</b>, а после sein и werden всегда <b>номинатив</b>.</p>',
+b:[['{N:Он} {N:повар}.','{N:Er} {V:[ist]} {N:ein Koch}.'],['{N:Он} {V:станет} врач[ом].','{N:Er} {V:wird} {N:[ein Arzt]}.']],
+e:[['Какое предложение правильное?','',['Er ist mein Bruder.','Er mein Bruder.'],'Без ist нельзя.'],['Выбери слово.','Sie wird ___ Lehrerin.',['eine','einer'],'После werden – номинатив, не творительный.']]},
+{id:'endung',nach:'akk',de:'Deine Sprache: Wo sieht man den Akkusativ?',t:'Где видно винительный падеж?',
+x:'<p>По-русски артиклей нет. Падеж видно по <b>окончанию слова</b>: книг<b>а</b> → книг<b>у</b>.</p><p>По-немецки меняется <b>артикль</b>, а само слово обычно не меняется.</p>'+"<p>Иногда аккузатив <b>не видно</b>, но в разных языках это <b>не одни и те же случаи</b>.</p><p>По-русски, например: стол, окно, дверь, столы.</p><p>По-немецки: <b>die</b>, <b>das</b>, мн. число и слова без артикля.</p>",
+b:[['{N:Анна} {V:читает} {A:книг[у]}.','{N:Anna} {V:liest} {A:ein Buch}.'],['{N:Я} {V:вижу} {A:брат[а]}.','{N:Ich} {V:sehe} {A:[den] Bruder}.'],["{N:Я} {V:вижу} {A:стол}.", "{N:Ich} {V:sehe} {A:[den] Tisch}."],["{N:Я} {V:читаю} {A:газет[у]}.", "{N:Ich} {V:lese} {A:die Zeitung}."]],
+e:[['Где в немецком виден аккузатив?','Ich sehe den Hund.',['den','Hund'],'Аккузатив показывает артикль den.'],['Выбери слово.','Er hat ___ Bruder.',['einen','ein'],'Мужской род: einen. Слово Bruder не меняется.'],["«Я покупаю стол.» Выбери слово.", "Ich kaufe ___ Tisch.", ["den", "der"], "По-русски форма не меняется, по-немецки меняется: den."],["«Я вижу сумку.» Выбери слово.", "Ich sehe ___ Tasche.", ["die", "den"], "По-русски окончание меняется, а die Tasche не меняется."]]},
+{id:'tisch',nach:'mask',de:'Deine Sprache: auch Sachen!',t:'Вещи тоже меняются',
+x:'<p>По-русски: «я вижу стол» = как «стол». «Я вижу брата» – форма меняется.</p><p>По-немецки <b>нет разницы между людьми и вещами</b>: мужской род всегда den / einen.</p>',
+b:[['{N:Это} стол. {N:Я} {V:вижу} {A:стол}.','{N:Das} {V:ist} {N:der Tisch}. {N:Ich} {V:sehe} {A:[den] Tisch}.']],
+e:[['Выбери слово.','Ich kaufe ___ Stuhl.',['einen','ein'],'Стул – вещь, но Stuhl мужского рода: einen.'],['Выбери слово.','Ich suche ___ Schlüssel.',['den','der'],'der Schlüssel → den Schlüssel.']]},
+{id:'haben',nach:'verben',de:'Deine Sprache: „haben“ und „es gibt“',t:'«У меня есть»',
+x:'<p>По-русски: «У меня есть брат» – брат в именительном падеже.</p><p>По-немецки: <b>Ich habe</b> + аккузатив. <b>Es gibt</b> + аккузатив.</p>',
+b:[['У меня есть {N:брат}.','{N:Ich} {V:habe} {A:[einen] Bruder}.'],['В городе есть {N:парк}.','In der Stadt {V:gibt} es {A:[einen] Park}.']],
+e:[['Как сказать «У меня есть компьютер»?','',['Ich habe einen Computer.','Bei mir ist ein Computer.'],'haben + аккузатив.'],['Выбери слово.','Es gibt ___ Markt.',['einen','ein'],'es gibt + аккузатив.']]},
+{id:'praep',nach:'prep',de:'Deine Sprache: Präpositionen',t:"Предлоги и падежи",
+x:"<p>Предлоги управляют падежом и в русском, и в немецком. Но падеж <b>часто не совпадает</b>. Его <b>нельзя переводить</b>.</p><p>без, для, вокруг, против + родительный, но ohne, für, um, gegen + <b>аккузатив</b>.</p><p>Учи предлог сразу с падежом.</p>",
+b:[["без брат[а]", "{A:ohne [den] Bruder}"], ["для отц[а]", "{A:für [den] Vater}"], ["вокруг стол[а]", "{A:um [den] Tisch}"], ["через {A:парк}", "{A:durch [den] Park}"]],
+e:[["Выбери слово (без брата).", "ohne ___ Bruder", ["den", "des", "dem"], "По-русски родительный, по-немецки аккузатив."], ["Выбери слово (для отца).", "für ___ Vater", ["den", "des", "dem"], "По-русски родительный, по-немецки аккузатив."], ["Выбери слово (против ветра).", "gegen ___ Wind", ["den", "des", "dem"], "По-русски родительный, по-немецки аккузатив."]]}
+]};
+L.uk={name:'Українська',
+ui:{intro:'Вчися крок за кроком: дивись, розумій, тренуйся.',menu:'Зміст',test:'Підсумковий тест',ueben:'Тренуватися',nochmalA:'Повторити анімацію',geschafft:'Готово!',ersten:'Стільки відповідей правильні з першої спроби.',tipp:'Порада: прочитай пояснення ще раз.',naechster:'Наступний крок',erklaerung:'Переглянути пояснення',ergebnis:'Результат',wiederhole:'Повтори ці кроки:',super:'Чудово! Усе правильно.',nochmalT:'Пройти тест ще раз',nochmal:'Ще раз',richtig:'Правильно!',falsch:'Поки ні.',weiter:'Далі',
+luecke:'Вибери правильне слово.',wer:'Натисни: <b>хто або що</b> це робить чи є таким? (номінатив)',was:'Натисни: <b>кого або що?</b> (акузатив)',bild:'Яка картинка підходить?',verbnom:'Після якого дієслова потрібен номінатив?',fall:'Який це відмінок?',handelt:'Хто тут діє?'},
+titel:{wer:'Хто щось робить?',artnom:'Артиклі в номінативі',sein:'Після sein і werden',akk:'Акузатив: кого або що?',mask:'Змінюється лише чоловічий рід',ordnung:'Хто що робить із ким?',pron:'Займенники: ich – mich',verben:'Які дієслова?',prep:'Акузатив після прийменників',zeit:'Акузатив і час',blick:'Усе коротко'},
+info:{wer:'<p><b>Номінатив</b> відповідає на питання: <b>хто щось робить?</b> Про речі питаємо: <b>що?</b></p><p>Це підмет. Він є майже в кожному німецькому реченні.</p>',
+artnom:'<p>У німецькій перед іменником зазвичай стоїть артикль. Він показує рід і відмінок.</p><p>Вчи слово завжди з артиклем: <b>der</b> Hund, <b>die</b> Katze, <b>das</b> Auto. Рід часто не такий, як в українській.</p>',
+sein:'<p>Після <b>sein</b> (бути) і <b>werden</b> (ставати) теж стоїть <b>номінатив</b>.</p>',
+akk:'<p>Хтось робить щось із предметом або людиною. Цей предмет або людина стоїть в <b>акузативі</b> (як знахідний відмінок).</p>',
+mask:'<p>В акузативі змінюється <b>лише чоловічий рід</b>: der → <b>den</b>, ein → <b>einen</b>. Це і для речей, і для людей.</p>',
+ordnung:'<p>Хто діє, показує <b>артикль</b>, а не тільки місце в реченні. <b>der</b> = він діє. <b>den</b> = дія спрямована на нього.</p><p>У <b>die</b> та <b>das</b> обидві форми однакові.</p>',
+pron:'<p>Займенники теж мають номінатив і акузатив: я – мене = ich – mich.</p><p>Рід береться від німецького слова: <b>der</b> Ball → <b>ihn</b>.</p>',
+verben:'<p>Багато дієслів потребують <b>акузатива</b>. Після <b>sein</b> і <b>werden</b> – номінатив.</p>',
+prep:'<p>Після <b>für</b> (для), <b>ohne</b> (без), <b>durch</b> (через, крізь), <b>gegen</b> (проти, об), <b>um</b> (навколо) <b>завжди</b> акузатив.</p>',
+zeit:'<p>Слова про час <b>без прийменника</b> часто стоять в акузативі: jeden Tag = щодня.</p>',
+blick:'<p>Номінатив: хто діє, після sein/werden.</p><p>Акузатив: кого/що, після für, ohne, durch, gegen, um, час.</p>'},
+r:{nom:'Хто або що це робить? → номінатив.',art:'Номінатив: der (ч.), die (ж.), das (с.), die (мн.).',sein:'Після sein і werden – номінатив.',akk:'Кого? Що? → акузатив.',mask:'Чоловічий рід: den, einen, keinen, meinen.',gleich:'Жіночий, середній рід і множина не змінюються.',artikel:'Артикль показує, хто діє: der = діє.',pron:'Акузатив: mich, dich, ihn, sie, es, uns, euch.',pronnom:'Хто діє? → номінатив: er.',verb:'Після цього дієслова – акузатив.',prep:'Після für, ohne, durch, gegen, um – завжди акузатив.',zeit:'Час без прийменника → акузатив.'},
+k:[
+{id:'subj',nach:'wer',de:'Deine Sprache: Das Subjekt',t:'Українська й німецька: підмет',
+x:'<p>Українською часто можна не казати «я» чи «ти»: «Читаю».</p><p>Німецькою підмет <b>майже завжди потрібен</b>.</p><p>Це потрібно й тоді, коли підмет уже названо в попередньому реченні.</p>',
+b:[['{V:Читаю}.','{N:[Ich]} {V:lese}.'],['Холодно.','{N:[Es]} {V:ist} kalt.'],['{N:Це} {N:Анна}. {V:Читає}.','{N:Das} {V:ist} {N:Anna}. {N:[Sie]} {V:liest}.']],
+e:[['Яке речення правильне?','',['Ich komme aus Lwiw.','Komme aus Lwiw.'],'Потрібно ich.'],['Яке речення правильне?','',['Heute ist es kalt.','Heute ist kalt.'],'У німецькій потрібно es.'],['Який варіант правильний?','',['Das ist Paul. Er wohnt in Jena.','Das ist Paul. Wohnt in Jena.'],'Анну вже названо, але sie все одно потрібно.']]},
+{id:'ist',nach:'sein',de:'Deine Sprache: „ist“ nicht vergessen',t:'Не забувай «ist»',
+x:'<p>Українською: «Він кухар» – без дієслова. А ще: «Він стане лікарем» (орудний відмінок).</p><p>Німецькою дієслово <b>потрібне</b>, а після sein і werden завжди <b>номінатив</b>.</p>',
+b:[['{N:Він} {N:кухар}.','{N:Er} {V:[ist]} {N:ein Koch}.'],['{N:Він} {V:стане} лікар[ем].','{N:Er} {V:wird} {N:[ein Arzt]}.']],
+e:[['Яке речення правильне?','',['Er ist mein Bruder.','Er mein Bruder.'],'Без ist не можна.'],['Вибери слово.','Sie wird ___ Lehrerin.',['eine','einer'],'Після werden – номінатив, не орудний.']]},
+{id:'endung',nach:'akk',de:'Deine Sprache: Wo sieht man den Akkusativ?',t:'Де видно знахідний відмінок?',
+x:'<p>В українській немає артиклів. Відмінок видно за <b>закінченням слова</b>: книг<b>а</b> → книг<b>у</b>.</p><p>У німецькій змінюється <b>артикль</b>, а саме слово зазвичай не змінюється.</p>'+"<p>Інколи акузатив <b>не видно</b>, але в різних мовах це <b>не ті самі випадки</b>.</p><p>В українській, наприклад: стіл, вікно, ніч, столи.</p><p>У німецькій: <b>die</b>, <b>das</b>, множина та слова без артикля.</p>",
+b:[['{N:Анна} {V:читає} {A:книг[у]}.','{N:Anna} {V:liest} {A:ein Buch}.'],['{N:Я} {V:бачу} {A:брат[а]}.','{N:Ich} {V:sehe} {A:[den] Bruder}.'],["{N:Я} {V:бачу} {A:стіл}.", "{N:Ich} {V:sehe} {A:[den] Tisch}."],["{N:Я} {V:читаю} {A:газет[у]}.", "{N:Ich} {V:lese} {A:die Zeitung}."]],
+e:[['Де в німецькій видно акузатив?','Ich sehe den Hund.',['den','Hund'],'Акузатив показує артикль den.'],['Вибери слово.','Er hat ___ Bruder.',['einen','ein'],'Чоловічий рід: einen. Слово Bruder не змінюється.'],["«Я купую стіл.» Вибери слово.", "Ich kaufe ___ Tisch.", ["den", "der"], "В українській форма не змінюється, у німецькій змінюється: den."],["«Я бачу сумку.» Вибери слово.", "Ich sehe ___ Tasche.", ["die", "den"], "В українській закінчення змінюється, а die Tasche не змінюється."]]},
+{id:'tisch',nach:'mask',de:'Deine Sprache: auch Sachen!',t:'Речі теж змінюються',
+x:'<p>Українською: «я бачу стіл» – форма не змінюється. «Я бачу брата» – змінюється.</p><p>У німецькій <b>немає різниці між людьми й речами</b>: чоловічий рід завжди den / einen.</p>',
+b:[['{N:Це} стіл. {N:Я} {V:бачу} {A:стіл}.','{N:Das} {V:ist} {N:der Tisch}. {N:Ich} {V:sehe} {A:[den] Tisch}.']],
+e:[['Вибери слово.','Ich kaufe ___ Stuhl.',['einen','ein'],'Стілець – річ, але Stuhl чоловічого роду: einen.'],['Вибери слово.','Ich suche ___ Schlüssel.',['den','der'],'der Schlüssel → den Schlüssel.']]},
+{id:'haben',nach:'verben',de:'Deine Sprache: „haben“ und „es gibt“',t:'«У мене є»',
+x:'<p>Українською: «У мене є брат» – брат у називному відмінку.</p><p>Німецькою: <b>Ich habe</b> + акузатив. <b>Es gibt</b> + акузатив.</p>',
+b:[['У мене є {N:брат}.','{N:Ich} {V:habe} {A:[einen] Bruder}.'],['У місті є {N:парк}.','In der Stadt {V:gibt} es {A:[einen] Park}.']],
+e:[['Як сказати «У мене є комп’ютер»?','',['Ich habe einen Computer.','Bei mir ist ein Computer.'],'haben + акузатив.'],['Вибери слово.','Es gibt ___ Markt.',['einen','ein'],'es gibt + акузатив.']]},
+{id:'praep',nach:'prep',de:'Deine Sprache: Präpositionen',t:"Прийменники та відмінки",
+x:"<p>Прийменники керують відмінком і в українській, і в німецькій. Але відмінок <b>часто не збігається</b>. Його <b>не можна перекладати</b>.</p><p>без, для, навколо, проти + родовий, але ohne, für, um, gegen + <b>акузатив</b>.</p><p>Вчи прийменник одразу з відмінком.</p>",
+b:[["без брат[а]", "{A:ohne [den] Bruder}"], ["для батьк[а]", "{A:für [den] Vater}"], ["навколо стол[а]", "{A:um [den] Tisch}"], ["через {A:парк}", "{A:durch [den] Park}"]],
+e:[["Вибери слово (без брата).", "ohne ___ Bruder", ["den", "des", "dem"], "В українській родовий, у німецькій акузатив."], ["Вибери слово (для батька).", "für ___ Vater", ["den", "des", "dem"], "В українській родовий, у німецькій акузатив."], ["Вибери слово (проти вітру).", "gegen ___ Wind", ["den", "des", "dem"], "В українській родовий, у німецькій акузатив."]]}
+]};
+L.en={name:'English',
+ui:{intro:'Learn step by step: look, understand, practise.',menu:'Overview',test:'Final test',ueben:'Practise',nochmalA:'Play animation again',geschafft:'Done!',ersten:'This many answers were right on the first try.',tipp:'Tip: read the explanation again.',naechster:'Next step',erklaerung:'See the explanation',ergebnis:'Result',wiederhole:'Repeat these steps:',super:'Great! All correct.',nochmalT:'Take the test again',nochmal:'Once more',richtig:'Correct!',falsch:'Not yet.',weiter:'Continue',
+luecke:'Choose the right word.',wer:'Tap: <b>who or what</b> does it or is like that? (nominative)',was:'Tap: <b>whom or what?</b> (accusative)',bild:'Which picture fits?',verbnom:'Which verb needs the nominative?',fall:'Which case is it?',handelt:'Who is doing the action?'},
+titel:{wer:'Who does something?',artnom:'Articles in the nominative',sein:'After sein and werden',akk:'Accusative: whom or what?',mask:'Only masculine changes',ordnung:'Who does what to whom?',pron:'Pronouns: ich – mich',verben:'Which verbs?',prep:'Accusative after prepositions',zeit:'Accusative and time',blick:'All at a glance'},
+info:{wer:'<p>The <b>nominative</b> tells us <b>who does something</b>. For things we ask <b>what?</b></p><p>It is the subject.</p>',
+artnom:'<p>German nouns have a gender: <b>der</b> (masculine), <b>die</b> (feminine), <b>das</b> (neuter). English has only “the”.</p><p>Always learn a noun with its article.</p>',
+sein:'<p>After <b>sein</b> (to be) and <b>werden</b> (to become) we also use the <b>nominative</b>.</p>',
+akk:'<p>Someone does something to a thing or person. That thing or person is in the <b>accusative</b> (the direct object).</p>',
+mask:'<p>In the accusative <b>only masculine changes</b>: der → <b>den</b>, ein → <b>einen</b>. This is true for people and things.</p>',
+ordnung:'<p>The <b>article</b> shows who is acting. <b>der</b> = he acts. <b>den</b> = the action is done to him.</p><p><b>die</b> and <b>das</b> look the same in both cases.</p>',
+pron:'<p>Like I – me: ich – mich.</p><p>The pronoun follows the German gender: <b>der</b> Ball → <b>ihn</b> (it).</p>',
+verben:'<p>Many verbs need the <b>accusative</b>. After <b>sein</b> and <b>werden</b> use the nominative.</p>',
+prep:'<p>After <b>für</b> (for), <b>ohne</b> (without), <b>durch</b> (through), <b>gegen</b> (against), <b>um</b> (around) we <b>always</b> use the accusative.</p>',
+zeit:'<p>Time words <b>without a preposition</b> are often accusative: jeden Tag = every day.</p>',
+blick:'<p>Nominative: who acts, after sein/werden.</p><p>Accusative: whom/what, after für, ohne, durch, gegen, um, time.</p>'},
+r:{nom:'Who or what does it? → nominative.',art:'Nominative: der (m), die (f), das (n), die (plural).',sein:'After sein and werden: nominative.',akk:'Whom? What? → accusative.',mask:'Masculine: den, einen, keinen, meinen.',gleich:'Feminine, neuter and plural do not change.',artikel:'The article shows who acts: der = acts.',pron:'Accusative: mich, dich, ihn, sie, es, uns, euch.',pronnom:'Who acts? → nominative: er.',verb:'This verb takes the accusative.',prep:'für, ohne, durch, gegen, um: always accusative.',zeit:'Time without a preposition → accusative.'},
+k:[
+{id:'be',nach:'sein',de:'Deine Sprache: „It’s me“',t:'“It’s me” is different in German',
+x:'<p>In everyday English you say “It’s me” or “That’s him”.</p><p>In German, after sein it is <b>nominative</b>: <b>ich</b>, <b>er</b>.</p>',
+b:[['It’s {N:[me]}.','{N:Ich} {V:bin}’s. / Das {V:bin} {N:[ich]}.'],['That’s {N:[him]}.','{N:Das} {V:ist} {N:[er]}.']],
+e:[['Choose the right word.','Das ist ___.',['er','ihn'],'After sein: nominative.'],['Choose the right word.','Wer ist da? – ___ bin es.',['Ich','Mich'],'Nominative: ich.']]},
+{id:'sichtbar',nach:'akk',de:'Deine Sprache: Wo sieht man den Akkusativ?',t:'Where can you see the accusative?',
+x:'<p>In English you see it only in pronouns: he – <b>him</b>. Nouns and “the” never change.</p><p>In German you also see it in the <b>article</b>.</p>'+"<p>Sometimes the accusative is <b>not visible</b>, but not in the <b>same cases</b> in both languages.</p><p>English: nouns, “you” and “it” do not change.</p><p>German: <b>die</b>, <b>das</b>, plural and nouns without an article do not change.</p>",
+b:[['{N:He} {V:sees} {A:[him]}.','{N:Er} {V:sieht} {A:[ihn]}.'],['{N:The man} {V:sees} {A:the man}.','{N:Der Mann} {V:sieht} {A:[den] Mann}.'],["{N:I} {V:see} {A:you}.", "{N:Ich} {V:sehe} {A:[dich]}."],["{N:I} {V:see} {A:[her]}.", "{N:Ich} {V:sehe} {A:sie}."]],
+e:[['Choose the right word.','Der Lehrer fragt ___ Schüler.',['den','der'],'The object is masculine: den.'],["“I know you.” Choose the right word.", "Ich kenne ___.", ["dich", "du"], "English “you” stays the same, German du changes: dich."],["“I see her.” Choose the right word.", "Ich sehe ___.", ["sie", "ihr"], "English changes (she → her), German sie stays the same."]]},
+{id:'position',nach:'ordnung',de:'Deine Sprache: die Wortstellung',t:'Word order',
+x:'<p>In English the <b>position</b> shows who acts: “The dog sees the man.”</p><p>In German the object can come first. Look at the <b>article</b>.</p>',
+p:function(){return szene('hund','mann','sieht',0,0);},
+b:[['{N:The dog} {V:sees} {A:the man}.','{A:[Den] Mann} {V:sieht} {N:[der] Hund}.']],
+e:[['What does this mean?','Den Mann sieht der Hund.',['The dog sees the man.','The man sees the dog.'],'“der Hund” is nominative, so the dog is looking.'],['What does this mean?','Den Vater ruft der Sohn.',['The son calls the father.','The father calls the son.'],'“der Sohn” is nominative.']]},
+{id:'gibt',nach:'verben',de:'Deine Sprache: „there is“',t:'“There is”',
+x:'<p>“There is a park” = <b>Es gibt</b> + accusative: einen Park.</p>',
+b:[['There is {N:a park}.','Es {V:gibt} {A:[einen] Park}.']],
+e:[['Choose the right word.','Es gibt hier ___ Bahnhof.',['einen','ein'],'es gibt + accusative.']]},
+{id:'praep',nach:'prep',de:'Deine Sprache: Präpositionen',t:"Prepositions and cases",
+x:"<p>In English every preposition takes the same form: for <b>him</b>, without <b>him</b>, with <b>him</b>.</p><p>In German each preposition has its own case: ohne <b>ihn</b> (accusative), but mit <b>ihm</b> (dative, you will learn it later).</p><p>Learn each preposition with its case.</p>",
+b:[["for {A:[him]}", "{A:für [ihn]}"], ["without {A:[him]}", "{A:ohne [ihn]}"], ["with {A:[him]}", "mit [ihm]"]],
+e:[["Choose the word (without him).", "ohne ___", ["ihn", "ihm"], "für, ohne, gegen always take the accusative."], ["Choose the word (for me).", "für ___", ["mich", "mir"], "für, ohne, gegen always take the accusative."], ["Choose the word (against the wind).", "gegen ___ Wind", ["den", "dem"], "für, ohne, gegen always take the accusative."]]}
+]};
+L.tr={name:'Türkçe',
+ui:{intro:'Adım adım öğren: bak, anla, alıştırma yap.',menu:'İçindekiler',test:'Bitirme testi',ueben:'Alıştırma yap',nochmalA:'Animasyonu tekrar oynat',geschafft:'Bitti!',ersten:'İlk denemede bu kadar cevap doğruydu.',tipp:'İpucu: Açıklamayı tekrar oku.',naechster:'Sonraki adım',erklaerung:'Açıklamaya bak',ergebnis:'Sonuç',wiederhole:'Bu adımları tekrar et:',super:'Harika! Hepsi doğru.',nochmalT:'Testi tekrar yap',nochmal:'Bir daha',richtig:'Doğru!',falsch:'Henüz değil.',weiter:'Devam',
+luecke:'Doğru kelimeyi seç.',wer:'Dokun: İşi <b>kim veya ne</b> yapıyor ya da öyle olan ne? (Nominativ)',was:'Dokun: <b>Kimi veya neyi?</b> (Akkusativ)',bild:'Hangi resim uyuyor?',verbnom:'Hangi fiilden sonra Nominativ gelir?',fall:'Bu hangi hâl?',handelt:'Burada işi kim yapıyor?'},
+titel:{wer:'İşi kim yapıyor?',artnom:'Nominativ’de artikeller',sein:'sein ve werden’den sonra',akk:'Akkusativ: kimi, neyi?',mask:'Sadece eril (maskulin) değişir',ordnung:'Kim kime ne yapıyor?',pron:'Zamirler: ich – mich',verben:'Hangi fiiller?',prep:'Edatlardan sonra Akkusativ',zeit:'Zaman ve Akkusativ',blick:'Kısa özet'},
+info:{wer:'<p><b>Nominativ</b> şunu gösterir: <b>İşi kim yapıyor?</b> Eşyalar için <b>ne?</b> diye sorarız.</p><p>Bu, cümlenin öznesidir.</p>',
+artnom:'<p>Türkçede artikel ve cinsiyet yok. Almancada her ismin bir cinsiyeti var: <b>der</b> (eril), <b>die</b> (dişil), <b>das</b> (nötr).</p><p>Her kelimeyi artikeliyle öğren.</p>',
+sein:'<p><b>sein</b> (olmak) ve <b>werden</b> (bir şey olmak, -e dönüşmek) fiillerinden sonra da <b>Nominativ</b> gelir.</p>',
+akk:'<p>Biri bir şeye ya da birine bir şey yapıyor. O şey ya da kişi <b>Akkusativ</b> hâlindedir (nesne; -i hâline benzer).</p>',
+mask:'<p>Akkusativ’de <b>sadece eril</b> değişir: der → <b>den</b>, ein → <b>einen</b>. İnsanlar ve eşyalar için aynıdır.</p>',
+ordnung:'<p>İşi kimin yaptığını <b>artikel</b> gösterir. <b>der</b> = işi o yapıyor. <b>den</b> = iş ona yapılıyor.</p><p><b>die</b> ve <b>das</b> iki hâlde de aynıdır.</p>',
+pron:'<p>ben – beni = ich – mich.</p><p>Türkçede sadece “o” var. Almancada er/sie/es, kelimenin cinsiyetine göre: <b>der</b> Ball → <b>ihn</b>.</p>',
+verben:'<p>Birçok fiil <b>Akkusativ</b> ister. <b>sein</b> ve <b>werden</b>’den sonra Nominativ gelir.</p>',
+prep:'<p><b>für</b> (için), <b>ohne</b> (-siz), <b>durch</b> (içinden), <b>gegen</b> (karşı, -e doğru çarparak), <b>um</b> (etrafında) kelimelerinden sonra <b>her zaman</b> Akkusativ gelir.</p><p>Türkçede edat sonra gelir, Almancada önce: <b>für</b> den Mann = adam <b>için</b>.</p>',
+zeit:'<p><b>Edatsız</b> zaman sözleri çoğu zaman Akkusativ olur: jeden Tag = her gün.</p>',
+blick:'<p>Nominativ: işi yapan, sein/werden’den sonra.</p><p>Akkusativ: kimi/neyi, für, ohne, durch, gegen, um’dan sonra, zaman.</p>'},
+r:{nom:'İşi kim veya ne yapıyor? → Nominativ.',art:'Nominativ: der, die, das, die (çoğul).',sein:'sein ve werden’den sonra Nominativ.',akk:'Kimi? Neyi? → Akkusativ.',mask:'Eril: den, einen, keinen, meinen.',gleich:'Dişil, nötr ve çoğul değişmez.',artikel:'İşi kimin yaptığını artikel gösterir: der = yapan.',pron:'Akkusativ: mich, dich, ihn, sie, es, uns, euch.',pronnom:'İşi kim yapıyor? → Nominativ: er.',verb:'Bu fiil Akkusativ ister.',prep:'für, ohne, durch, gegen, um: her zaman Akkusativ.',zeit:'Edatsız zaman → Akkusativ.'},
+k:[
+{id:'subj',nach:'wer',de:'Deine Sprache: Das Subjekt',t:'Özneyi unutma',
+x:'<p>Türkçede özne fiilin ekinde görünür: “Geliyor<b>um</b>”. “Ben” demek gerekmez.</p><p>Almancada özne <b>neredeyse her zaman</b> söylenir.</p><p>Özne bir önceki cümlede söylenmiş olsa bile bu geçerlidir.</p>',
+b:[['{V:Geliyor[um]}.','{N:[Ich]} {V:komme}.'],['{V:Okuyor[uz]}.','{N:[Wir]} {V:lesen}.'],['{N:Bu} {N:Anna}. {V:Okuyor}.','{N:Das} {V:ist} {N:Anna}. {N:[Sie]} {V:liest}.']],
+e:[['Hangi cümle doğru?','',['Ich komme aus Izmir.','Komme aus Izmir.'],'ich gerekli.'],['Hangi cümle doğru?','',['Wir lernen Deutsch.','Lernen Deutsch.'],'wir gerekli.'],['Hangisi doğru?','',['Das ist Paul. Er wohnt in Jena.','Das ist Paul. Wohnt in Jena.'],'Anna’dan zaten söz edildi, ama sie yine gerekli.']]},
+{id:'ist',nach:'sein',de:'Deine Sprache: „ist“ nicht vergessen',t:'“ist” unutulmaz',
+x:'<p>“O aşçı.” cümlesinde fiil görünmez.</p><p>Almancada <b>ist</b> gerekir.</p>',
+b:[['{N:O} {N:aşçı}.','{N:Er} {V:[ist]} {N:ein Koch}.']],
+e:[['Hangi cümle doğru?','',['Sie ist Lehrerin.','Sie Lehrerin.'],'ist gerekli.']]},
+{id:'immer',nach:'akk',de:'Deine Sprache: immer Akkusativ',t:'Belirsiz nesne de Akkusativ',
+x:'<p>Türkçede -i eki sadece <b>belirli</b> nesnede olur: “elma<b>yı</b> yiyorum”, ama “bir elma yiyorum” (eksiz).</p><p>Almancada nesne <b>her zaman</b> Akkusativ’dir: <b>einen</b> ve <b>den</b>.</p><p>İşaret ismin sonunda değil, <b>artikelde</b>dir.</p>'+"<p>Bazen Akkusativ <b>görünmez</b>, ama iki dilde <b>aynı durumlarda değil</b>.</p><p>Türkçede: belirsiz nesne eksizdir (“su içiyorum”).</p><p>Almancada: <b>die</b>, <b>das</b>, çoğul ve artikelsiz isimler değişmez.</p>",
+b:[['{N:Ben} bir {A:elma} {V:yiyorum}.','{N:Ich} {V:esse} {A:[einen] Apfel}.'],['{N:Ben} {A:elma[yı]} {V:yiyorum}.','{N:Ich} {V:esse} {A:[den] Apfel}.'],["{N:Ben} {A:kadın[ı]} {V:görüyorum}.", "{N:Ich} {V:sehe} {A:die Frau}."]],
+e:[['“Bir çay içiyorum.” cümlesi için seç.','Ich trinke ___ Tee.',['einen','ein'],'Belirsiz olsa da Akkusativ: einen.'],['“Arkadaşı arıyorum.” cümlesi için seç.','Ich suche ___ Freund.',['den','der'],'-ı ekinin yerine artikel değişir: den.'],["“Kadını tanıyorum.” cümlesi için seç.", "Ich kenne ___ Frau.", ["die", "den"], "Türkçede -ı eki var, ama die Frau değişmez."]]},
+{id:'verb2',nach:'ordnung',de:'Deine Sprache: Wo steht das Verb?',t:'Fiil nerede?',
+x:'<p>Türkçede fiil genelde sonda: “Adamı köpek arıyor.” Ekler rolleri gösterir.</p><p>Almancada düz cümlede fiil <b>2. sırada</b>, roller <b>artikelde</b> görünür.</p>',
+b:[['{A:Adam[ı]} {N:köpek} {V:arıyor}.','{A:[Den] Mann} {V:sucht} {N:[der] Hund}.']],
+e:[['Hangi cümle doğru?','',['Ich kaufe ein Buch.','Ich ein Buch kaufe.'],'Fiil 2. sırada.']]},
+{id:'haben',nach:'verben',de:'Deine Sprache: „haben“ und „es gibt“',t:'“var / yok” → haben, es gibt',
+x:"<p><b>1. “var” → haben</b></p><p>Türkçede “Bir kardeşim var” dersin. Sahip olan, ekte görünür (kardeş<b>im</b>). Var olan şey (kardeş) öznedir ve -i eki almaz.</p><p>Almancada tam tersi: Sahip olan kişi <b>öznedir</b> (Nominativ: <b>ich</b>). Sahip olunan şey <b>Akkusativ</b> olur (<b>einen</b> Bruder).</p><p><b>2. haben kişiye göre değişir:</b></p><table><tr><th>Türkçe</th><th>Deutsch</th></tr><tr><td>(benim) … var</td><td>ich habe</td></tr><tr><td>(senin) … var</td><td>du hast</td></tr><tr><td>(onun) … var</td><td>er / sie / es hat</td></tr><tr><td>(bizim) … var</td><td>wir haben</td></tr><tr><td>(sizin) … var</td><td>ihr habt</td></tr><tr><td>(onların) … var</td><td>sie haben</td></tr></table><p><b>3. Sadece eril değişir:</b> einen Bruder (der), eine Schwester (die), ein Auto (das).</p><p><b>4. “yok” → kein:</b> “Kalemim yok.” = Ich habe <b>keinen</b> Stift.</p><p><b>5. Soru:</b> “Kardeşin var mı?” = <b>Hast du</b> einen Bruder?</p><p><b>6. “(bir yerde) var” → es gibt:</b> Burada sahip yok. <b>es gibt</b> kalıbı hiç değişmez, çoğulda da: Es <b>gibt</b> zwei Parks. Arkasından Akkusativ gelir.</p>",
+b:[["Bir {N:kardeşim} {V:var}.", "{N:Ich} {V:habe} {A:[einen] Bruder}."], ["Bir {N:arabam} {V:var}.", "{N:Ich} {V:habe} {A:ein Auto}."], ["{N:Kalemim} {V:yok}.", "{N:Ich} {V:habe} {A:[keinen] Stift}."], ["Şehirde bir {N:park} {V:var}.", "In der Stadt {V:gibt} es {A:[einen] Park}."]],
+e:[["“Bir bilgisayarım var.”", "", ["Ich habe einen Computer.", "Mein Computer gibt."], "haben + Akkusativ."], ["“Senin bir köpeğin var.” Fiili seç.", "Du ___ einen Hund.", ["hast", "habe", "hat"], "du → hast."], ["“Bir kız kardeşim var.”", "Ich habe ___ Schwester.", ["eine", "einen"], "die Schwester: değişmez."], ["“Arabam yok.”", "Ich habe ___ Auto.", ["kein", "keinen"], "das Auto → kein Auto."], ["“Masam yok.”", "Ich habe ___ Tisch.", ["keinen", "kein"], "der Tisch → keinen Tisch."], ["Seç.", "Es gibt ___ Markt.", ["einen", "ein"], "es gibt + Akkusativ."], ["“Burada iki park var.”", "Hier ___ es zwei Parks.", ["gibt", "geben"], "es gibt çoğulda da değişmez."]]},
+{id:'praep',nach:'prep',de:'Deine Sprache: Präpositionen',t:"Edatlar ve hâl ekleri",
+x:"<p>Türkçede edatlar sonda durur ve çoğu zaman bir <b>hâl eki</b> ister. Almancada edat öndedir ve kendi hâlini ister.</p><p>Ekler <b>birebir çevrilemez</b>: rüzgâr<b>a</b> karşı (-e hâli), masa<b>nın</b> etrafında, <b>benim</b> için. Almancada hepsi <b>Akkusativ</b>: gegen, um, für.</p><p>Edatı hâliyle birlikte öğren.</p>",
+b:[["[benim] için", "{A:für [mich]}"], ["masa[nın] etrafında", "{A:um [den] Tisch}"], ["rüzgâr[a] karşı", "{A:gegen [den] Wind}"]],
+e:[["Seç (benim için).", "für ___", ["mich", "mir", "ich"], "Türkçedeki ek farklı, Almancada Akkusativ."], ["Seç (masanın etrafında).", "um ___ Tisch", ["den", "der", "des"], "Türkçedeki ek farklı, Almancada Akkusativ."], ["Seç (rüzgâra karşı).", "gegen ___ Wind", ["den", "dem", "der"], "Türkçedeki ek farklı, Almancada Akkusativ."]]}
+]};
+var D=function(t){return '<bdi>'+t+'</bdi>';};
+L.ar={name:'العربية',dir:'rtl',
+ui:{intro:'تعلّم خطوة بخطوة: انظر، افهم، تمرّن.',menu:'الفهرس',test:'الاختبار النهائي',ueben:'تمرّن',nochmalA:'أعد الحركة',geschafft:'أحسنت!',ersten:'هذا عدد الإجابات الصحيحة من المحاولة الأولى.',tipp:'نصيحة: اقرأ الشرح مرة أخرى.',naechster:'الخطوة التالية',erklaerung:'انظر إلى الشرح',ergebnis:'النتيجة',wiederhole:'كرّر هذه الخطوات:',super:'ممتاز! كل شيء صحيح.',nochmalT:'أعد الاختبار',nochmal:'مرة أخرى',richtig:'صحيح!',falsch:'ليس بعد.',weiter:'تابع',
+luecke:'اختر الكلمة الصحيحة.',wer:'اضغط: <b>مَن أو ما</b> الذي يفعل أو يوصف؟ (Nominativ)',was:'اضغط: <b>مَن أو ماذا</b> يقع عليه الفعل؟ (Akkusativ)',bild:'أي صورة تناسب الجملة؟',verbnom:'أي فعل يأتي بعده Nominativ؟',fall:'ما هي الحالة الإعرابية؟',handelt:'من الذي يقوم بالفعل؟'},
+titel:{wer:'من يفعل شيئًا؟',artnom:'أدوات التعريف في Nominativ',sein:'بعد sein و werden',akk:'المفعول به Akkusativ',mask:'المذكر فقط يتغيّر',ordnung:'من يفعل ماذا بمن؟',pron:'الضمائر: '+D('ich – mich'),verben:'أي أفعال؟',prep:'Akkusativ بعد حروف الجر',zeit:'الزمن و Akkusativ',blick:'الملخّص'},
+info:{wer:'<p>حالة <b>Nominativ</b> تبيّن <b>من يفعل الشيء</b>. وللأشياء نسأل: <b>ما؟</b></p><p>هي الفاعل أو المبتدأ.</p>',
+artnom:'<p>في الألمانية ثلاثة أجناس: '+D('<b>der</b>')+' مذكر، '+D('<b>die</b>')+' مؤنث، '+D('<b>das</b>')+' محايد. الجنس غالبًا مختلف عن العربية.</p><p>احفظ كل اسم مع أداته.</p>',
+sein:'<p>بعد '+D('<b>sein</b>')+' (كان/يكون) و '+D('<b>werden</b>')+' (صار) تأتي أيضًا حالة <b>Nominativ</b>.</p>',
+akk:'<p>شخص يفعل شيئًا بشيء أو بشخص. هذا الشيء أو الشخص في حالة <b>Akkusativ</b> (مثل المفعول به).</p>',
+mask:'<p>في Akkusativ يتغيّر <b>المذكر فقط</b>: '+D('der → <b>den</b>')+'، '+D('ein → <b>einen</b>')+'. للأشخاص والأشياء.</p>',
+ordnung:'<p><b>أداة التعريف</b> تبيّن من الفاعل. '+D('<b>der</b>')+' = هو الفاعل. '+D('<b>den</b>')+' = الفعل يقع عليه.</p><p>أما '+D('<b>die</b>')+' و '+D('<b>das</b>')+' فلهما الشكل نفسه في الحالتين.</p>',
+pron:'<p>أنا – ني = '+D('ich – mich')+'. الضمير الألماني منفصل عن الفعل.</p><p>الضمير يتبع جنس الكلمة الألمانية: '+D('<b>der</b> Ball → <b>ihn</b>')+'.</p>',
+verben:'<p>أفعال كثيرة تحتاج إلى <b>Akkusativ</b>. وبعد '+D('sein')+' و '+D('werden')+' تأتي Nominativ.</p>',
+prep:'<p>بعد '+D('<b>für</b>')+' (لـ)، '+D('<b>ohne</b>')+' (بدون)، '+D('<b>durch</b>')+' (عبر)، '+D('<b>gegen</b>')+' (ضد)، '+D('<b>um</b>')+' (حول) تأتي <b>دائمًا</b> Akkusativ.</p><p>في العربية يأتي الجر بعد حرف الجر، أما هنا فـ Akkusativ.</p>',
+zeit:'<p>كلمات الزمن <b>بدون حرف جر</b> تكون غالبًا Akkusativ، مثل الظرف المنصوب: '+D('jeden Tag')+' = كلَّ يومٍ.</p>',
+blick:'<p>Nominativ: الفاعل، وبعد '+D('sein/werden')+'.</p><p>Akkusativ: المفعول به، وبعد '+D('für, ohne, durch, gegen, um')+'، والزمن.</p>'},
+r:{nom:'من أو ما الذي يفعل؟ ← Nominativ.',art:'Nominativ: '+D('der, die, das, die')+' (جمع).',sein:'بعد '+D('sein')+' و '+D('werden')+' تأتي Nominativ.',akk:'مَن؟ ماذا؟ ← Akkusativ.',mask:'المذكر: '+D('den, einen, keinen, meinen')+'.',gleich:'المؤنث والمحايد والجمع لا تتغيّر.',artikel:'الأداة تبيّن الفاعل: '+D('der')+' = الفاعل.',pron:'Akkusativ: '+D('mich, dich, ihn, sie, es, uns, euch')+'.',pronnom:'من الفاعل؟ ← Nominativ: '+D('er')+'.',verb:'هذا الفعل يحتاج إلى Akkusativ.',prep:'بعد '+D('für, ohne, durch, gegen, um')+' دائمًا Akkusativ.',zeit:'الزمن بدون حرف جر ← Akkusativ.'},
+k:[
+{id:'subj',nach:'wer',de:'Deine Sprache: Das Subjekt',t:'لا تنسَ الفاعل',
+x:'<p>في العربية الفاعل موجود في الفعل: «أشربُ». لا نحتاج إلى «أنا».</p><p>في الألمانية يجب ذكر الفاعل <b>دائمًا تقريبًا</b>.</p><p>وهذا ضروري أيضًا إذا ذُكر الفاعل في الجملة السابقة.</p>',
+b:[['{V:أشربُ} {A:الشايَ}.','{N:[Ich]} {V:trinke} {A:den Tee}.'],['{N:هذه} {N:آنّا}. {V:تقرأُ}.','{N:Das} {V:ist} {N:Anna}. {N:[Sie]} {V:liest}.']],
+e:[['أي جملة صحيحة؟','',['Ich komme aus Syrien.','Komme aus Syrien.'],'يجب ذكر '+D('ich')+'.'],['أي جملة صحيحة؟','',['Wir lernen Deutsch.','Lernen Deutsch.'],'يجب ذكر '+D('wir')+'.'],['أيّ الخيارين صحيح؟','',['Das ist Paul. Er wohnt in Jena.','Das ist Paul. Wohnt in Jena.'],'ذُكرت <bdi>Anna</bdi> من قبل، ومع ذلك يجب ذكر <bdi>sie</bdi>.']]},
+{id:'ist',nach:'sein',de:'Deine Sprache: „ist“ und „werden“',t:'«ist» و«werden»',
+x:'<p>«هو طبّاخٌ» جملة بدون فعل. وفي «صار طبيبًا» الخبر <b>منصوب</b>.</p><p>في الألمانية يجب ذكر '+D('<b>ist</b>')+'، وبعد '+D('werden')+' تأتي <b>Nominativ</b> وليس Akkusativ.</p>',
+b:[['{N:هو} {N:طبّاخٌ}.','{N:Er} {V:[ist]} {N:ein Koch}.'],['{V:صار} [طبيبًا].','{N:Er} {V:wird} {N:[ein Arzt]}.']],
+e:[['أي جملة صحيحة؟','',['Er ist mein Bruder.','Er mein Bruder.'],'لا بد من '+D('ist')+'.'],['اختر الكلمة.','Er wird ___ Lehrer.',['ein','einen'],'بعد '+D('werden')+' تأتي Nominativ.']]},
+{id:'wo',nach:'akk',de:'Deine Sprache: Wo sieht man den Akkusativ?',t:'أين تظهر علامة المفعول به؟',
+x:'<p>في الفصحى تظهر العلامة في <b>آخر الاسم</b>: التفاحةَ، كتابًا. وغالبًا لا تُكتب الفتحة.</p><p>في اللهجات لا توجد هذه العلامة.</p><p>في الألمانية تظهر على <b>الأداة</b>، في الكتابة وفي الكلام اليومي أيضًا: لا يجوز حذفها.</p>'+"<p>أحيانًا <b>لا تظهر</b> علامة المفعول به، لكن <b>ليس في الحالات نفسها</b> في اللغتين.</p><p>في العربية: غالبًا لا تُكتب الفتحة (رأيت المعلم).</p><p>في الألمانية: <bdi><b>die</b></bdi> و <bdi><b>das</b></bdi> والجمع والأسماء بدون أداة لا تتغيّر.</p>",
+b:[['{V:يأكلُ} {N:الولدُ} {A:[التفاحةَ]}.','{N:Der Junge} {V:isst} {A:[den] Apfel}.'],['{V:قرأتُ} {A:[كتابًا]}.','{N:Ich} {V:lese} {A:ein Buch}.'],["{V:رأيت} {A:المعلم}.", "{N:Ich} {V:sehe} {A:[den] Lehrer}."]],
+e:[['أين تظهر Akkusativ؟','Ich sehe den Hund.',['den','Hund'],'في الأداة '+D('den')+'.'],['اختر الكلمة.','Ich brauche ___ Stift.',['einen','ein'],'المذكر: '+D('einen')+'، حتى في الكلام اليومي.'],["«رأيت المعلم.» اختر الكلمة.", "Ich sehe ___ Lehrer.", ["den", "der"], "في الكتابة العربية لا تظهر العلامة، وفي الألمانية تظهر: <bdi>den</bdi>."],["«اشتريتُ كتابًا.» اختر الكلمة.", "Ich kaufe ___ Buch.", ["ein", "einen"], "في العربية تظهر العلامة، أما <bdi>das Buch</bdi> فلا يتغيّر."]]},
+{id:'ordnung',nach:'ordnung',de:'Deine Sprache: die Wortstellung',t:'ترتيب الكلمات',
+x:'<p>في العربية نقول كثيرًا: فعل ثم فاعل ثم مفعول.</p><p>في الجملة الألمانية العادية يكون الفعل في <b>الموضع الثاني</b>.</p>',
+b:[['{V:رأى} {N:الكلبُ} {A:الرجلَ}.','{N:Der Hund} {V:[sieht]} {A:den Mann}.']],
+e:[['أي جملة صحيحة؟','',['Der Mann kauft einen Apfel.','Kauft der Mann einen Apfel.'],'الفعل في الموضع الثاني. (الثانية صحيحة فقط كسؤال مع علامة استفهام.)']]},
+{id:'haben',nach:'verben',de:'Deine Sprache: „haben“ und „es gibt“',t:'«عندي» و«هناك»',
+x:'<p>«عندي أخٌ»: كلمة «أخ» مرفوعة.</p><p>في الألمانية: '+D('<b>Ich habe</b>')+' + Akkusativ، و '+D('<b>Es gibt</b>')+' + Akkusativ.</p>',
+b:[['عندي {N:أخٌ}.','{N:Ich} {V:habe} {A:[einen] Bruder}.'],['في المدينةِ {N:حديقةٌ}.','In der Stadt {V:gibt} es {A:[einen] Park}.']],
+e:[['كيف تقول «عندي حاسوب»؟','',['Ich habe einen Computer.','Bei mir ist ein Computer.'],D('haben')+' + Akkusativ.'],['اختر الكلمة.','Es gibt ___ Markt.',['einen','ein'],D('es gibt')+' + Akkusativ.']]},
+{id:'praep',nach:'prep',de:'Deine Sprache: Präpositionen',t:"حروف الجر والإعراب",
+x:"<p>في العربية يأتي الاسم بعد حرف الجر والظرف <b>مجرورًا</b>. في الألمانية لكل حرف جر حالته الخاصة.</p><p>بعد <bdi>ohne, für, um, gegen, durch</bdi> تأتي <b>Akkusativ</b>. لا <b>تترجم</b> الإعراب من العربية.</p><p>احفظ حرف الجر مع حالته.</p>",
+b:[["بدونِ [أخٍ]", "{A:ohne [den] Bruder}"], ["[للأبِ]", "{A:für [den] Vater}"], ["حولَ [الطاولةِ]", "{A:um [den] Tisch}"], ["عبرَ [الحديقةِ]", "{A:durch [den] Park}"]],
+e:[["اختر الكلمة (بدون الأخ).", "ohne ___ Bruder", ["den", "des", "dem"], "في العربية مجرور، وفي الألمانية Akkusativ."], ["اختر الكلمة (للأب).", "für ___ Vater", ["den", "des", "dem"], "في العربية مجرور، وفي الألمانية Akkusativ."], ["اختر الكلمة (ضد الريح).", "gegen ___ Wind", ["den", "des", "dem"], "في العربية مجرور، وفي الألمانية Akkusativ."]]}
+]};
+L.ro={name:'Română',
+ui:{intro:'Învață pas cu pas: privește, înțelege, exersează.',menu:'Cuprins',test:'Testul final',ueben:'Exersează',nochmalA:'Repetă animația',geschafft:'Gata!',ersten:'Atâtea răspunsuri au fost corecte din prima.',tipp:'Sfat: citește încă o dată explicația.',naechster:'Pasul următor',erklaerung:'Vezi explicația',ergebnis:'Rezultat',wiederhole:'Repetă acești pași:',super:'Foarte bine! Totul este corect.',nochmalT:'Fă testul din nou',nochmal:'Încă o dată',richtig:'Corect!',falsch:'Încă nu.',weiter:'Mai departe',
+luecke:'Alege cuvântul corect.',wer:'Apasă: <b>cine sau ce</b> face acțiunea sau este așa? (Nominativ)',was:'Apasă: <b>pe cine sau ce?</b> (Akkusativ)',bild:'Care imagine se potrivește?',verbnom:'După care verb urmează Nominativ?',fall:'Ce caz este?',handelt:'Cine face acțiunea?'},
+titel:{wer:'Cine face ceva?',artnom:'Articolele la nominativ',sein:'După sein și werden',akk:'Acuzativ: pe cine, ce?',mask:'Se schimbă doar masculinul',ordnung:'Cine ce face cui?',pron:'Pronume: ich – mich',verben:'Ce verbe?',prep:'Acuzativ după prepoziții',zeit:'Acuzativ și timp',blick:'Pe scurt'},
+info:{wer:'<p><b>Nominativul</b> arată <b>cine face ceva</b>. Pentru lucruri întrebăm <b>ce?</b></p><p>Este subiectul.</p>',
+artnom:'<p>În germană articolul stă <b>înaintea</b> substantivului: <b>der</b> Hund (în română: câine<b>le</b>).</p><p>Sunt trei genuri: <b>der, die, das</b>. Genul este adesea altul decât în română. Învață cuvântul cu articol.</p>',
+sein:'<p>După <b>sein</b> (a fi) și <b>werden</b> (a deveni) urmează tot <b>nominativul</b>.</p>',
+akk:'<p>Cineva face ceva cu un lucru sau o persoană. Acel lucru sau persoană stă la <b>acuzativ</b> (complement direct).</p>',
+mask:'<p>La acuzativ <b>se schimbă doar masculinul</b>: der → <b>den</b>, ein → <b>einen</b>. La persoane și la lucruri.</p>',
+ordnung:'<p><b>Articolul</b> arată cine acționează. <b>der</b> = el face. <b>den</b> = acțiunea se face asupra lui.</p><p><b>die</b> și <b>das</b> arată la fel în ambele cazuri.</p>',
+pron:'<p>eu – mă = ich – mich.</p><p>Pronumele urmează genul cuvântului german: <b>der</b> Ball → <b>ihn</b>.</p>',
+verben:'<p>Multe verbe cer <b>acuzativul</b>. După <b>sein</b> și <b>werden</b> urmează nominativul.</p>',
+prep:'<p>După <b>für</b> (pentru), <b>ohne</b> (fără), <b>durch</b> (prin), <b>gegen</b> (contra, în), <b>um</b> (în jurul) urmează <b>mereu</b> acuzativul.</p>',
+zeit:'<p>Expresiile de timp <b>fără prepoziție</b> stau adesea la acuzativ: jeden Tag = în fiecare zi.</p>',
+blick:'<p>Nominativ: cine face, după sein/werden.</p><p>Acuzativ: pe cine/ce, după für, ohne, durch, gegen, um, timp.</p>'},
+r:{nom:'Cine sau ce face? → nominativ.',art:'Nominativ: der, die, das, die (plural).',sein:'După sein și werden: nominativ.',akk:'Pe cine? Ce? → acuzativ.',mask:'Masculin: den, einen, keinen, meinen.',gleich:'Femininul, neutrul și pluralul nu se schimbă.',artikel:'Articolul arată cine acționează: der = face.',pron:'Acuzativ: mich, dich, ihn, sie, es, uns, euch.',pronnom:'Cine face? → nominativ: er.',verb:'Acest verb cere acuzativul.',prep:'für, ohne, durch, gegen, um: mereu acuzativ.',zeit:'Timp fără prepoziție → acuzativ.'},
+k:[
+{id:'subj',nach:'wer',de:'Deine Sprache: Das Subjekt',t:'Nu uita subiectul',
+x:'<p>În română spui des doar „Citesc”. Verbul arată persoana.</p><p>În germană subiectul este <b>aproape mereu obligatoriu</b>.</p><p>Acest lucru este valabil și atunci când subiectul a fost deja numit în propoziția anterioară.</p>',
+b:[['{V:Citesc}.','{N:[Ich]} {V:lese}.'],['{V:Plouă}.','{N:[Es]} {V:regnet}.'],['{N:Aceasta} {V:este} {N:Anna}. {V:Citește}.','{N:Das} {V:ist} {N:Anna}. {N:[Sie]} {V:liest}.']],
+e:[['Care propoziție este corectă?','',['Ich komme aus Cluj.','Komme aus Cluj.'],'Trebuie ich.'],['Care propoziție este corectă?','',['Heute ist es kalt.','Heute ist kalt.'],'Trebuie es.'],['Care variantă este corectă?','',['Das ist Paul. Er wohnt in Jena.','Das ist Paul. Wohnt in Jena.'],'Anna a fost deja numită, dar sie tot trebuie.']]},
+{id:'wo',nach:'akk',de:'Deine Sprache: Wo sieht man den Akkusativ?',t:'Unde se vede acuzativul?',
+x:'<p>În română substantivul arată la fel la nominativ și la acuzativ.</p><p>În germană vezi diferența la <b>articolul masculin</b>.</p>'+"<p>Uneori acuzativul <b>nu se vede</b>, dar <b>nu în aceleași situații</b> în cele două limbi.</p><p>În română: substantivul nu se schimbă. La persoane apare adesea „pe”, la lucruri de obicei nu.</p><p>În germană: <b>die</b>, <b>das</b>, pluralul și cuvintele fără articol nu se schimbă.</p>",
+b:[['{N:Câinele} {V:vede} {A:un măr}.','{N:Der Hund} {V:sieht} {A:[einen] Apfel}.'],["{N:Eu} o {V:văd} {A:[pe] Maria}.", "{N:Ich} {V:sehe} {A:Maria}."]],
+e:[['Alege cuvântul corect.','Ich habe ___ Bruder.',['einen','ein'],'Masculin, acuzativ: einen.'],["„Cumpăr un scaun.” Alege cuvântul.", "Ich kaufe ___ Stuhl.", ["einen", "ein"], "În română nu se vede, în germană da: einen."],["„O văd pe femeie.” Alege cuvântul.", "Ich sehe ___ Frau.", ["die", "den"], "În română apare „pe”, dar die Frau nu se schimbă."]]},
+{id:'pe',nach:'ordnung',de:'Deine Sprache: kein „pe“',t:'Fără „pe” și fără pronume dublu',
+x:'<p>În română: „<b>Îl</b> văd <b>pe</b> Ion.” / „Îl caut pe bărbat.”</p><p>În germană <b>nu</b> există „pe” și <b>nu</b> se pune un pronume în plus. Doar articolul se schimbă.</p>',
+b:[['{N:Eu} [îl] {V:caut} {A:[pe] bărbat}.','{N:Ich} {V:suche} {A:[den] Mann}.'],['{A:Pe bărbat} îl {V:caută} {N:câinele}.','{A:[Den] Mann} {V:sucht} {N:der Hund}.']],
+e:[['„Îl văd pe profesor.” Care este corect?','',['Ich sehe den Lehrer.','Ich sehe ihn den Lehrer.'],'Fără pronume în plus.'],['„O sun pe Maria.” Care este corect?','',['Ich rufe Maria an.','Ich rufe an Maria an.'],'„pe” nu se traduce.']]},
+{id:'gibt',nach:'verben',de:'Deine Sprache: „es gibt“',t:'„Este / există”',
+x:'<p>„În oraș este un parc.” → <b>Es gibt</b> + acuzativ.</p>',
+b:[['În oraș există {N:un parc}.','In der Stadt {V:gibt} es {A:[einen] Park}.']],
+e:[['Alege cuvântul corect.','Es gibt hier ___ Markt.',['einen','ein'],'es gibt + acuzativ.']]},
+{id:'praep',nach:'prep',de:'Deine Sprache: Präpositionen',t:"Prepoziții și cazuri",
+x:"<p>Și în română, și în germană prepozițiile cer un caz. Uneori cazul <b>este același</b> (pentru, fără, prin + acuzativ), alteori <b>nu</b>.</p><p>în jurul, împotriva + genitiv, dar um, gegen + <b>acuzativ</b>.</p><p>Nu traduce cazul. Învață prepoziția împreună cu cazul.</p>",
+b:[["pentru {A:tata}", "{A:für [den] Vater}"], ["în jurul mes[ei]", "{A:um [den] Tisch}"], ["împotriva vântu[lui]", "{A:gegen [den] Wind}"]],
+e:[["Alege cuvântul (fără fratele).", "ohne ___ Bruder", ["den", "der", "dem"], "fără și ohne cer acuzativul: den."], ["Alege cuvântul (în jurul mesei).", "um ___ Tisch", ["den", "des", "dem"], "um și gegen cer acuzativul, nu genitivul."], ["Alege cuvântul (împotriva vântului).", "gegen ___ Wind", ["den", "des", "dem"], "um și gegen cer acuzativul, nu genitivul."]]}
+]};
+/* ---------- Sprachen und Ablauf ---------- */
+var IDS=['wer','artnom','sein','akk','mask','ordnung','pron','verben','prep','zeit','blick'];
+var REGEL={wer:'nom nom nom nom nom',artnom:'art art art art art',sein:'sein sein sein sein sein',akk:'akk akk akk akk akk',
+mask:'mask gleich gleich mask gleich mask mask gleich',ordnung:'artikel artikel artikel artikel artikel',pron:'pron pron pron pronnom pron pron',
+verben:'verb verb sein verb sein sein',prep:'prep prep prep prep prep',zeit:'zeit zeit zeit zeit zeit'};
+S.forEach(function(s,i){s.id=IDS[i];var r=(REGEL[s.id]||'').split(' ');s.ex.forEach(function(x,j){x.r=r[j];});});
+var TR='nom nom art sein akk mask gleich artikel pron verb prep zeit'.split(' ');
+TEST.forEach(function(t,i){t[0].r=TR[i];t[1]=IDS[t[1]];});
+
+var app=document.getElementById('app'),KEY='nomakk_v2',SKEY='nomakk_sprache',fertig={},sp=null;
+try{fertig=JSON.parse(localStorage.getItem(KEY))||{};sp=localStorage.getItem(SKEY);}catch(e){}
+if(sp&&sp!=='de'&&!L[sp])sp=null;
+function speichere(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function merke(i){fertig[i]=1;speichere(KEY,JSON.stringify(fertig));}
+function lg(){return L[sp]||null;}
+/* Block in der Muttersprache */
+function ms(h,tag){var l=lg();if(!l||!h)return '';tag=tag||'div';return '<'+tag+' class="ms" lang="'+sp+'" dir="'+(l.dir||'ltr')+'">'+h+'</'+tag+'>';}
+function u(k){var l=lg();return l?ms(l.ui[k],'span'):'';}
+function el(h){app.innerHTML=h;unter();window.scrollTo(0,0);}
+function on(id,f){document.getElementById(id).onclick=f;}
+function misch(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function knopf(id,de,k,cls){return '<button id="'+id+'"'+(cls?' class="'+cls+'"':'')+'>'+de+u(k)+'</button>';}
+
+function wahl(){
+ var h='<div class="box"><h1><span class="N">Nominativ</span> und <span class="A">Akkusativ</span></h1><p>Deine Sprache:</p><div class="menu">';
+ Object.keys(L).forEach(function(k){h+='<button data-s="'+k+'" lang="'+k+'" dir="'+(L[k].dir||'ltr')+'">'+L[k].name+'</button>';});
+ el(h+'<button data-s="de">Nur Deutsch</button></div></div>');
+ var bs=app.querySelectorAll('[data-s]');for(var i=0;i<bs.length;i++)bs[i].onclick=function(){sp=this.getAttribute('data-s');speichere(SKEY,sp);menu();};
+}
+/* Lernweg: deutsche Schritte und Vergleichsschritte der gewählten Sprache */
+function weg(){
+ var l=lg(),w=[];
+ S.forEach(function(s){w.push(s);if(l)l.k.forEach(function(k){if(k.nach===s.id)w.push(vergleich(k));});});
+ return w;
+}
+function zeile(t,nativ){
+ var cls=nativ?'fremd':'deutsch';
+ t=t.replace(/\[([^\]]*)\]/g,'<span class="mark">$1</span>').replace(/\{(N|A|V):([^}]*)\}/g,function(x,a,b){return '<span class="'+({N:'bN',A:'bA',V:'V'})[a]+'">'+b+'</span>';});
+ return '<div class="satz '+cls+'"'+(nativ?' lang="'+sp+'" dir="'+(lg().dir||'ltr')+'"':' lang="de" dir="ltr"')+'>'+t+'</div>';
+}
+function vergleich(k){
+ return {id:sp+'_'+k.id,titel:k.de,nativ:k.t,vgl:true,
+  info:function(){
+   var h=ms(k.x)+(k.p?k.p():'');
+   k.b.forEach(function(b,i){h+='<div class="paar">'+zeile(b[0],true)+'<div class="anim d'+Math.min(4,i+1)+'">'+zeile(b[1],false)+'</div></div>';});
+   return h;
+  },
+  ex:k.e.map(function(e){return {t:'mc',q:e[1],o:e[2],why:'',frage:e[0],eigen:e[3]};})};
+}
+function nativTitel(s){var l=lg();return s.vgl?s.nativ:(l?l.titel[s.id]:'');}
+function menu(){
+ var w=weg(),h='<div class="box"><h1><span class="N">Nominativ</span> und <span class="A">Akkusativ</span></h1>'+ms(lg()&&lg().ui.intro)+'<p>Lerne Schritt für Schritt: ansehen, verstehen, üben.</p><div class="menu">';
+ w.forEach(function(s,i){h+='<button data-i="'+i+'"'+(s.vgl?' class="vgl"':'')+'>'+(fertig[s.id]?'✓ ':'')+(i+1)+'. '+s.titel+ms(nativTitel(s),'span')+'</button>';});
+ h+=knopf('test',(fertig.test?'✓ ':'')+'Abschlusstest','test','main')+'</div></div><button id="spr">🌐 Sprache wechseln</button>';
+ el(h);
+ var bs=app.querySelectorAll('[data-i]');for(var k=0;k<bs.length;k++)bs[k].onclick=function(){erkl(+this.getAttribute('data-i'));};
+ on('test',test);on('spr',wahl);
+}
+function erkl(i){
+ var w=weg(),s=w[i],letzte=!s.ex.length;
+ var kopf=function(){return (s.vgl?'':ms(lg()&&lg().info[s.id]))+s.info();};
+ el(knopf('z','← Übersicht','menu')+'<div class="box"><h2>'+(i+1)+'. '+s.titel+ms(nativTitel(s),'span')+'</h2><div id="info">'+kopf()+'</div></div>'+knopf('r','↻ Animation noch einmal','nochmalA')+knopf('w',letzte?'Zum Abschlusstest →':'Jetzt üben →',letzte?'test':'ueben','main'));
+ on('z',menu);
+ on('r',function(){document.getElementById('info').innerHTML=kopf();unter();});
+ on('w',function(){if(letzte){test();return;}uebe(s.ex.map(function(x){return [x,s.id];}),false,function(erg){
+   merke(s.id);
+   el('<div class="box"><h2>Geschafft!'+u('geschafft')+'</h2><p class="big">'+erg.richtig+' von '+erg.n+' beim ersten Versuch richtig.</p>'+u('ersten')+(erg.richtig<erg.n*0.8?'<p>Tipp: Lies die Erklärung noch einmal.</p>'+u('tipp'):'')+'</div>'+knopf('n','Nächster Schritt →','naechster','main')+knopf('a','Erklärung ansehen','erklaerung')+knopf('z','Übersicht','menu'));
+   on('n',function(){erkl(i+1);});on('a',function(){erkl(i);});on('z',menu);
+  });});
+}
+function test(){
+ uebe(TEST,true,function(erg){
+  merke('test');
+  var w=weg(),h='<div class="box"><h2>Ergebnis'+u('ergebnis')+'</h2><p class="big">'+erg.richtig+' von '+erg.n+' richtig</p>',l=Object.keys(erg.fehler);
+  if(l.length){h+='<p>Wiederhole diese Schritte:</p>'+u('wiederhole')+'<div class="menu">';w.forEach(function(s,i){if(erg.fehler[s.id])h+='<button data-i="'+i+'">'+(i+1)+'. '+s.titel+ms(nativTitel(s),'span')+'</button>';});h+='</div>';}else h+='<p>Super! Alles richtig.</p>'+u('super');
+  el(h+'</div>'+knopf('t','Test noch einmal','nochmalT')+knopf('z','Übersicht','menu','main'));
+  var bs=app.querySelectorAll('[data-i]');for(var k=0;k<bs.length;k++)bs[k].onclick=function(){erkl(+this.getAttribute('data-i'));};
+  on('t',test);on('z',menu);
+ });
+}
+/* Arbeitsauftrag in der Muttersprache */
+function auftrag(a){
+ var l=lg();if(!l)return '';
+ if(a.frage)return ms(a.frage);
+ var k=a.t==='bild'?'bild':a.t==='tap'?(a.q===WAS?'was':'wer'):a.q.indexOf('___')>=0?'luecke':a.q.indexOf('Welches Verb')===0?'verbnom':a.q.indexOf('„den Ball“')>=0?'fall':'handelt';
+ return ms(l.ui[k]);
+}
+/* Im Training kommen falsche Aufgaben am Ende wieder, im Test nicht. */
+function uebe(liste,istTest,ende){
+ var q=liste.slice(),n=liste.length,richtig=0,gel=0,fehler={},wdh=[];
+ function frage(){
+  if(!q.length){ende({richtig:richtig,n:n,fehler:fehler});return;}
+  var p=q.shift(),a=p[0],neu=wdh.indexOf(a)<0,korr=a.t==='tap'?a.a:0,idx=a.o.map(function(x,i){return i;});
+  if(a.t!=='tap')idx=misch(idx);
+  var h=knopf('z','← Übersicht','menu')+'<div class="bar"><div style="width:'+(100*gel/n)+'%"></div></div><div class="box">';
+  if(!neu)h+='<p><b>Noch einmal:</b></p>'+u('nochmal');
+  h+=auftrag(a);
+  if(a.pic)h+=a.pic;
+  if(a.t==='tap')h+='<p>'+a.q+'</p>';
+  else if(a.t==='bild')h+='<p>Welches Bild passt?</p><p class="satz"><b>'+a.q+'</b></p>';
+  else if(a.q)h+='<p class="satz" dir="ltr">'+a.q+'</p>';
+  h+='<div class="'+(a.t==='bild'?'pics':'')+'" dir="ltr">';
+  idx.forEach(function(i){if(a.t==='tap'&&a.o[i]==='.')h+='. ';else h+='<button class="o" data-i="'+i+'">'+a.o[i]+'</button>';});
+  h+='</div><div id="fb" aria-live="polite"></div></div>';
+  el(h);on('z',menu);
+  var bs=app.querySelectorAll('.o');
+  for(var k=0;k<bs.length;k++)bs[k].onclick=function(){
+   var w=+this.getAttribute('data-i'),ok=w===korr;
+   for(var j=0;j<bs.length;j++){bs[j].disabled=true;if(+bs[j].getAttribute('data-i')===korr)bs[j].className='o ok';}
+   if(!ok)this.className='o no';
+   if(a.t==='tap')for(var j2=0;j2<bs.length;j2++)if(+bs[j2].getAttribute('data-i')===korr)bs[j2].className+=a.q===WAS?' mA':' mN';
+   if(ok){gel++;if(neu)richtig++;}else{fehler[p[1]]=1;if(istTest)gel++;else{wdh.push(a);q.push(p);}}
+   var erkl=a.eigen?ms(a.eigen):a.why+ms(lg()&&lg().r[a.r]);
+   document.getElementById('fb').innerHTML='<div class="fb '+(ok?'g':'f')+'"><b>'+(ok?'✓ Richtig!':'✗ Noch nicht.')+'</b>'+u(ok?'richtig':'falsch')+'<br>'+erkl+'</div>'+knopf('w','Weiter →','weiter','main');
+   on('w',frage);
+   document.getElementById('w').scrollIntoView({block:'nearest'});
+  };
+ }
+ frage();
+}
+if(sp)menu();else wahl();
+</script>
+</body>
+</html>
