@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Präteritum im Alltag</title>
+<style>
+*{box-sizing:border-box;border-radius:0}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f5f7;color:#1c2330;font-size:17px;line-height:1.45}
+.w{max-width:680px;margin:0 auto;padding:14px}
+h1{font-size:23px;margin:6px 0 12px}h2{font-size:19px;margin:0 0 10px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+button{font:inherit;border:2px solid #1f4e79;background:#fff;color:#1f4e79;padding:9px 13px;cursor:pointer}
+button.on,button.go{background:#1f4e79;color:#fff}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{background:#dff2e1;border-color:#23763a;color:#14532d}
+.opt.no{background:#fde8e6;border-color:#b42318;color:#7a1710}
+.card{background:#fff;border:1px solid #d5d9e0;padding:16px;margin-bottom:12px}
+.ex{border-left:5px solid #1f4e79;background:#eef3f9;padding:8px 12px;margin:8px 0}
+.rule{border:2px solid #23763a;background:#f0faf1;padding:12px;margin-top:12px}
+.fb{margin:10px 0;min-height:1.4em}
+.small{font-size:14px;color:#5b6472}
+input{font:inherit;padding:9px;border:2px solid #1f4e79;width:100%;max-width:280px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #c9ced6;padding:5px;text-align:left}
+b.v{color:#1f4e79}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Präteritum im Alltag</h1>
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<script>
+var M=document.getElementById('main'),N=document.getElementById('nav');
+
+/* Entdecken: [Titel, Beispiele A, Beispiele B (oder null), Frage, Antworten, richtig, Regel] */
+var D=[
+["es gibt · wissen · werden · stehen · heißen",
+["Gestern <b class=v>gab</b> es Pizza.","Sorry, das <b class=v>wusste</b> ich nicht.","Im Bus <b class=v>wurde</b> mir schlecht.","Das <b class=v>stand</b> in der Zeitung.","Wie <b class=v>hieß</b> der Film noch mal?"],null,
+"Die Leute sprechen. Welche Zeitform benutzen sie?",["Perfekt","Präteritum"],1,
+"Diese Verben stehen auch beim Sprechen meistens im <b>Präteritum</b>: es gab, ich wusste, ich wurde, es stand, er hieß."],
+["finden",["Ich <b class=v>fand</b> den Film langweilig.","Wie <b class=v>fandst</b> du das Essen?"],["Ich <b class=v>habe</b> meinen Schlüssel <b class=v>gefunden</b>.","<b class=v>Hast</b> du eine Wohnung <b class=v>gefunden</b>?"],
+"Wann steht „finden“ im Präteritum?",["Bei der Meinung","Wenn man etwas sucht und dann hat"],0,
+"Meinung → <b>fand</b><br>suchen und entdecken → <b>habe gefunden</b>"],
+["denken",["Ich <b class=v>dachte</b>, heute ist frei.","Wir <b class=v>dachten</b>, du bist krank."],["Ich <b class=v>habe</b> an dich <b class=v>gedacht</b>.","<b class=v>Hast</b> du an die Milch <b class=v>gedacht</b>?"],
+"Wann steht „denken“ im Präteritum?",["„denken an“ (nicht vergessen)","„Ich dachte, …“ (Das war meine Idee, aber sie war vielleicht falsch.)"],1,
+"Ich dachte, … → <b>Präteritum</b><br>denken an → <b>habe gedacht</b>"],
+["gehen",["Mir <b class=v>ging</b> es gestern nicht gut.","Es <b class=v>ging</b> leider nicht anders."],["Ich <b class=v>bin</b> nach Hause <b class=v>gegangen</b>.","Wir <b class=v>sind</b> spazieren <b class=v>gegangen</b>."],
+"Wann steht „gehen“ im Präteritum?",["Bei Bewegung (zu Fuß)","Bei „Wie geht es?“ und „Es geht (nicht).“"],1,
+"Befinden / möglich sein → <b>ging</b><br>Bewegung → <b>bin gegangen</b>"],
+["meinen",["Er <b class=v>meinte</b>, der Kurs fällt aus.","Sie <b class=v>meinte</b>, wir sollen warten."],["So <b class=v>habe</b> ich das nicht <b class=v>gemeint</b>.","<b class=v>Hast</b> du das ernst <b class=v>gemeint</b>?"],
+"Wann steht „meinen“ im Präteritum?",["Wenn es „sagen“ bedeutet","Wenn es um die Absicht geht (Was wolltest du ausdrücken?)"],0,
+"meinen = sagen → <b>meinte</b><br>Absicht → <b>habe gemeint</b>"],
+["brauchen",["Ich <b class=v>brauchte</b> dringend Urlaub.","Er <b class=v>brauchte</b> Hilfe."],["Ich <b class=v>habe</b> zwei Stunden <b class=v>gebraucht</b>.","Wie lange <b class=v>hast</b> du <b class=v>gebraucht</b>?"],
+"Wann steht „brauchen“ meistens im Perfekt?",["Bei Zeit (Wie lange?)","Bei „etwas nötig haben“"],0,
+"etwas nötig haben → oft <b>brauchte</b><br>Zeit → <b>habe gebraucht</b>"],
+["liegen",["Das <b class=v>lag</b> am Wetter.","Es <b class=v>lag</b> nicht an dir."],["Ich <b class=v>habe</b> den ganzen Tag im Bett <b class=v>gelegen</b>.","Wir <b class=v>haben</b> in der Sonne <b class=v>gelegen</b>."],
+"Wann steht „liegen“ im Präteritum?",["Wenn eine Person sich ausruht","Bei „liegen an“ (Grund)"],1,
+"liegen an (Grund) → <b>lag</b><br>im Bett, in der Sonne liegen → meist <b>habe gelegen</b><br><span class=small>Im Süden und in der Schweiz: „bin gelegen“.</span>"],
+["geben",["Es <b class=v>gab</b> ein Problem.","In der Stadt <b class=v>gab</b> es keinen Parkplatz."],["Ich <b class=v>habe</b> ihm das Buch <b class=v>gegeben</b>.","<b class=v>Hast</b> du ihr deine Nummer <b class=v>gegeben</b>?"],
+"Wann steht „geben“ im Präteritum?",["Bei „es gibt“","Wenn eine Person etwas gibt"],0,
+"es gibt → <b>es gab</b><br>jemandem etwas geben → <b>habe gegeben</b>"],
+["werden",["Das Haus <b class=v>wurde</b> 1990 gebaut.","Plötzlich <b class=v>wurde</b> es dunkel."],["Du <b class=v>bist</b> aber groß <b class=v>geworden</b>!","Sie <b class=v>ist</b> Ärztin <b class=v>geworden</b>."],
+"Die Beispiele unten zeigen ein Ergebnis, das man heute sieht. Welche Zeit steht dort?",["Präteritum","Perfekt"],1,
+"Passiv und Ereignis in einer Geschichte → <b>wurde</b><br>Ergebnis heute → <b>ist geworden</b>"]
+];
+
+/* Wählen: [Präteritum-Satz, Perfekt-Satz, üblich 0/1, Grund] */
+var W=[
+{o:["Fandst du den Kurs gut?","Hast du den Kurs gut gefunden?"],r:0,g:"Meinung"},
+{o:["Endlich! Ich fand meine Brille.","Endlich! Ich habe meine Brille gefunden."],r:1,g:"suchen und entdecken"},
+{o:["Die Party fand ich super.","Die Party habe ich super gefunden."],r:0,g:"Meinung"},
+{o:["Ich dachte, du kommst erst morgen.","Ich habe gedacht, du kommst erst morgen."],r:0,g:"Ich dachte, …"},
+{o:["Dachtest du an den Termin?","Hast du an den Termin gedacht?"],r:1,g:"denken an"},
+{o:["Meiner Mutter ging es letzte Woche schlecht.","Meiner Mutter ist es letzte Woche schlecht gegangen."],r:0,g:"Befinden"},
+{o:["Ich ging heute zu Fuß zur Arbeit.","Ich bin heute zu Fuß zur Arbeit gegangen."],r:1,g:"Bewegung"},
+{o:["Das Fenster ging nicht auf.","Das Fenster ist nicht aufgegangen."],r:0,g:"Es ging nicht: nicht möglich"},
+{o:["Mein Chef meinte, ich kann früher gehen.","Mein Chef hat gemeint, ich kann früher gehen."],r:0,g:"meinen = sagen"},
+{o:["Entschuldigung, ich meinte das nicht böse.","Entschuldigung, ich habe das nicht böse gemeint."],r:1,g:"Absicht"},
+{o:["Für den Test brauchte ich eine Stunde.","Für den Test habe ich eine Stunde gebraucht."],r:1,g:"Zeit"},
+{o:["Nach der Arbeit brauchte ich einfach Ruhe.","Nach der Arbeit habe ich einfach Ruhe gebraucht."],r:0,g:"etwas nötig haben"},
+{o:["Der Stau lag an einem Unfall.","Der Stau hat an einem Unfall gelegen."],r:0,g:"Grund: liegen an"},
+{o:["Im Urlaub lagen wir nur am Strand.","Im Urlaub haben wir nur am Strand gelegen."],r:1,g:"sich ausruhen"},
+{o:["Früher gab es hier ein Kino.","Früher hat es hier ein Kino gegeben."],r:0,g:"es gibt"},
+{o:["Ich gab dem Nachbarn den Schlüssel.","Ich habe dem Nachbarn den Schlüssel gegeben."],r:1,g:"jemandem etwas geben"},
+{o:["Die Brücke wurde letztes Jahr repariert.","Die Brücke ist letztes Jahr repariert worden."],r:0,g:"Passiv"},
+{o:["Wow, dein Deutsch wurde richtig gut!","Wow, dein Deutsch ist richtig gut geworden!"],r:1,g:"Ergebnis heute"}
+];
+
+/* Schreiben: [Satz, Infinitiv, Lösung] */
+var F=[
+["Gestern ___ es Suppe.","es gibt","gab"],
+["Das ___ ich nicht.","wissen","wusste"],
+["___ du das schon?","wissen","wusstest"],
+["Mir ___ plötzlich kalt.","werden","wurde"],
+["Wir ___ alle nass.","werden","wurden"],
+["Das ___ in der E-Mail.","stehen","stand"],
+["Wie ___ die Frau am Telefon?","heißen","hieß"],
+["Ich ___ das Buch spannend.","finden","fand"],
+["Wir ___, der Laden ist offen.","denken","dachten"],
+["Wie ___ es dir am Wochenende?","gehen","ging"],
+["Er ___, das ist kein Problem.","meinen","meinte"],
+["Sie ___ (Plural) dringend Geld.","brauchen","brauchten"],
+["Das ___ nicht an dir.","liegen","lag"],
+["___ ihr das Konzert gut?","finden","Fandet"]
+];
+
+var E="<table><tr><th>Infinitiv</th><th>ich / er</th><th>du</th><th>wir / sie</th></tr>"+
+[["wissen","wusste","wusstest","wussten"],["werden","wurde","wurdest","wurden"],["stehen","stand","standest","standen"],["heißen","hieß","hießest","hießen"],["finden","fand","fandst","fanden"],["denken","dachte","dachtest","dachten"],["gehen","ging","gingst","gingen"],["meinen","meinte","meintest","meinten"],["brauchen","brauchte","brauchtest","brauchten"],["liegen","lag","lagst","lagen"],["es gibt","es gab","–","–"]].map(function(r){return"<tr><td>"+r.join("</td><td>")+"</td></tr>"}).join("")+"</table>";
+
+var tabs=[["Entdecken",function(){disc(0)}],["Wählen",function(){quiz(shuf(W),choose)}],["Schreiben",function(){quiz(shuf(F),write)}],["Mix",mix],["Formen",function(){M.innerHTML="<div class=card><h2>Formen im Präteritum</h2>"+E+"</div>"}]];
+tabs.forEach(function(t,i){var b=el('button',t[0],N);b.onclick=function(){go(i)}});
+function go(i){[].forEach.call(N.children,function(c,j){c.className=j==i?'on':''});tabs[i][1]()}
+function el(tag,html,p,cls){var e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;if(p)p.appendChild(e);return e}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function ex(a){return a.map(function(x){return"<div class=ex>"+x+"</div>"}).join("")}
+
+/* Entdecken: beobachten → vermuten → Regel → sofort üben */
+function disc(i){
+ var d=D[i];M.innerHTML="";var c=el('div',"<p class=small>"+(i+1)+" von "+D.length+"</p><h2>"+d[0]+"</h2><p>Lesen Sie die Sätze. Was fällt auf?</p>"+ex(d[1])+(d[2]?"<hr>"+ex(d[2]):"")+"<p><b>"+d[3]+"</b></p>",M,'card');
+ var fb=el('div','',null,'fb'),done=false;
+ d[4].forEach(function(a,k){var b=el('button',a,c,'opt');b.onclick=function(){
+  if(done)return;
+  if(k!=d[5]){b.className='opt no';fb.innerHTML="Schauen Sie noch einmal auf die Sätze.";return}
+  done=true;b.className='opt ok';fb.innerHTML="";el('div',"<b>Regel:</b><br>"+d[6],c,'rule');
+  var n=el('button',"Jetzt üben",c,'go');n.style.marginTop="12px";n.onclick=function(){practice(i)};
+ }});c.appendChild(fb);window.scrollTo(0,0)
+}
+function practice(i){
+ var items;
+ if(i==0)items=F.slice(0,7).map(function(x){return{k:'f',x:x}});
+ else{var k=(i-1)*2,set=W.slice(k,k+2);if(i==1)set=W.slice(0,3);if(i==2)set=W.slice(3,5);if(i==3)set=W.slice(5,8);
+  if(i>=4){var st=8+(i-4)*2;set=W.slice(st,st+2)}
+  items=set.map(function(x){return{k:'w',x:x}})}
+ run(shuf(items),function(){
+  M.innerHTML="";var c=el('div',"<h2>Fertig!</h2>",M,'card');
+  var b=el('button',i+1<D.length?"Nächstes Verb":"Zum Mix",c,'go');b.onclick=function(){i+1<D.length?disc(i+1):go(3)};
+ })
+}
+function quiz(list,fn){run(list.map(function(x){return{k:fn==choose?'w':'f',x:x}}))}
+function mix(){run(shuf(W.map(function(x){return{k:'w',x:x}}).concat(F.map(function(x){return{k:'f',x:x}}))).slice(0,20))}
+
+/* Falsche Aufgaben kommen am Ende noch einmal */
+function run(queue,end){
+ var total=queue.length,first=0,n=0;
+ function next(){
+  if(n>=queue.length){
+   if(end)return end();
+   M.innerHTML="";var c=el('div',"<h2>Fertig!</h2><p>Beim ersten Versuch richtig: <b>"+first+" von "+total+"</b></p>",M,'card');return
+  }
+  var it=queue[n];M.innerHTML="";
+  var c=el('div',"<p class=small>Aufgabe "+(n+1)+" von "+queue.length+"</p>",M,'card');
+  (it.k=='w'?choose:write)(it.x,c,function(ok){
+   if(ok&&n<total)first++;
+   if(!ok)queue.push(it);
+   var b=el('button',"Weiter",c,'go');b.onclick=function(){n++;next()};
+  })
+ }
+ next()
+}
+function choose(q,c,cb){
+ el('p',"Welchen Satz sagt man im Alltag eher?",c);
+ var fb=el('div','',null,'fb'),done=false,bs=[];
+ q.o.forEach(function(o,k){var b=el('button',o,c,'opt');bs.push(b);b.onclick=function(){
+  if(done)return;done=true;var ok=k==q.r;
+  bs[q.r].className='opt ok';if(!ok)b.className='opt no';
+  fb.innerHTML=(ok?"Richtig! ":"Grammatisch auch möglich, aber im Alltag seltener. ")+"<br>Hier: <b>"+q.g+"</b>.";
+  cb(ok)
+ }});c.appendChild(fb)
+}
+function norm(x){return x.trim().toLowerCase().replace(/ß/g,'ss')}
+function write(q,c,cb){
+ el('p',"Schreiben Sie das Präteritum von <b>"+q[1]+"</b>.",c);
+ el('div',q[0],c,'ex');
+ var i=el('input','',c);i.setAttribute('autocomplete','off');i.setAttribute('autocapitalize','none');i.setAttribute('spellcheck','false');
+ var z=el('div','',c);z.style.marginTop="8px";
+ var sz=el('button',"ß",z),ch=el('button',"Prüfen",z,'go'),fb=el('div','',c,'fb'),done=false;ch.style.marginLeft="8px";
+ sz.onclick=function(){if(!done){i.value+="ß";i.focus()}};
+ function check(){
+  if(done||!i.value.trim())return;done=true;var ok=norm(i.value)==norm(q[2]);i.disabled=true;
+  fb.innerHTML=ok?"Richtig!":"Richtig ist: <b>"+q[2]+"</b>";ch.className='hide';sz.className='hide';cb(ok)
+ }
+ ch.onclick=check;i.onkeydown=function(e){if(e.key=='Enter')check()};i.focus()
+}
+go(0);
+</script>
+</body>
+</html>
